@@ -20,6 +20,7 @@
     "tailwindcss": "^4.3.5"
   },
   "bin": {
-    "design-check-arbitrary": "bin/design-check-arbitrary.mjs"
+    "design-check-arbitrary": "bin/design-check-arbitrary.mjs",
+    "design-sync": "bin/design-sync.mjs"
   }
 }

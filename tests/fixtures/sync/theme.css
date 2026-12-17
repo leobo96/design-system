@@ -1,0 +1,16 @@
+@theme static {
+  --*: initial;
+  --color-surface-page: oklch(0.927 0.018 81.3); /* Carta */
+  --color-text-primary: oklch(0.174 0.013 300.3);
+  --spacing-0: 0px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-section-y: 72px;
+  --radius-4: 4px;
+  --text-16: 16px;
+}
+
+[data-theme="dark"] {
+  --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone */
+  --color-text-primary: oklch(0.854 0.017 79.3);
+}
