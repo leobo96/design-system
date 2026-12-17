@@ -1,0 +1,38 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, readFileSync, cpSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+const root = resolve(import.meta.dirname, "..");
+const fixture = join(root, "tests/fixtures/uses-theme.html");
+
+function compile(extra = "") {
+  const dir = mkdtempSync(join(root, "node_modules", ".ds-"));
+  cpSync(join(root, "theme.css"), join(dir, "theme.css"));
+  cpSync(join(root, "fonts.css"), join(dir, "fonts.css"));
+  writeFileSync(join(dir, "in.css"), `@import "./theme.css";\n${extra}\n`);
+  execFileSync(
+    join(root, "node_modules/.bin/tailwindcss"),
+    ["-i", join(dir, "in.css"), "-o", join(dir, "out.css"), "--content", fixture],
+    { cwd: root, stdio: "pipe" },
+  );
+  return readFileSync(join(dir, "out.css"), "utf8");
+}
+
+const rule = (out, cls) => out.match(new RegExp(`\\.${cls}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+
+test("utilities resolve through the theme tokens", () => {
+  const out = compile();
+  assert.match(rule(out, "p-8"), /padding:\s*(var\(--spacing-8\)|8px)/);
+  assert.match(rule(out, "gap-16"), /gap:\s*(var\(--spacing-16\)|16px)/);
+  assert.match(rule(out, "text-text-primary"), /color:\s*var\(--color-text-primary\)/);
+  assert.match(out, /--color-text-primary:\s*oklch\(/);
+});
+
+test("a consumer @theme after the import wins for its token and leaves the rest", () => {
+  const out = compile("@theme { --spacing-8: 9px; }");
+  assert.match(out, /--spacing-8:\s*9px/);
+  assert.ok(!/--spacing-8:\s*8px/.test(out), "the site's 8px must be replaced");
+  assert.match(out, /--spacing-16:\s*16px/);
+});

@@ -1,0 +1,467 @@
+/* Marginalia theme (core). Extracted from leobo96.github.io at 68bb7ff, see SOURCE.md.
+   Tailwind v4: p-8 is 8px, text-text-primary is the ink colour. Dark is a full
+   remap under [data-theme="dark"]. Site-only tokens live in SITE-ONLY.md. */
+@layer theme, base, utilities;
+@import "./fonts.css";
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* dark: variant follows the persisted toggle, never the OS colour scheme. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* html.js is set once scripts run; without it the page stays light and complete. */
+@custom-variant js (&:where(.js *));
+@custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
+@custom-variant narrow (@media (max-width: 430px));
+@custom-variant tiny (@media (max-width: 340px));
+
+/* --- Tokens: light (base) ------------------------------------------------- */
+@theme static {
+  /* Nothing from Tailwind's default theme survives: every class resolves to a
+     token below (or in type.css, motion.css) or to a named @utility in utilities.css. */
+  --*: initial;
+
+  /* Breakpoints: phone starts at 641px (max-phone is <=640px). */
+  --breakpoint-phone: 641px;
+
+  /* Surfaces */
+  --color-surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
+  --color-surface-card: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
+  --color-surface-dark: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
+
+  /* Text */
+  --color-text-primary: oklch(0.174 0.013 300.3); /* Nero notte #110F15 */
+  --color-text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro #52463F */
+  --color-text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
+
+  /* Accents */
+  --color-accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
+  --color-accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
+  --color-vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro #B03A78 */
+  --color-accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro #276A9E */
+  --color-accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta-only */
+
+  /* Borders & focus */
+  --color-border-subtle: oklch(
+    0.174 0.013 300.3 / 0.16
+  ); /* review87: hairlines must read */
+  --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
+  --color-focus-ring: var(--color-accent-primary);
+  --color-focus-ring-on-dark: var(--color-accent-on-dark);
+  --color-border-hover: color-mix(
+    in oklch,
+    var(--color-text-secondary) 42%,
+    transparent
+  );
+  --color-border-on-dark-strong: color-mix(
+    in oklch,
+    var(--color-text-on-dark) 36%,
+    transparent
+  );
+  --color-text-on-dark-muted: color-mix(
+    in oklch,
+    var(--color-text-on-dark) 78%,
+    transparent
+  );
+  --color-text-on-dark-soft: color-mix(
+    in oklch,
+    var(--color-text-on-dark) 82%,
+    transparent
+  );
+  --color-text-footer-note: color-mix(
+    in oklch,
+    var(--color-text-primary) 90%,
+    var(--color-text-secondary)
+  );
+
+  /* Theme toggle (review-90, state review85 V07): a marginalia
+     plate, not an iOS pill — hairline rectangle, square knob, the
+     state word always beside it. The knob itself now says the
+     state: hollow paper square in light (an ink-filled square
+     read as "dark"), Turchese Vivo filled in dark; the plate
+     itself never fills with accent. */
+  --color-toggle-track: oklch(0.554 0.018 67.4); /* #7A7168 hairline */
+  --color-toggle-track-on: oklch(0.43 0.014 67);
+  --color-toggle-knob: var(--color-surface-page);
+  --color-toggle-knob-edge: var(--color-text-primary);
+  --color-toggle-knob-on: var(--color-accent-on-dark); /* Turchese Vivo #35A8B8 */
+
+  /* Type: Newsreader serif carries the page, mono carries the marginalia */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Spacing & layout */
+  --spacing-section-y: 72px;
+  /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
+  --spacing-0: 0px;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-3: 3px;
+  --spacing-4: 4px;
+  --spacing-5: 5px;
+  --spacing-8: 8px;
+  --spacing-9: 9px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+
+  /* Measure of running text */
+  --container-measure: 36em;
+  --container-measure-narrow: 34em;
+
+  /* Radius */
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-7: 7px;
+  --radius-9: 9px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+
+  /* Type scale (size only; roles are --text-<role> in type.css), line height in
+     hundredths, tracking in thousandths of an em ("neg" is negative). */
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-28: 28px;
+  --leading-70: 0.7;
+  --leading-110: 1.1;
+  --leading-120: 1.2;
+  --leading-125: 1.25;
+  --leading-130: 1.3;
+  --leading-135: 1.35;
+  --leading-140: 1.4;
+  --leading-145: 1.45;
+  --leading-150: 1.5;
+  --leading-155: 1.55;
+  --tracking-0: 0em;
+  --tracking-10: 0.01em;
+  --tracking-20: 0.02em;
+  --tracking-30: 0.03em;
+  --tracking-40: 0.04em;
+  --tracking-80: 0.08em;
+  --tracking-120: 0.12em;
+  --tracking-140: 0.14em;
+  --tracking-neg-5: -0.005em;
+  --tracking-neg-50: -0.05em;
+  --tracking-neg-110: -0.11em;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --shadow-knob-edge: inset 0 0 0 1.5px var(--color-toggle-knob-edge);
+  --outline-offset-focus: 2px;
+  --text-underline-offset-link: var(--spacing-3);
+  --text-underline-offset-current: var(--spacing-5);
+  --underline-thickness-hairline: 1px;
+  --underline-thickness-current: 2px;
+  --vertical-align-icon: 0.12em;
+  --vertical-align-knob: -1px;
+  --scale-mark: 0.85;
+  --scale-lift: 1.05;
+  --scale-zoom: 1.04;
+
+  /* Grid tracks and areas */
+  --grid-template-columns-fill: minmax(0, 1fr);
+  --grid-template-columns-halves: 1fr 1fr;
+  --grid-template-columns-thirds: repeat(3, minmax(0, 1fr));
+
+  /* Motion */
+  --transition-duration-hover: 150ms;
+  --transition-duration-ledger: 180ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-duration: var(--transition-duration-hover);
+  --default-transition-timing-function: var(--ease-out);
+  --transition-property-link: color, background-color, border-color,
+    text-decoration-color;
+  --transition-property-nudge: transform;
+  --transition-property-border-color: border-color;
+  --transition-property-border-top-color: border-top-color;
+  --transition-property-text-color: color;
+  --transition-property-grid-columns: grid-template-columns;
+  --transition-property-fade-move: opacity, transform;
+  --transition-property-move-color: transform, color;
+  --transition-property-knob: translate, background-color, box-shadow;
+  --animation-delay-step-1: 40ms;
+  --animation-delay-step-2: 80ms;
+  --animation-delay-step-3: 120ms;
+  --animation-delay-step-4: 160ms;
+}
+
+/* --- Tokens: dark (full remap, accents desaturated ~20%) ------------------ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
+  --color-surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
+  --color-surface-dark: oklch(
+    0.255 0.011 319.5
+  ); /* review86 V08: slab raised toward Carbone, no near-black band in dark */
+
+  --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
+  --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
+  --color-text-on-dark: oklch(0.854 0.017 79.3);
+
+  /* On dark the accent is turquoise (5.07:1 on Carbone); blue #276A9E as
+     small text on dark fails, so every blue-text role remaps to turquoise. */
+  --color-accent-primary: oklch(0.675 0.102 208.5);
+  --color-accent-text-small: oklch(0.675 0.102 208.5);
+  /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
+  --color-vivid-once: oklch(0.68 0.131 351);
+  --color-accent-fill: oklch(
+    0.507 0.106 245.7
+  ); /* unchanged: white on it is 5.77:1 */
+
+  --color-border-subtle: oklch(0.854 0.017 79.3 / 0.24);
+  --color-focus-ring: var(--color-accent-on-dark);
+
+  /* Toggle plate hairline lightens so its edge survives on Carbone;
+     the turquoise knob is inherited from light. */
+  --color-toggle-track: oklch(0.52 0.012 72);
+  --color-toggle-track-on: oklch(0.52 0.012 72);
+}
+
+/* --- Layout variable that follows the viewport ---------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --spacing-section-y: 48px;
+  }
+}
+
+@theme static {
+  --text-name: clamp(44px, 6vw, 64px);
+  --text-name--line-height: 1.05;
+  --text-name--letter-spacing: -0.015em;
+  --text-name--font-weight: 600;
+  --text-jobTitle: clamp(21px, 2.6vw, 26px);
+  --text-jobTitle--line-height: 1.3;
+  --text-jobTitle--font-weight: 600;
+  --text-sectionHeading: 30px;
+  --text-sectionHeading--line-height: 1.2;
+  --text-sectionHeading--letter-spacing: -0.01em;
+  --text-sectionHeading--font-weight: 600;
+  --text-body: clamp(18px, 4vw, 19px);
+  --text-body--line-height: 1.65;
+  --text-body--font-weight: 400;
+  --text-intro: 19px;
+  --text-intro--line-height: 1.65;
+  --text-intro--font-weight: 400;
+  --text-teaser: 17px;
+  --text-teaser--line-height: 1.55;
+  --text-teaser--font-weight: 400;
+  --text-entryTitle: 24px;
+  --text-entryTitle--line-height: 1.25;
+  --text-entryTitle--font-weight: 600;
+  --text-entryTitleCompact: 20px;
+  --text-entryTitleCompact--line-height: 1.25;
+  --text-entryTitleCompact--font-weight: 600;
+  --text-noteTitle: 20px;
+  --text-noteTitle--line-height: 1.25;
+  --text-noteTitle--font-weight: 400;
+  --text-groupLabel: 13px;
+  --text-groupLabel--line-height: 1.65;
+  --text-groupLabel--letter-spacing: 0.12em;
+  --text-groupLabel--font-weight: 400;
+  --text-metaLabel: 13px;
+  --text-metaLabel--line-height: 1.65;
+  --text-metaLabel--letter-spacing: 0.03em;
+  --text-metaLabel--font-weight: 400;
+  --text-caption: 16px;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+  --text-controlLabel: 13px;
+  --text-controlLabel--line-height: 1;
+  --text-controlLabel--letter-spacing: 0.04em;
+  --text-controlLabel--font-weight: 400;
+  --text-colophon: 17px;
+  --text-colophon--line-height: 1.5;
+  --text-colophon--font-weight: 400;
+  --text-sectionHeading-phone: 27px;
+  --text-caption-phone: 15px;
+}
+
+@theme static {
+  --animate-rule-draw: rule-draw 500ms var(--ease-out) 120ms both;
+
+  @keyframes rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Same family as font:inherit; text-inherit is a colour in Tailwind. */
+@utility font-inherit {
+  font: inherit;
+}
+@utility text-size-inherit {
+  font-size: inherit;
+}
+@utility leading-inherit {
+  line-height: inherit;
+}
+@utility tracking-inherit {
+  letter-spacing: inherit;
+}
+
+@utility align-* {
+  vertical-align: --value(--vertical-align-*);
+}
+@utility underline-thickness-* {
+  text-decoration-thickness: --value(--underline-thickness-*);
+}
+@utility animation-delay-* {
+  animation-delay: --value(--animation-delay-*);
+}
+@utility transform-scale-* {
+  transform: scale(--value(--scale-*));
+}
+
+/* Visually hidden until focused (skip link). */
+@utility clip-hidden {
+  clip-path: inset(50%);
+}
+@utility clip-none {
+  clip-path: none;
+}
+
+@utility content-empty {
+  --tw-content: "";
+  content: var(--tw-content);
+}
+@utility details-marker-hidden {
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer base {
+:root {
+  color-scheme: light;
+}
+
+/* --- Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
+     synthesis off means no faux bold italic can ever be manufactured. */
+  font-synthesis: none;
+}
+
+/* One link dialect (review79): every content/external link shares the
+   same underline geometry — 1px, 3px offset, accent rule. Text colour
+   follows context (ink titles/names, accent inline prose, secondary
+   Elsewhere, turquoise on the dark footer slab); internal nav is the
+   one declared exception (no rule at rest, 2px current-state rule). */
+a {
+  color: var(--color-accent-text-small);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-focus-ring-on-dark);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Skip target (review94): main takes focus from the skip link;
+   no outline around the whole column — the visible skip link
+   was the indicator. */
+#main:focus {
+  outline: none;
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 13px;
+  }
+}
+}

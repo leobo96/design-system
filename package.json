@@ -4,8 +4,19 @@
   "description": "Marginalia: the shared Tailwind v4 theme and DESIGN.md for Leonardo Bonaventura's projects.",
   "type": "module",
   "license": "MIT",
-  "files": ["theme.css", "fonts.css", "DESIGN.md", "scripts", "bin", "CHANGELOG.md"],
+  "files": [
+    "theme.css",
+    "fonts.css",
+    "DESIGN.md",
+    "scripts",
+    "bin",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
