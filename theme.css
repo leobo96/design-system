@@ -92,31 +92,42 @@
 
   /* Spacing & layout */
   --spacing-section-y: 72px;
-  /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
+  /* Spacing scale (px steps) for gap, padding, margin and offsets. Width, height
+     and track sizes are --size-*; a spacing class never reads a size token.
+     DESIGN.md frontmatter mirrors it. */
   --spacing-0: 0px;
-  --spacing-1: 1px;
   --spacing-2: 2px;
-  --spacing-3: 3px;
   --spacing-4: 4px;
-  --spacing-5: 5px;
   --spacing-8: 8px;
-  --spacing-9: 9px;
   --spacing-12: 12px;
-  --spacing-14: 14px;
   --spacing-16: 16px;
-  --spacing-18: 18px;
   --spacing-20: 20px;
   --spacing-24: 24px;
   --spacing-28: 28px;
-  --spacing-30: 30px;
   --spacing-32: 32px;
-  --spacing-36: 36px;
   --spacing-40: 40px;
   --spacing-44: 44px;
   --spacing-48: 48px;
   --spacing-56: 56px;
   --spacing-64: 64px;
   --spacing-72: 72px;
+
+  /* Size scale (px steps) for width, height and tracks; used as w-size-44. */
+  --size-0: 0px;
+  --size-1: 1px;
+  --size-3: 3px;
+  --size-9: 9px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-18: 18px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-56: 56px;
 
   /* Measure of running text */
   --container-measure: 36em;
@@ -168,8 +179,8 @@
   --font-weight-semibold: 600;
   --shadow-knob-edge: inset 0 0 0 1.5px var(--color-toggle-knob-edge);
   --outline-offset-focus: 2px;
-  --text-underline-offset-link: var(--spacing-3);
-  --text-underline-offset-current: var(--spacing-5);
+  --text-underline-offset-link: var(--spacing-4);
+  --text-underline-offset-current: var(--spacing-4);
   --underline-thickness-hairline: 1px;
   --underline-thickness-current: 2px;
   --vertical-align-icon: 0.12em;
@@ -326,6 +337,24 @@
 }
 @utility transform-scale-* {
   transform: scale(--value(--scale-*));
+}
+
+/* Sizing: Tailwind has no --size namespace, so these root names read --size-*
+   (w-size-44, min-h-size-44); the built-in w-* and h-* read --spacing-*. */
+@utility w-size-* {
+  width: --value(--size-*);
+}
+@utility h-size-* {
+  height: --value(--size-*);
+}
+@utility min-w-size-* {
+  min-width: --value(--size-*);
+}
+@utility min-h-size-* {
+  min-height: --value(--size-*);
+}
+@utility max-w-size-* {
+  max-width: --value(--size-*);
 }
 
 /* Visually hidden until focused (skip link). */

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+Matches the site's `spacing-tokens` work (site PR #10).
+
+- Breaking: `--spacing-1`, `-3`, `-5`, `-9`, `-14`, `-18`, `-30`, `-36` are gone. Spacing is the on-scale steps (0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72) plus `section-y`.
+- New `--size-*` scale (0, 1, 3, 9, 12, 14, 18, 24, 28, 30, 36, 40, 44, 48, 56) for width, height and tracks, with the `w-size-*`, `h-size-*`, `min-w-size-*`, `min-h-size-*` and `max-w-size-*` utilities. A spacing class never reads a size token.
+- `underline-offset` link and current are 4px.
+- Known gap: `design-sync` does not yet generate or check the `size:` block.
+
 ## 0.1.0
 
 First release. The core Marginalia theme extracted from the site (`leobo96.github.io`) at commit `68bb7ff0b96dcf630c117f433eea7c3ccf2723c6`:

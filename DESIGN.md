@@ -50,29 +50,37 @@ typography:
 spacing:
   section-y: 72px
   space-0: 0px
-  space-1: 1px
   space-2: 2px
-  space-3: 3px
   space-4: 4px
-  space-5: 5px
   space-8: 8px
-  space-9: 9px
   space-12: 12px
-  space-14: 14px
   space-16: 16px
-  space-18: 18px
   space-20: 20px
   space-24: 24px
   space-28: 28px
-  space-30: 30px
   space-32: 32px
-  space-36: 36px
   space-40: 40px
   space-44: 44px
   space-48: 48px
   space-56: 56px
   space-64: 64px
   space-72: 72px
+size:
+  size-0: 0px
+  size-1: 1px
+  size-3: 3px
+  size-9: 9px
+  size-12: 12px
+  size-14: 14px
+  size-18: 18px
+  size-24: 24px
+  size-28: 28px
+  size-30: 30px
+  size-36: 36px
+  size-40: 40px
+  size-44: 44px
+  size-48: 48px
+  size-56: 56px
 scales:
   text:
     12: "12px"
@@ -86,8 +94,8 @@ scales:
     24: "24px"
     28: "28px"
   text-role:
-    underline-offset-link: "var(--spacing-3)"
-    underline-offset-current: "var(--spacing-5)"
+    underline-offset-link: "var(--spacing-4)"
+    underline-offset-current: "var(--spacing-4)"
     sectionHeading: "30px"
     sectionHeading--line-height: "1.2"
     sectionHeading--letter-spacing: "-0.01em"
@@ -178,8 +186,8 @@ scales:
   outline-offset:
     focus: "2px"
   underline-offset:
-    link: "var(--spacing-3)"
-    current: "var(--spacing-5)"
+    link: "var(--spacing-4)"
+    current: "var(--spacing-4)"
   underline-thickness:
     hairline: "1px"
     current: "2px"
@@ -364,23 +372,15 @@ role to markup and never passes raw sizes.
 |---|---|
 | `section-y` | 72px |
 | `space-0` | 0px |
-| `space-1` | 1px |
 | `space-2` | 2px |
-| `space-3` | 3px |
 | `space-4` | 4px |
-| `space-5` | 5px |
 | `space-8` | 8px |
-| `space-9` | 9px |
 | `space-12` | 12px |
-| `space-14` | 14px |
 | `space-16` | 16px |
-| `space-18` | 18px |
 | `space-20` | 20px |
 | `space-24` | 24px |
 | `space-28` | 28px |
-| `space-30` | 30px |
 | `space-32` | 32px |
-| `space-36` | 36px |
 | `space-40` | 40px |
 | `space-44` | 44px |
 | `space-48` | 48px |
@@ -406,8 +406,8 @@ role to markup and never passes raw sizes.
 | text | `20` | `20px` |
 | text | `24` | `24px` |
 | text | `28` | `28px` |
-| text-role | `underline-offset-link` | `var(--spacing-3)` |
-| text-role | `underline-offset-current` | `var(--spacing-5)` |
+| text-role | `underline-offset-link` | `var(--spacing-4)` |
+| text-role | `underline-offset-current` | `var(--spacing-4)` |
 | text-role | `sectionHeading` | `30px` |
 | text-role | `sectionHeading--line-height` | `1.2` |
 | text-role | `sectionHeading--letter-spacing` | `-0.01em` |
@@ -486,8 +486,8 @@ role to markup and never passes raw sizes.
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
 | outline-offset | `focus` | `2px` |
-| underline-offset | `link` | `var(--spacing-3)` |
-| underline-offset | `current` | `var(--spacing-5)` |
+| underline-offset | `link` | `var(--spacing-4)` |
+| underline-offset | `current` | `var(--spacing-4)` |
 | underline-thickness | `hairline` | `1px` |
 | underline-thickness | `current` | `2px` |
 | vertical-align | `icon` | `0.12em` |

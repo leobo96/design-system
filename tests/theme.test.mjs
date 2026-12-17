@@ -8,7 +8,7 @@ const DENY = /rail|hero|stack|mark(-|$)|tile|cinema|plannix|page-margin|page-gap
 // Single-component tokens the deny-list regexp cannot see (review: used only by the site's hero, marks and nudges).
 const SITE_ONLY_EXACT = ["--text-name", "--text-jobTitle", "--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
-const SCALE = [0, 1, 2, 3, 4, 5, 8, 9, 12, 14, 16, 18, 20, 24, 28, 30, 32, 36, 40, 44, 48, 56, 64, 72];
+const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
 
 const blocks = (re) => [...css.matchAll(re)].map((m) => m[1]);
 const themeBody = blocks(/@theme static \{([\s\S]*?)\n\}/g).join("\n");

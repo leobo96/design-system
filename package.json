@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Marginalia: the shared Tailwind v4 theme and DESIGN.md for Leonardo Bonaventura's projects.",
   "type": "module",
   "license": "MIT",
