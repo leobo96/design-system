@@ -6,7 +6,7 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
 
 test('package identity and published files', () => {
   assert.equal(pkg.name, '@leobo96/design-system')
-  assert.equal(pkg.version, '0.1.0')
+  assert.equal(pkg.version, '0.2.0')
   for (const f of ['theme.css', 'fonts.css', 'DESIGN.md', 'scripts', 'bin', 'CHANGELOG.md'])
     assert.ok(pkg.files.includes(f), `files lists ${f}`)
 })
