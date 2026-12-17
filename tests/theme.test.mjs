@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
 const fonts = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
-const DENY = /rail|hero|stack|mark-|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/;
+const DENY = /rail|hero|stack|mark(-|$)|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/;
+// Single-component tokens the deny-list regexp cannot see (review: used only by the site's hero, marks and nudges).
+const SITE_ONLY_EXACT = ["--text-name", "--text-jobTitle", "--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
 const SCALE = [0, 1, 2, 3, 4, 5, 8, 9, 12, 14, 16, 18, 20, 24, 28, 30, 32, 36, 40, 44, 48, 56, 64, 72];
 
@@ -29,6 +31,11 @@ test("no site-only token or variant in the core", () => {
     ...[...css.matchAll(/@custom-variant ([\w-]+)/g)].map((m) => m[1]),
   ].filter((n) => DENY.test(n));
   assert.deepEqual(offenders, [], `site-only names in core: ${offenders.join(", ")}`);
+});
+
+test("single-component tokens named in SITE-ONLY.md are not in the core", () => {
+  const present = names(themeBody).filter((n) => SITE_ONLY_EXACT.some((x) => n === x || n.startsWith(x + "--")));
+  assert.deepEqual(present, []);
 });
 
 test("dark remaps the core colour roles and only remaps declared colours", () => {

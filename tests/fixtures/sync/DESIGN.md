@@ -15,6 +15,9 @@ spacing:
 scales:
   text:
     16: "16px"
+  text-role:
+    body: "19px"
+    body--line-height: "1.65"
   leading:
   tracking:
   font-weight:
@@ -66,6 +69,8 @@ responsive:
 | Group | Token | Value |
 |---|---|---|
 | text | `16` | `16px` |
+| text-role | `body` | `19px` |
+| text-role | `body--line-height` | `1.65` |
 | radius | `4` | `4px` |
 <!-- /design:scales -->
 

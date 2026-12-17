@@ -231,3 +231,10 @@ What stays in `leobo96.github.io` (extracted at `68bb7ff`) and is not in `theme.
 | `--text-signatureNote--line-height` | `1.3` |
 | `--text-signatureNote--font-weight` | `400` |
 
+## Added after review (single-component, invisible to the deny-list)
+
+| Name | Value |
+|---|---|
+| `--text-name`, `--text-jobTitle` (+ `--line-height`, `--letter-spacing`, `--font-weight`) | `clamp(44px, 6vw, 64px)`, `clamp(21px, 2.6vw, 26px)`: used only by the site's hero |
+| `--scale-mark`, `--scale-mark-compact` | `0.85`, `0.72`: used only by the dropped stack-mark utilities |
+| `--transition-property-nudge` | `transform`: used only by the dropped nudge utilities |

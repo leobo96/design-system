@@ -54,3 +54,28 @@ test("a spacing token missing from DESIGN.md fails the check", () => {
   assert.equal(r.status, 1);
   assert.match(r.stdout, /20/);
 });
+
+test("a changed type role fails the check and names the token", () => {
+  const dir = workdir();
+  writeFileSync(join(dir, "theme.css"), readFileSync(join(dir, "theme.css"), "utf8").replace("--text-body: 19px", "--text-body: 21px"));
+  const r = sync(dir, "--check");
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /body/);
+});
+
+test("a colour in the theme but not in DESIGN.md fails the check and names it", () => {
+  const dir = workdir();
+  writeFileSync(join(dir, "theme.css"), readFileSync(join(dir, "theme.css"), "utf8").replace("--color-text-primary:", "--color-surface-new: oklch(0.5 0 0);\n  --color-text-primary:"));
+  const r = sync(dir, "--check");
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /surface-new/);
+});
+
+test("a stale generated table names the drifting row and the path has no double dot", () => {
+  const dir = workdir();
+  writeFileSync(join(dir, "theme.css"), readFileSync(join(dir, "theme.css"), "utf8").replace("--radius-4: 4px", "--radius-4: 6px"));
+  const r = sync(dir, "--check");
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /radius.*4/);
+  assert.ok(!/\.\./.test(r.stdout.replace(/\.\.\./g, "")), "no double dot in messages");
+});

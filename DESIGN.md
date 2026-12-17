@@ -85,6 +85,51 @@ scales:
     20: "20px"
     24: "24px"
     28: "28px"
+  text-role:
+    underline-offset-link: "var(--spacing-3)"
+    underline-offset-current: "var(--spacing-5)"
+    sectionHeading: "30px"
+    sectionHeading--line-height: "1.2"
+    sectionHeading--letter-spacing: "-0.01em"
+    sectionHeading--font-weight: "600"
+    body: "clamp(18px, 4vw, 19px)"
+    body--line-height: "1.65"
+    body--font-weight: "400"
+    intro: "19px"
+    intro--line-height: "1.65"
+    intro--font-weight: "400"
+    teaser: "17px"
+    teaser--line-height: "1.55"
+    teaser--font-weight: "400"
+    entryTitle: "24px"
+    entryTitle--line-height: "1.25"
+    entryTitle--font-weight: "600"
+    entryTitleCompact: "20px"
+    entryTitleCompact--line-height: "1.25"
+    entryTitleCompact--font-weight: "600"
+    noteTitle: "20px"
+    noteTitle--line-height: "1.25"
+    noteTitle--font-weight: "400"
+    groupLabel: "13px"
+    groupLabel--line-height: "1.65"
+    groupLabel--letter-spacing: "0.12em"
+    groupLabel--font-weight: "400"
+    metaLabel: "13px"
+    metaLabel--line-height: "1.65"
+    metaLabel--letter-spacing: "0.03em"
+    metaLabel--font-weight: "400"
+    caption: "16px"
+    caption--line-height: "1.4"
+    caption--font-weight: "400"
+    controlLabel: "13px"
+    controlLabel--line-height: "1"
+    controlLabel--letter-spacing: "0.04em"
+    controlLabel--font-weight: "400"
+    colophon: "17px"
+    colophon--line-height: "1.5"
+    colophon--font-weight: "400"
+    sectionHeading-phone: "27px"
+    caption-phone: "15px"
   leading:
     70: "0.7"
     110: "1.1"
@@ -128,7 +173,6 @@ scales:
   z-index:
   opacity:
   scale:
-    mark: "0.85"
     lift: "1.05"
     zoom: "1.04"
   outline-offset:
@@ -147,7 +191,6 @@ scales:
     ledger: "180ms"
   transition-property:
     link: "color, background-color, border-color, text-decoration-color"
-    nudge: "transform"
     border-color: "border-color"
     border-top-color: "border-top-color"
     text-color: "color"
@@ -363,6 +406,50 @@ role to markup and never passes raw sizes.
 | text | `20` | `20px` |
 | text | `24` | `24px` |
 | text | `28` | `28px` |
+| text-role | `underline-offset-link` | `var(--spacing-3)` |
+| text-role | `underline-offset-current` | `var(--spacing-5)` |
+| text-role | `sectionHeading` | `30px` |
+| text-role | `sectionHeading--line-height` | `1.2` |
+| text-role | `sectionHeading--letter-spacing` | `-0.01em` |
+| text-role | `sectionHeading--font-weight` | `600` |
+| text-role | `body` | `clamp(18px, 4vw, 19px)` |
+| text-role | `body--line-height` | `1.65` |
+| text-role | `body--font-weight` | `400` |
+| text-role | `intro` | `19px` |
+| text-role | `intro--line-height` | `1.65` |
+| text-role | `intro--font-weight` | `400` |
+| text-role | `teaser` | `17px` |
+| text-role | `teaser--line-height` | `1.55` |
+| text-role | `teaser--font-weight` | `400` |
+| text-role | `entryTitle` | `24px` |
+| text-role | `entryTitle--line-height` | `1.25` |
+| text-role | `entryTitle--font-weight` | `600` |
+| text-role | `entryTitleCompact` | `20px` |
+| text-role | `entryTitleCompact--line-height` | `1.25` |
+| text-role | `entryTitleCompact--font-weight` | `600` |
+| text-role | `noteTitle` | `20px` |
+| text-role | `noteTitle--line-height` | `1.25` |
+| text-role | `noteTitle--font-weight` | `400` |
+| text-role | `groupLabel` | `13px` |
+| text-role | `groupLabel--line-height` | `1.65` |
+| text-role | `groupLabel--letter-spacing` | `0.12em` |
+| text-role | `groupLabel--font-weight` | `400` |
+| text-role | `metaLabel` | `13px` |
+| text-role | `metaLabel--line-height` | `1.65` |
+| text-role | `metaLabel--letter-spacing` | `0.03em` |
+| text-role | `metaLabel--font-weight` | `400` |
+| text-role | `caption` | `16px` |
+| text-role | `caption--line-height` | `1.4` |
+| text-role | `caption--font-weight` | `400` |
+| text-role | `controlLabel` | `13px` |
+| text-role | `controlLabel--line-height` | `1` |
+| text-role | `controlLabel--letter-spacing` | `0.04em` |
+| text-role | `controlLabel--font-weight` | `400` |
+| text-role | `colophon` | `17px` |
+| text-role | `colophon--line-height` | `1.5` |
+| text-role | `colophon--font-weight` | `400` |
+| text-role | `sectionHeading-phone` | `27px` |
+| text-role | `caption-phone` | `15px` |
 | leading | `70` | `0.7` |
 | leading | `110` | `1.1` |
 | leading | `120` | `1.2` |
@@ -396,7 +483,6 @@ role to markup and never passes raw sizes.
 | container | `measure` | `36em` |
 | container | `measure-narrow` | `34em` |
 | shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-toggle-knob-edge)` |
-| scale | `mark` | `0.85` |
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
 | outline-offset | `focus` | `2px` |
@@ -409,7 +495,6 @@ role to markup and never passes raw sizes.
 | duration | `hover` | `150ms` |
 | duration | `ledger` | `180ms` |
 | transition-property | `link` | `color, background-color, border-color, text-decoration-color` |
-| transition-property | `nudge` | `transform` |
 | transition-property | `border-color` | `border-color` |
 | transition-property | `border-top-color` | `border-top-color` |
 | transition-property | `text-color` | `color` |

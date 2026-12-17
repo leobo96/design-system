@@ -11,10 +11,10 @@ function compile(extra = "") {
   const dir = mkdtempSync(join(root, "node_modules", ".ds-"));
   cpSync(join(root, "theme.css"), join(dir, "theme.css"));
   cpSync(join(root, "fonts.css"), join(dir, "fonts.css"));
-  writeFileSync(join(dir, "in.css"), `@import "./theme.css";\n${extra}\n`);
+  writeFileSync(join(dir, "in.css"), `@import "./theme.css";\n@source "${fixture}";\n${extra}\n`);
   execFileSync(
     join(root, "node_modules/.bin/tailwindcss"),
-    ["-i", join(dir, "in.css"), "-o", join(dir, "out.css"), "--content", fixture],
+    ["-i", join(dir, "in.css"), "-o", join(dir, "out.css")],
     { cwd: root, stdio: "pipe" },
   );
   return readFileSync(join(dir, "out.css"), "utf8");

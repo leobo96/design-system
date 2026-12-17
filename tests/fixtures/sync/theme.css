@@ -8,6 +8,8 @@
   --spacing-section-y: 72px;
   --radius-4: 4px;
   --text-16: 16px;
+  --text-body: 19px;
+  --text-body--line-height: 1.65;
 }
 
 [data-theme="dark"] {

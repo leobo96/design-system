@@ -28,7 +28,7 @@ CSS = Path(_arg("--css")).read_text()
 MD_PATH = Path(_arg("--md"))
 MD = MD_PATH.read_text()
 
-DECL = re.compile(r"--([a-z0-9-]+):\s*([^;]+?);")
+DECL = re.compile(r"--([a-zA-Z0-9-]+):\s*([^;]+?);")
 
 
 def normalise(value: str) -> str:
@@ -52,7 +52,19 @@ def top_level_block(selector: str) -> dict[str, str]:
     return out
 
 
-light = top_level_block("@theme static")
+def all_theme_blocks() -> dict[str, str]:
+    """Custom properties of every `@theme static { ... }` block, merged in order."""
+    merged: dict[str, str] = {}
+    for m in re.finditer(r"@theme static \{(.*?)\n\}", CSS, flags=re.S):
+        for d in DECL.finditer(m[1]):
+            key = re.sub(r"^color-", "", d[1])
+            key = re.sub(r"^spacing-(\d+)$", r"space-\1", key)
+            key = re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", key)
+            merged[key] = normalise(d[2])
+    return merged
+
+
+light = all_theme_blocks()
 dark = top_level_block('[data-theme="dark"]')
 # Dark inherits whatever it does not redeclare.
 dark_effective = {**light, **dark}
@@ -62,6 +74,7 @@ dark_effective = {**light, **dark}
 # (group, token prefix or None, explicit keys or None)
 SCALE_GROUPS = [
     ("text", "text-", None),
+    ("text-role", "text-", None),
     ("leading", "leading-", None),
     ("tracking", "tracking-", None),
     ("font-weight", "font-weight-", None),
@@ -91,9 +104,9 @@ SCALE_GROUPS = [
         ],
     ),
 ]
-_theme = CSS[CSS.index("@theme static {") :]
-_theme = _theme[: _theme.index("\n}")]
-RAW = {m[1]: normalise(m[2]) for m in DECL.finditer(_theme)}
+RAW = {}
+for _blk in re.finditer(r"@theme static \{(.*?)\n\}", CSS, flags=re.S):
+    RAW.update({m[1]: normalise(m[2]) for m in DECL.finditer(_blk[1])})
 
 
 def scale_groups() -> list[tuple[str, list[tuple[str, str]]]]:
@@ -107,6 +120,8 @@ def scale_groups() -> list[tuple[str, list[tuple[str, str]]]]:
             elif name.startswith(prefix):
                 key = name[len(prefix):]
                 if group == "text" and not key.isdigit():
+                    continue
+                if group == "text-role" and key.isdigit():
                     continue
                 rows.append((key, value))
         out.append((group, rows))
@@ -149,6 +164,7 @@ fm_end = MD.index("\n---", 4)
 front, rest = MD[:fm_end], MD[fm_end:]
 
 changes: list[str] = []
+stale: list[str] = []
 section = None  # ("colors", "light") | ("colors", "dark") | ("spacing", None)
 out = []
 for line in front.split("\n"):
@@ -178,7 +194,7 @@ for line in front.split("\n"):
         if plain and val.strip() != want and (
             val.strip().startswith("oklch") or re.fullmatch(r"\d+(\.\d+)?px", val.strip())
         ):
-            changes.append(f"{section[0]}.{section[1] or ''}.{key}: {val.strip()} -> {want}")
+            changes.append(".".join(p for p in (section[0], section[1], key) if p) + f": {val.strip()} -> {want}")
             line = f"{indent}{key}:{gap}{q1}{want}{q2}{tail}"
     out.append(line)
 
@@ -283,7 +299,15 @@ new = fill(new, "scales", scales_table())
 new = fill(new, "rules", rules_table(_front))
 new = fill(new, "responsive", responsive_table(_front))
 if new != MD and not changes:
+    import difflib
+
+    changed = [
+        line[1:]
+        for line in difflib.unified_diff(MD.split("\n"), new.split("\n"), lineterm="", n=0)
+        if line.startswith("+") and not line.startswith("+++") and line[1:].lstrip().startswith(("|", "scales", "  ", "    "))
+    ]
     changes.append("generated tables out of date")
+    stale.extend(f"  stale -> {line.strip()}" for line in changed[:12])
 
 def undocumented_spacing() -> list[str]:
     """`--spacing-*` tokens in the theme with no `spacing:` line in DESIGN.md."""
@@ -306,10 +330,23 @@ def _is_spacing(key: str) -> bool:
     return key in _SPACING_KEYS
 
 
-_literals = undocumented_spacing()
+def undocumented_colours() -> list[str]:
+    """`--color-*` tokens in the theme with no `colors.light` line and no mixed-colours row."""
+    documented = set(section_rows(_front, "  light:", 4))
+    mixed = {key for group, rows in scale_groups() if group == "mixed-colours" for key, _ in rows}
+    return [
+        f"colors.{key}: in the theme, missing from DESIGN.md colors"
+        for name, value in RAW.items()
+        if name.startswith("color-")
+        for key in [name.removeprefix("color-")]
+        if key not in documented and key not in mixed and not value.startswith("var(")
+    ]
+
+
+_literals = undocumented_spacing() + undocumented_colours()
 
 if changes:
-    print("\n".join(changes))
+    print("\n".join(changes + stale))
 if "--check" in sys.argv:
     if _literals:
         print("\n".join(_literals))

@@ -18,7 +18,7 @@
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
   /* Nothing from Tailwind's default theme survives: every class resolves to a
-     token below (or in type.css, motion.css) or to a named @utility in utilities.css. */
+     token below or to a named @utility further down. */
   --*: initial;
 
   /* Breakpoints: phone starts at 641px (max-phone is <=640px). */
@@ -131,7 +131,7 @@
   --radius-button: 8px;
   --radius-pill: 999px;
 
-  /* Type scale (size only; roles are --text-<role> in type.css), line height in
+  /* Type scale (size only; roles are --text-<role> further down), line height in
      hundredths, tracking in thousandths of an em ("neg" is negative). */
   --text-12: 12px;
   --text-13: 13px;
@@ -174,7 +174,6 @@
   --underline-thickness-current: 2px;
   --vertical-align-icon: 0.12em;
   --vertical-align-knob: -1px;
-  --scale-mark: 0.85;
   --scale-lift: 1.05;
   --scale-zoom: 1.04;
 
@@ -191,7 +190,6 @@
   --default-transition-timing-function: var(--ease-out);
   --transition-property-link: color, background-color, border-color,
     text-decoration-color;
-  --transition-property-nudge: transform;
   --transition-property-border-color: border-color;
   --transition-property-border-top-color: border-top-color;
   --transition-property-text-color: color;
@@ -246,13 +244,6 @@
 }
 
 @theme static {
-  --text-name: clamp(44px, 6vw, 64px);
-  --text-name--line-height: 1.05;
-  --text-name--letter-spacing: -0.015em;
-  --text-name--font-weight: 600;
-  --text-jobTitle: clamp(21px, 2.6vw, 26px);
-  --text-jobTitle--line-height: 1.3;
-  --text-jobTitle--font-weight: 600;
   --text-sectionHeading: 30px;
   --text-sectionHeading--line-height: 1.2;
   --text-sectionHeading--letter-spacing: -0.01em;
