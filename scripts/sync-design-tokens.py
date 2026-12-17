@@ -172,6 +172,8 @@ for line in front.split("\n"):
         section = ("colors", None)
     elif re.match(r"^spacing:", line):
         section = ("spacing", None)
+    elif re.match(r"^size:", line):
+        section = ("size", None)
     elif re.match(r"^[a-z]", line):
         section = None
     elif section and section[0] == "colors" and re.match(r"^  (light|dark):", line):
@@ -186,7 +188,7 @@ for line in front.split("\n"):
         source = None
         if section[0] == "colors" and deep:
             source = light if section[1] == "light" else dark_effective
-        elif section[0] == "spacing" and deep:
+        elif section[0] in ("spacing", "size") and deep:
             source = light
         want = source.get(key) if source else None
         # Only sync plain literal values (oklch colours, lengths), not refs.
@@ -245,8 +247,8 @@ def palette_table(text: str) -> str:
     return "\n".join(rows)
 
 
-def spacing_table(text: str) -> str:
-    sp = section_rows(text, "spacing:", 2)
+def spacing_table(text: str, header: str = "spacing:") -> str:
+    sp = section_rows(text, header, 2)
     rows = ["| Token | Value |", "|---|---|"]
     for key, (value, _comment) in sp.items():
         rows.append(f"| `{key}` | {value} |")
@@ -295,6 +297,7 @@ _fm_end = new.index("\n---", 4)
 _front = new[:_fm_end]
 new = fill(new, "palette", palette_table(_front))
 new = fill(new, "spacing", spacing_table(_front))
+new = fill(new, "size", spacing_table(_front, "size:"))
 new = fill(new, "scales", scales_table())
 new = fill(new, "rules", rules_table(_front))
 new = fill(new, "responsive", responsive_table(_front))
@@ -316,6 +319,16 @@ def undocumented_spacing() -> list[str]:
         f"spacing.{key}: in the theme, missing from DESIGN.md spacing"
         for key in light
         if key not in documented and _is_spacing(key)
+    ]
+
+
+def undocumented_sizes() -> list[str]:
+    """`--size-*` tokens in the theme with no `size:` line in DESIGN.md."""
+    documented = set(section_rows(_front, "size:", 2))
+    return [
+        f"size.{key}: in the theme, missing from DESIGN.md size"
+        for key in light
+        if key.startswith("size-") and key not in documented
     ]
 
 
@@ -343,7 +356,7 @@ def undocumented_colours() -> list[str]:
     ]
 
 
-_literals = undocumented_spacing() + undocumented_colours()
+_literals = undocumented_spacing() + undocumented_sizes() + undocumented_colours()
 
 if changes:
     print("\n".join(changes + stale))

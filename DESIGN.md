@@ -391,6 +391,30 @@ role to markup and never passes raw sizes.
 
 *Generated.* The scale is the only source of padding, margin and gap values.
 
+### Size
+
+<!-- design:size -->
+| Token | Value |
+|---|---|
+| `size-0` | 0px |
+| `size-1` | 1px |
+| `size-3` | 3px |
+| `size-9` | 9px |
+| `size-12` | 12px |
+| `size-14` | 14px |
+| `size-18` | 18px |
+| `size-24` | 24px |
+| `size-28` | 28px |
+| `size-30` | 30px |
+| `size-36` | 36px |
+| `size-40` | 40px |
+| `size-44` | 44px |
+| `size-48` | 48px |
+| `size-56` | 56px |
+<!-- /design:size -->
+
+*Generated.* Width, height and track sizes: `w-size-44`, `min-h-size-44`. A spacing class never reads a size token.
+
 ### Scales
 
 <!-- design:scales -->

@@ -5,7 +5,7 @@ Marginalia: the shared Tailwind v4 theme and `DESIGN.md` for Leonardo Bonaventur
 ## Install
 
 ```json
-"@leobo96/design-system": "github:leobo96/design-system#v0.2.0"
+"@leobo96/design-system": "github:leobo96/design-system#v0.2.1"
 ```
 
 ## Use

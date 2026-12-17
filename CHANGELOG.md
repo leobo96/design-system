@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- `design-sync` generates and checks the `size:` block (the Size table in `DESIGN.md`); removes the 0.2.0 known gap.
+
 ## 0.2.0
 
 Matches the site's `spacing-tokens` work (site PR #10).
@@ -7,7 +11,6 @@ Matches the site's `spacing-tokens` work (site PR #10).
 - Breaking: `--spacing-1`, `-3`, `-5`, `-9`, `-14`, `-18`, `-30`, `-36` are gone. Spacing is the on-scale steps (0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72) plus `section-y`.
 - New `--size-*` scale (0, 1, 3, 9, 12, 14, 18, 24, 28, 30, 36, 40, 44, 48, 56) for width, height and tracks, with the `w-size-*`, `h-size-*`, `min-w-size-*`, `min-h-size-*` and `max-w-size-*` utilities. A spacing class never reads a size token.
 - `underline-offset` link and current are 4px.
-- Known gap: `design-sync` does not yet generate or check the `size:` block.
 
 ## 0.1.0
 
