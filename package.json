@@ -22,5 +22,11 @@
   "bin": {
     "design-check-arbitrary": "bin/design-check-arbitrary.mjs",
     "design-sync": "bin/design-sync.mjs"
+  },
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./fonts.css": "./fonts.css",
+    "./DESIGN.md": "./DESIGN.md",
+    "./package.json": "./package.json"
   }
 }
