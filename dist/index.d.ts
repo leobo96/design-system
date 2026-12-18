@@ -15,4 +15,6 @@ export { PageFooter } from "./components/PageFooter";
 export { ThemeToggle } from "./components/ThemeToggle";
 export { InstallCommand, type InstallCommandProps } from "./components/InstallCommand";
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote";
+export { LinkList, type LinkItem } from "./components/LinkList";
+export { DataList, type DataItem } from "./components/DataList";
 //# sourceMappingURL=index.d.ts.map

@@ -18,4 +18,6 @@ export { PageFooter } from "./components/PageFooter";
 export { ThemeToggle } from "./components/ThemeToggle";
 export { InstallCommand } from "./components/InstallCommand";
 export { FallbackNote } from "./components/FallbackNote";
+export { LinkList } from "./components/LinkList";
+export { DataList } from "./components/DataList";
 //# sourceMappingURL=index.js.map

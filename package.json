@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -63,6 +63,8 @@
     "./src/components/ThemeToggle": "./dist/components/ThemeToggle.js",
     "./src/components/InstallCommand": "./dist/components/InstallCommand.js",
     "./src/components/FallbackNote": "./dist/components/FallbackNote.js",
+    "./src/components/LinkList": "./dist/components/LinkList.js",
+    "./src/components/DataList": "./dist/components/DataList.js",
     "./src/index": "./dist/index.js"
   }
 }

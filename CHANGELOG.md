@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.6
+
+- Components: `LinkList` (vertical list of link rows with default/card/tight variants), `DataList` (vertical list of name/value pairs with default/compact variants). Both use only `theme.css` tokens.
+
 ## 0.3.5
 
 - Components: `InstallCommand` (command with copy-to-clipboard button), `FallbackNote` (italic control-label with left accent border). Both use only `theme.css` tokens.
