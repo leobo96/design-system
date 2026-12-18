@@ -5,4 +5,7 @@ export { Typography, typeRole } from "./components/Typography";
 export { Section } from "./components/Section";
 export { CodeBlock } from "./components/CodeBlock";
 export { SkipLink } from "./components/SkipLink";
+export { Chip } from "./components/Chip";
+export { ExternalLink } from "./components/ExternalLink";
+export { Button } from "./components/Button";
 //# sourceMappingURL=index.js.map

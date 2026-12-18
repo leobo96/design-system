@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.1
+
+- Components: `Chip` (default/guide variants), `ExternalLink` (safe target+rel), `Button` (theme-styled, 44px min hit).
+- Tests: 27 tests pass; all components compile cleanly via `tsc`.
+
 ## 0.3.0
 
 - Component library: shared React components (`Typography`, `Section`, `CodeBlock`, `SkipLink`) under `src/components/`, built only on `theme.css` tokens — nothing from `SITE-ONLY.md`. TypeScript build emits `dist/`.
