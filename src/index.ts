@@ -12,3 +12,8 @@ export { Button, type ButtonProps } from "./components/Button";
 export { Icon } from "./components/Icon";
 export { MilanTime } from "./components/MilanTime";
 export { SignatureRule } from "./components/SignatureRule";
+export { LinkRow } from "./components/LinkRow";
+export { IndexSection } from "./components/IndexSection";
+export { SectionGroup } from "./components/SectionGroup";
+export { PageFooter } from "./components/PageFooter";
+export { ThemeToggle } from "./components/ThemeToggle";
