@@ -2,3 +2,4 @@ node_modules/
 .superpowers/
 *.tgz
 debug-storybook.log
+.ds-test-*/
