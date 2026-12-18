@@ -1,10 +1,10 @@
 # Changelog
-## 0.3.7
+## 0.3.8
 
-- Storybook: added Storybook 8 with stories for all 16 components and all variants
-- Components reorganized into folders with co-located stories (`<Component>/<Component>.stories.tsx`)
-- Added `Showcase` story rendering all components together
-- Addons: `@storybook/addon-essentials`, `@storybook/addon-interactions`
+- Storybook latest (11.0.7) without addons — addons@8.x incompatible with v11
+- `.storybook/main.ts` simplified (no addons array)
+
+## 0.3.7
 
 ## 0.3.6
 
