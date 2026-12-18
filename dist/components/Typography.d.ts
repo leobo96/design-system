@@ -90,8 +90,6 @@ declare const typography: import("tailwind-variants/config").TVReturnType<{
     };
 }, undefined, undefined, undefined, undefined, undefined>;
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
-/** The role's classes, for an element that also needs its own box. */
-export declare const typeRole: (role: Role) => string;
 export type TypographyProps<T extends ElementType> = {
     preset: Role;
     /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */

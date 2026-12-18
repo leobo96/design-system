@@ -21,8 +21,8 @@ const typography = tv({
         },
     },
 });
-/** The role's classes, for an element that also needs its own box. */
-export const typeRole = (role) => typography({ role });
+/** The role's classes, used internally by the Typography component. Not exported. */
+const typeRole = (role) => typography({ role });
 /**
  * Every textual element without a box of its own renders here: the role carries
  * font, size, leading, tracking, case, decoration and text colour. It takes no

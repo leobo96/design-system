@@ -31,8 +31,8 @@ const typography = tv({
 
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
 
-/** The role's classes, for an element that also needs its own box. */
-export const typeRole = (role: Role) => typography({ role });
+/** The role's classes, used internally by the Typography component. Not exported. */
+const typeRole = (role: Role) => typography({ role });
 
 export type TypographyProps<T extends ElementType> = {
   preset: Role;

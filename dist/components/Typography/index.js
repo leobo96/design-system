@@ -1,2 +1,2 @@
-export { Typography, typeRole } from './Typography';
+export { Typography } from './Typography';
 //# sourceMappingURL=index.js.map

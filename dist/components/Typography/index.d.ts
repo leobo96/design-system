@@ -1,2 +1,2 @@
-export { Typography, type Role, typeRole } from './Typography';
+export { Typography, type Role } from './Typography';
 //# sourceMappingURL=index.d.ts.map
