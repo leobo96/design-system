@@ -1,4 +1,11 @@
 # Changelog
+## 0.3.7
+
+- Storybook: added Storybook 8 with stories for all 16 components and all variants
+- Components reorganized into folders with co-located stories (`<Component>/<Component>.stories.tsx`)
+- Added `Showcase` story rendering all components together
+- Addons: `@storybook/addon-essentials`, `@storybook/addon-interactions`
+
 ## 0.3.6
 
 - Components: `LinkList` (vertical list of link rows with default/card/tight variants), `DataList` (vertical list of name/value pairs with default/compact variants). Both use only `theme.css` tokens.

@@ -1,0 +1,3 @@
+@import "./theme.css";
+@source "/Users/leobo/Desktop/Repos/design-system-leobo96/tests/fixtures/uses-theme.html";
+@theme { --spacing-8: 9px; }
