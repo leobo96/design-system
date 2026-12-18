@@ -7,7 +7,7 @@ const meta: Meta<typeof Section> = {
   tags: ['autodocs'],
   argTypes: {
     rhythm: {
-      options: ['default', 'narrow'],
+      options: ['default', 'narrow', 'about', 'notes', 'letture'],
       control: { type: 'select' },
     },
   },
@@ -32,6 +32,18 @@ export const Narrow: Story = {
     rhythm: 'narrow',
     children: <p>This is the narrow section with 64px vertical padding.</p>,
   },
+}
+
+export const About: Story = {
+  args: { id: 'about-section', heading: 'About', rhythm: 'about', children: <p>About rhythm: 64px padding.</p> },
+}
+
+export const Notes: Story = {
+  args: { id: 'notes-section', heading: 'Notes', rhythm: 'notes', children: <p>Notes rhythm: 56px padding.</p> },
+}
+
+export const Letture: Story = {
+  args: { id: 'letture-section', heading: 'Reading', rhythm: 'letture', children: <p>Letture rhythm: 56px top, 28px bottom.</p> },
 }
 
 export const WithChildren: Story = {

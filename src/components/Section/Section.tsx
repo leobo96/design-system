@@ -24,6 +24,18 @@ const section = tv({
         anchor: "scroll-mt-16 max-phone:scroll-mt-48",
         body: "py-64 max-phone:py-48",
       },
+      about: {
+        anchor: "scroll-mt-16 max-phone:scroll-mt-40",
+        body: "py-64 max-phone:py-48",
+      },
+      notes: {
+        anchor: "scroll-mt-24 max-phone:scroll-mt-40",
+        body: "py-56 max-phone:py-44",
+      },
+      letture: {
+        anchor: "scroll-mt-24 max-phone:scroll-mt-40",
+        body: "pt-56 pb-28 max-phone:pt-44",
+      },
     },
   },
   defaultVariants: { rhythm: "default" },
@@ -50,8 +62,10 @@ export function Section({
   const { anchor, rule, body } = section({ rhythm });
   const headingNode = (
     <div className="mb-28 section-heading">
-      <Typography as="h2" preset="sectionHeading" id={`${id}-heading`}>
-        {heading}
+      <Typography as="h2" preset="sectionHeadingBlock" id={`${id}-heading`}>
+        <Typography preset="sectionHeading" as="span">
+          {heading}
+        </Typography>
       </Typography>
     </div>
   );

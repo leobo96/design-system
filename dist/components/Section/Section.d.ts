@@ -10,6 +10,18 @@ declare const section: import("tailwind-variants/config").TVReturnType<{
             anchor: string;
             body: string;
         };
+        about: {
+            anchor: string;
+            body: string;
+        };
+        notes: {
+            anchor: string;
+            body: string;
+        };
+        letture: {
+            anchor: string;
+            body: string;
+        };
     };
 }, {
     anchor: string;
