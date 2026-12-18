@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync, cpSync } from "node:fs";
-import { join, resolve } from "node:path";
-
-const root = resolve(import.meta.dirname, "..");
+import { mkdtempSync, cpSync, writeFileSync, readFileSync } from "node:fs";
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = join(root, "tests/fixtures/uses-theme.html");
 
 function compile(extra = "") {
-  const dir = mkdtempSync(join(root, "node_modules", ".ds-"));
+  const dir = mkdtempSync(join(root, ".ds-test-XXXXXX"));
   cpSync(join(root, "theme.css"), join(dir, "theme.css"));
   cpSync(join(root, "fonts.css"), join(dir, "fonts.css"));
   writeFileSync(join(dir, "in.css"), `@import "./theme.css";\n@source "${fixture}";\n${extra}\n`);

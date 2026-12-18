@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-
-const root = resolve(import.meta.dirname, "..");
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const bin = join(root, "bin/design-check-arbitrary.mjs");
 
 function run(fixture, ...extra) {

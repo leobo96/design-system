@@ -1,4 +1,11 @@
 # Changelog
+## 0.3.0
+
+- Component library: shared React components (`Typography`, `Section`, `CodeBlock`, `SkipLink`) under `src/components/`, built only on `theme.css` tokens — nothing from `SITE-ONLY.md`. TypeScript build emits `dist/`.
+- Exports: each `./src/components/*` now resolves to compiled `dist/components/*.js`.
+- `peerDependencies`: `react`, `tailwind-variants` added alongside `tailwindcss`. Sites provide them at runtime.
+- `"private": true` plus `publishConfig.registry` (`npm.pkg.github.com`) to block accidental public npm publishing.
+- Tests: fixed `import.meta.dirname` (Node 21) and compile-test temp dir resolution; 27 tests pass.
 
 ## 0.2.1
 

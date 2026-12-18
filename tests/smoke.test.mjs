@@ -6,7 +6,7 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
 
 test('package identity and published files', () => {
   assert.equal(pkg.name, '@leobo96/design-system')
-  assert.equal(pkg.version, '0.2.1')
+  assert.equal(pkg.version, '0.3.0')
   for (const f of ['theme.css', 'fonts.css', 'DESIGN.md', 'scripts', 'bin', 'CHANGELOG.md'])
     assert.ok(pkg.files.includes(f), `files lists ${f}`)
 })
@@ -20,9 +20,9 @@ test('SOURCE.md pins the site commit', () => {
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-
-const root = resolve(import.meta.dirname, '..')
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('npm pack ships the theme, fonts, DESIGN.md and commands, and no tests', () => {
   const out = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))

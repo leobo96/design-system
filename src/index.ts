@@ -1,0 +1,8 @@
+// Shared component library for @leobo96/design-system.
+// Every component uses only theme.css tokens — nothing from SITE-ONLY.md.
+// Sites import what they need and add their own extensions on top.
+
+export { Typography, type Role, typeRole } from "./components/Typography";
+export { Section, type SectionRhythm } from "./components/Section";
+export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock";
+export { SkipLink, type SkipLinkProps } from "./components/SkipLink";

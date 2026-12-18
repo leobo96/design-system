@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-
-const root = resolve(import.meta.dirname, "..");
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const md = readFileSync(join(root, "DESIGN.md"), "utf8");
 const css = readFileSync(join(root, "theme.css"), "utf8");
 const DENY = /rail|hero|stack|mark-|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/i;

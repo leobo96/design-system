@@ -1,22 +1,40 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.2.1",
-  "description": "Marginalia: the shared Tailwind v4 theme and DESIGN.md for Leonardo Bonaventura's projects.",
+  "version": "0.3.0",
+  "private": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  },
+  "description": "Marginalia: the shared Tailwind v4 theme, DESIGN.md and component library for Leonardo Bonaventura's projects (the personal site and the toolkit wiki). One theme for all; a project adds only its own extensions.",
   "type": "module",
   "license": "MIT",
   "files": [
     "theme.css",
     "fonts.css",
     "DESIGN.md",
+    "src",
+    "dist",
     "scripts",
     "bin",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "tailwind-variants": "^4",
     "tailwindcss": "^4.3.5"
   },
   "bin": {
@@ -27,9 +45,11 @@
     "./theme.css": "./theme.css",
     "./fonts.css": "./fonts.css",
     "./DESIGN.md": "./DESIGN.md",
-    "./package.json": "./package.json"
-  },
-  "peerDependencies": {
-    "tailwindcss": "^4.3.5"
+    "./package.json": "./package.json",
+    "./src/components/Typography": "./dist/components/Typography.js",
+    "./src/components/Section": "./dist/components/Section.js",
+    "./src/components/CodeBlock": "./dist/components/CodeBlock.js",
+    "./src/components/SkipLink": "./dist/components/SkipLink.js",
+    "./src/index": "./dist/index.js"
   }
 }
