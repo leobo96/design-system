@@ -64,14 +64,14 @@
     "./src/components/Icon": "./dist/components/Icon.js",
     "./src/components/MilanTime": "./dist/components/MilanTime.js",
     "./src/components/SignatureRule": "./dist/components/SignatureRule.js",
-    "./src/components/LinkRow": "./dist/components/LinkRow.js",
+    "./src/components/LinkRow": "./dist/components/LinkRow/index.js",
     "./src/components/IndexSection": "./dist/components/IndexSection.js",
     "./src/components/SectionGroup": "./dist/components/SectionGroup.js",
     "./src/components/PageFooter": "./dist/components/PageFooter.js",
     "./src/components/ThemeToggle": "./dist/components/ThemeToggle.js",
     "./src/components/InstallCommand": "./dist/components/InstallCommand.js",
     "./src/components/FallbackNote": "./dist/components/FallbackNote.js",
-    "./src/components/LinkList": "./dist/components/LinkList.js",
+    "./src/components/LinkList": "./dist/components/LinkList/index.js",
     "./src/components/DataList": "./dist/components/DataList.js",
     "./src/index": "./dist/index.js"
   }

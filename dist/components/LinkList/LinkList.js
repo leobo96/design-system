@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { cx, tv } from "tailwind-variants/lite";
+import { Typography } from "../Typography/Typography";
 const linkList = tv({
     base: "flex flex-col",
     variants: {
@@ -35,7 +36,7 @@ const linkTitle = tv({
     variants: {
         variant: {
             default: "phone:w-sidebar",
-            card: "font-serif text-entryTitleCompact phone:w-sidebar",
+            card: "phone:w-sidebar",
             tight: "",
         },
     },
@@ -68,6 +69,6 @@ const linkMeta = tv({
  * or `tight` (gap-2).
  */
 export function LinkList({ items, variant = "default", className, }) {
-    return (_jsx("ul", { className: cx(linkList({ variant }), className), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: item.label }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: cx(linkMeta({ variant }), item.metaClassName), children: item.meta })) : null] }) }, item.href))) }));
+    return (_jsx("ul", { className: cx(linkList({ variant }), className), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: item.titlePreset ? (_jsx(Typography, { preset: item.titlePreset, as: "span", children: item.label })) : (item.label) }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: cx(linkMeta({ variant }), item.metaClassName), children: item.meta })) : null] }) }, item.href))) }));
 }
 //# sourceMappingURL=LinkList.js.map

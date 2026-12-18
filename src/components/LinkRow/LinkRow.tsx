@@ -4,6 +4,7 @@
 
 import type { ReactNode } from "react";
 import { cx } from "tailwind-variants/lite";
+import { Typography, type Role } from "../Typography/Typography";
 
 type LinkRowProps = {
   href: string;
@@ -12,7 +13,10 @@ type LinkRowProps = {
   meta?: ReactNode;
   /** Extra classes on the link container. */
   className?: string;
-  /** Extra classes on the title span. */
+  /** Typography role for the title. Replaces titleClassName for type; layout
+     classes still belong on titleClassName. */
+  titlePreset?: Role;
+  /** Extra classes on the title span (layout only — typography goes via titlePreset). */
   titleClassName?: string;
   /** Extra classes on the description span. */
   descriptionClassName?: string;
@@ -28,6 +32,7 @@ export function LinkRow({
   description,
   meta,
   className,
+  titlePreset,
   titleClassName,
   descriptionClassName,
   metaClassName,
@@ -42,7 +47,15 @@ export function LinkRow({
         className,
       )}
     >
-      <span className={cx("shrink-0", titleClassName)}>{title}</span>
+      <span className={cx("shrink-0", titleClassName)}>
+        {titlePreset ? (
+          <Typography preset={titlePreset} as="span">
+            {title}
+          </Typography>
+        ) : (
+          title
+        )}
+      </span>
       {description ? (
         <span className={cx("flex-1", descriptionClassName)}>{description}</span>
       ) : null}

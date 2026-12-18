@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
-import { Typography } from "../Typography/Typography";
+import { Typography, type Role } from "../Typography/Typography";
 
 export type LinkItem = {
   href: string;
@@ -11,7 +11,10 @@ export type LinkItem = {
   className?: string;
   /** Extra classes on the <a>. */
   aClassName?: string;
-  /** Extra classes on the title span. */
+  /** Typography role for the title. Replaces titleClassName for type; layout
+     classes still belong on titleClassName. */
+  titlePreset?: Role;
+  /** Extra classes on the title span (layout only — typography goes via titlePreset). */
   titleClassName?: string;
   /** Extra classes on the description span. */
   descriptionClassName?: string;
@@ -57,7 +60,7 @@ const linkTitle = tv({
   variants: {
     variant: {
       default: "phone:w-sidebar",
-      card: "font-serif text-entryTitleCompact phone:w-sidebar",
+      card: "phone:w-sidebar",
       tight: "",
     },
   },
@@ -110,7 +113,13 @@ export function LinkList({
             className={cx(linkAnchor({ variant }), item.aClassName)}
           >
             <span className={cx(linkTitle({ variant }), item.titleClassName)}>
-              {item.label}
+              {item.titlePreset ? (
+                <Typography preset={item.titlePreset} as="span">
+                  {item.label}
+                </Typography>
+              ) : (
+                item.label
+              )}
             </span>
             {item.description ? (
               <span

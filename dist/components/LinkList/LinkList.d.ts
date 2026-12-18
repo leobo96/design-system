@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { type Role } from "../Typography/Typography";
 export type LinkItem = {
     href: string;
     label: ReactNode | string;
@@ -8,7 +9,10 @@ export type LinkItem = {
     className?: string;
     /** Extra classes on the <a>. */
     aClassName?: string;
-    /** Extra classes on the title span. */
+    /** Typography role for the title. Replaces titleClassName for type; layout
+       classes still belong on titleClassName. */
+    titlePreset?: Role;
+    /** Extra classes on the title span (layout only — typography goes via titlePreset). */
     titleClassName?: string;
     /** Extra classes on the description span. */
     descriptionClassName?: string;
