@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.5
+
+- Components: `InstallCommand` (command with copy-to-clipboard button), `FallbackNote` (italic control-label with left accent border). Both use only `theme.css` tokens.
+
 ## 0.3.4
 
 - Components: `LinkRow`, `IndexSection`, `SectionGroup`, `PageFooter`, `ThemeToggle` (rail/bar placements, self-contained on theme.css tokens).

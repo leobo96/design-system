@@ -17,3 +17,5 @@ export { IndexSection } from "./components/IndexSection";
 export { SectionGroup } from "./components/SectionGroup";
 export { PageFooter } from "./components/PageFooter";
 export { ThemeToggle } from "./components/ThemeToggle";
+export { InstallCommand, type InstallCommandProps } from "./components/InstallCommand";
+export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote";

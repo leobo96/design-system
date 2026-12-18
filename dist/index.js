@@ -16,4 +16,6 @@ export { IndexSection } from "./components/IndexSection";
 export { SectionGroup } from "./components/SectionGroup";
 export { PageFooter } from "./components/PageFooter";
 export { ThemeToggle } from "./components/ThemeToggle";
+export { InstallCommand } from "./components/InstallCommand";
+export { FallbackNote } from "./components/FallbackNote";
 //# sourceMappingURL=index.js.map
