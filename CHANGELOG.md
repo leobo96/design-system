@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.3
+
+- Components: `Icon` (general icon keyed by `id`, supports `external`), `MilanTime` (live Europe/Rome clock), `SignatureRule` (animated magenta rule). All use only `theme.css` tokens.
+
 ## 0.3.2
 
 - `SkipLink`: added `className` prop so sites can override focus styling; `children` for custom link text. Wiki adopts it (`to="page-title"` + i18n text) and removes its local `SkipLink` component.

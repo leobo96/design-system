@@ -9,3 +9,6 @@ export { SkipLink, type SkipLinkProps } from "./components/SkipLink";
 export { Chip, type ChipProps } from "./components/Chip";
 export { ExternalLink, type ExternalLinkProps } from "./components/ExternalLink";
 export { Button, type ButtonProps } from "./components/Button";
+export { Icon } from "./components/Icon";
+export { MilanTime } from "./components/MilanTime";
+export { SignatureRule } from "./components/SignatureRule";

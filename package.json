@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -53,6 +53,9 @@
     "./src/components/Chip": "./dist/components/Chip.js",
     "./src/components/ExternalLink": "./dist/components/ExternalLink.js",
     "./src/components/Button": "./dist/components/Button.js",
+    "./src/components/Icon": "./dist/components/Icon.js",
+    "./src/components/MilanTime": "./dist/components/MilanTime.js",
+    "./src/components/SignatureRule": "./dist/components/SignatureRule.js",
     "./src/index": "./dist/index.js"
   }
 }
