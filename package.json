@@ -72,6 +72,7 @@
     "./src/components/InstallCommand": "./dist/components/InstallCommand.js",
     "./src/components/FallbackNote": "./dist/components/FallbackNote.js",
     "./src/components/LinkList": "./dist/components/LinkList/index.js",
+    "./src/components/GroupedLinkList": "./dist/components/GroupedLinkList/index.js",
     "./src/components/DataList": "./dist/components/DataList.js",
     "./src/index": "./dist/index.js"
   }
