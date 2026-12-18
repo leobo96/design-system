@@ -15,7 +15,6 @@ const toggle = tv({
         trackInner: "relative block h-full w-full",
         knobBox: "absolute top-2 left-2 grid h-size-12 w-size-14",
         knob: "rounded-1 bg-toggle-knob shadow-knob-edge transition-transform duration-hover ease-out",
-        label: "font-mono text-controlLabel text-text-secondary",
     },
     variants: {
         bar: {
@@ -32,6 +31,6 @@ export function ThemeToggle({ theme, onToggleTheme, placement = "rail", }) {
     const bar = placement === "bar";
     const dark = theme === "dark";
     const t = toggle({ bar });
-    return (_jsx("span", { className: t.wrap(), children: _jsx("button", { type: "button", className: cx(t.button(), dark ? "border-toggle-track-on" : ""), role: "switch", "aria-checked": dark, "aria-label": "Dark mode", title: dark ? "Dark theme — switch to light" : "Light theme — switch to dark", onClick: onToggleTheme, children: _jsxs("span", { className: t.inner(), children: [_jsxs("span", { className: t.trackBox(), "aria-hidden": "true", children: [_jsx("span", { className: t.track(), children: _jsx("span", { className: t.trackInner() }) }), _jsx("span", { className: t.knobBox(), children: _jsx("span", { className: cx(t.knob(), dark ? "translate-x-16 bg-toggle-knob-on shadow-none" : "") }) })] }), _jsx("span", { className: t.label(), "aria-hidden": "true", children: _jsx(Typography, { preset: "controlLabel", as: "span", children: dark ? "Dark" : "Light" }) })] }) }) }));
+    return (_jsx("span", { className: t.wrap(), children: _jsx("button", { type: "button", className: cx(t.button(), dark ? "border-toggle-track-on" : ""), role: "switch", "aria-checked": dark, "aria-label": "Dark mode", title: dark ? "Dark theme — switch to light" : "Light theme — switch to dark", onClick: onToggleTheme, children: _jsxs("span", { className: t.inner(), children: [_jsxs("span", { className: t.trackBox(), "aria-hidden": "true", children: [_jsx("span", { className: t.track(), children: _jsx("span", { className: t.trackInner() }) }), _jsx("span", { className: t.knobBox(), children: _jsx("span", { className: cx(t.knob(), dark ? "translate-x-16 bg-toggle-knob-on shadow-none" : "") }) })] }), _jsx("span", { "aria-hidden": "true", children: _jsx(Typography, { preset: "controlLabel", as: "span", children: dark ? "Dark" : "Light" }) })] }) }) }));
 }
 //# sourceMappingURL=ThemeToggle.js.map

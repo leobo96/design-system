@@ -21,7 +21,6 @@ const toggle = tv({
     knobBox: "absolute top-2 left-2 grid h-size-12 w-size-14",
     knob:
       "rounded-1 bg-toggle-knob shadow-knob-edge transition-transform duration-hover ease-out",
-    label: "font-mono text-controlLabel text-text-secondary",
   },
   variants: {
     bar: {
@@ -72,7 +71,7 @@ export function ThemeToggle({
               <span className={cx(t.knob(), dark ? "translate-x-16 bg-toggle-knob-on shadow-none" : "")} />
             </span>
           </span>
-          <span className={t.label()} aria-hidden="true">
+          <span aria-hidden="true">
             <Typography preset="controlLabel" as="span">
               {dark ? "Dark" : "Light"}
             </Typography>
