@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.2
+
+- `SkipLink`: added `className` prop so sites can override focus styling; `children` for custom link text. Wiki adopts it (`to="page-title"` + i18n text) and removes its local `SkipLink` component.
+
 ## 0.3.1
 
 - Components: `Chip` (default/guide variants), `ExternalLink` (safe target+rel), `Button` (theme-styled, 44px min hit).
