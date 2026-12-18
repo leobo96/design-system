@@ -54,7 +54,7 @@
     "./fonts.css": "./fonts.css",
     "./DESIGN.md": "./DESIGN.md",
     "./package.json": "./package.json",
-    "./src/components/Typography": "./dist/components/Typography.js",
+    "./src/components/Typography": "./dist/components/Typography/index.js",
     "./src/components/Section": "./dist/components/Section.js",
     "./src/components/CodeBlock": "./dist/components/CodeBlock.js",
     "./src/components/SkipLink": "./dist/components/SkipLink.js",
