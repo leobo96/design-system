@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 export type RevealListProps = {
+    /** Underlying list element: `"ul"` (default) or `"ol"` for ordered lists. */
+    as?: "ul" | "ol";
     className?: string;
     children: ReactNode;
 };

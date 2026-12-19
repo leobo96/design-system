@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 import { revealRow, useReveal } from "../../lib/motion";
 
 export type RevealListProps = {
+  /** Underlying list element: `"ul"` (default) or `"ol"` for ordered lists. */
+  as?: "ul" | "ol";
   className?: string;
   children: ReactNode;
 };
@@ -34,8 +36,9 @@ const RevealListItem = ({ className, children }: RevealListItemProps) => {
 };
 
 export const RevealList: RevealListComponent = Object.assign(
-  ({ className, children }: RevealListProps) => (
-    <ul className={className}>{children}</ul>
-  ),
+  ({ as = "ul", className, children }: RevealListProps) => {
+    const Tag = as;
+    return <Tag className={className}>{children}</Tag>;
+  },
   { Item: RevealListItem }
 );
