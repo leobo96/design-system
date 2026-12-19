@@ -37,6 +37,22 @@ export { Palette, type PaletteProps } from "./components/WikiLayout/Palette";
 export { Footer, type FooterProps } from "./components/WikiLayout/Footer";
 export { useTheme, type Theme } from "./components/WikiLayout/useTheme";
 
+// Site layout: abstract document shell + navigation + colophon.
+// Sites inject their own content (nav items, signature, theme state) via props.
+export {
+  SiteLayout,
+  type SiteLayoutProps,
+} from "./components/SiteLayout/SiteLayout";
+export {
+  Navigation,
+  type SiteHeaderProps,
+} from "./components/SiteLayout/Navigation";
+export { Colophon, type ColophonProps } from "./components/SiteLayout/Colophon";
+export { useScrollSpy } from "./components/SiteLayout/useScrollSpy";
+export type {
+  ThemeToggleProps,
+} from "./components/SiteLayout/types";
+
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a

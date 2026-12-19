@@ -100,6 +100,11 @@
     "./src/components/WikiLayout/Palette": "./dist/components/WikiLayout/Palette.js",
     "./src/components/WikiLayout/Footer": "./dist/components/WikiLayout/Footer.js",
     "./src/components/WikiLayout/useTheme": "./dist/components/WikiLayout/useTheme.js",
+    "./src/components/SiteLayout": "./dist/components/SiteLayout/SiteLayout.js",
+    "./src/components/SiteLayout/Navigation": "./dist/components/SiteLayout/Navigation.js",
+    "./src/components/SiteLayout/Colophon": "./dist/components/SiteLayout/Colophon.js",
+    "./src/components/SiteLayout/useScrollSpy": "./dist/components/SiteLayout/useScrollSpy.js",
+    "./src/components/SiteLayout/types": "./dist/components/SiteLayout/types.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
   }
