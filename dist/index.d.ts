@@ -19,5 +19,6 @@ export { LinkList, type LinkItem } from "./components/LinkList/LinkList";
 export { DataList, type DataItem } from "./components/DataList/DataList";
 export { RevealList, type RevealListProps, type RevealListItemProps } from "./components/RevealList/RevealList";
 export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
+export { Layout, type LayoutProps } from "./components/Layout/Layout";
 export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
 //# sourceMappingURL=index.d.ts.map
