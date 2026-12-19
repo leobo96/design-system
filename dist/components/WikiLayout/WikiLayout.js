@@ -17,13 +17,13 @@ import { Footer } from "./Footer";
 // is injected by the caller as the `shim` prop.
 // Resolves the saved choice (light | dark | auto) into data-theme before
 // first paint. Injected by the caller as the `themeScript` prop.
-export function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, children, }) {
+export function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }) {
     const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean);
     const lang = isLang(seg[0] || '') ? seg[0] : 'en';
     const s = t(lang);
     useEffect(() => {
         document.getElementById('page-title')?.focus({ preventScroll: false });
     }, []);
-    return (_jsxs(Layout, { lang: lang, headExtra: _jsxs(_Fragment, { children: [_jsx("meta", { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#EDE6DA" }), _jsx("meta", { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#2D292E" }), _jsx("meta", { name: "color-scheme", content: "light dark" }), _jsx("script", { dangerouslySetInnerHTML: { __html: themeScript } }), _jsx("script", { dangerouslySetInnerHTML: { __html: shim } })] }), bodyChrome: _jsxs(_Fragment, { children: [_jsx(SkipLink, { to: "page-title", children: t(lang).skipToContent }), _jsx(Header, { lang: lang, seg: seg, basePath: basePath, t: t, Ast: Ast, navItems: navItems, siteName: siteName }), _jsx(Palette, { lang: lang, basePath: basePath, t: t, searchEntries: searchEntries, suggestions: suggestions, openEvent: openEvent })] }), children: [_jsx("main", { id: "main", tabIndex: -1, className: "min-h-screen outline-none", children: children }), _jsx(Footer, { lang: lang, t: t, Ast: Ast, siteName: siteName, sourceUrl: sourceUrl })] }));
+    return (_jsxs(Layout, { lang: lang, headExtra: _jsxs(_Fragment, { children: [_jsx("meta", { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#EDE6DA" }), _jsx("meta", { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#2D292E" }), _jsx("meta", { name: "color-scheme", content: "light dark" }), _jsx("script", { dangerouslySetInnerHTML: { __html: themeScript } }), _jsx("script", { dangerouslySetInnerHTML: { __html: shim } }), headExtra] }), bodyChrome: _jsxs(_Fragment, { children: [_jsx(SkipLink, { to: "page-title", children: t(lang).skipToContent }), _jsx(Header, { lang: lang, seg: seg, basePath: basePath, t: t, Ast: Ast, navItems: navItems, siteName: siteName }), _jsx(Palette, { lang: lang, basePath: basePath, t: t, searchEntries: searchEntries, suggestions: suggestions, openEvent: openEvent })] }), bodyScripts: bodyScripts, children: [_jsx("main", { id: "main", tabIndex: -1, className: "min-h-screen outline-none", children: children }), _jsx(Footer, { lang: lang, t: t, Ast: Ast, siteName: siteName, sourceUrl: sourceUrl })] }));
 }
 //# sourceMappingURL=WikiLayout.js.map

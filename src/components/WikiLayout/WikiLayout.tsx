@@ -27,6 +27,10 @@ export type WikiLayoutProps = {
   openEvent: string;
   suggestions: string[];
   sourceUrl: string;
+  /** Extra elements rendered inside <head>, after the theme metas (e.g. router HeadContent). */
+  headExtra?: ReactNode;
+  /** Elements rendered inside <body> after children (e.g. router Scripts). */
+  bodyScripts?: ReactNode;
   /** Child routes rendered inside <main>. */
   children: ReactNode;
 };
@@ -49,6 +53,8 @@ export function WikiLayout({
   openEvent,
   suggestions,
   sourceUrl,
+  headExtra,
+  bodyScripts,
   children,
 }: WikiLayoutProps) {
   const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean)
@@ -75,6 +81,7 @@ export function WikiLayout({
           <meta name="color-scheme" content="light dark" />
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
           <script dangerouslySetInnerHTML={{ __html: shim }} />
+          {headExtra}
         </>
       }
       bodyChrome={
@@ -103,6 +110,7 @@ export function WikiLayout({
           />
         </>
       }
+      bodyScripts={bodyScripts}
     >
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
         {children}
