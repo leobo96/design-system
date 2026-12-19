@@ -22,10 +22,20 @@ export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote/
 export { LinkList, type LinkItem } from "./components/LinkList/LinkList";
 export { DataList, type DataItem } from "./components/DataList/DataList";
 export { RevealList, type RevealListProps, type RevealListItemProps } from "./components/RevealList/RevealList";
+export { EntryList, type EntryListProps } from "./components/EntryList/EntryList";
+export { EntryItem, type EntryItemProps } from "./components/EntryList/EntryItem";
+export { EntryTitle, type EntryTitleProps } from "./components/EntryList/EntryTitle";
+export { Segments, type Segment } from "./components/EntryList/Segments";
+export type { Entry, EntryGroup, Logo } from "./components/EntryList/types";
 export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
 export { Layout, type LayoutProps } from "./components/Layout/Layout";
 export { DocsPageLayout, type DocsPageLayoutProps } from "./components/DocsPageLayout/DocsPageLayout";
 export { PageFoot, type PageFootProps } from "./components/PageFoot/PageFoot";
+export { WikiLayout, type WikiLayoutProps } from "./components/WikiLayout/WikiLayout";
+export { Header, type HeaderProps } from "./components/Header/Header";
+export { Palette, type PaletteProps } from "./components/Palette/Palette";
+export { Footer, type FooterProps } from "./components/Footer/Footer";
+export { useTheme, type Theme } from "./lib/useTheme";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.

@@ -21,10 +21,19 @@ export { FallbackNote } from "./components/FallbackNote/FallbackNote";
 export { LinkList } from "./components/LinkList/LinkList";
 export { DataList } from "./components/DataList/DataList";
 export { RevealList } from "./components/RevealList/RevealList";
+export { EntryList } from "./components/EntryList/EntryList";
+export { EntryItem } from "./components/EntryList/EntryItem";
+export { EntryTitle } from "./components/EntryList/EntryTitle";
+export { Segments } from "./components/EntryList/Segments";
 export { Reveal } from "./components/Reveal/Reveal";
 export { Layout } from "./components/Layout/Layout";
 export { DocsPageLayout } from "./components/DocsPageLayout/DocsPageLayout";
 export { PageFoot } from "./components/PageFoot/PageFoot";
+export { WikiLayout } from "./components/WikiLayout/WikiLayout";
+export { Header } from "./components/Header/Header";
+export { Palette } from "./components/Palette/Palette";
+export { Footer } from "./components/Footer/Footer";
+export { useTheme } from "./lib/useTheme";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a
