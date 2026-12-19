@@ -6,8 +6,8 @@
 // sites, so this component owns presentation only, not URL construction.
 import type { ReactNode } from "react";
 import { type Role } from "../Typography/Typography";
-import { LinkList } from "../LinkList";
-import { IndexSection } from "../IndexSection";
+import { LinkList } from "../LinkList/LinkList";
+import { IndexSection } from "../IndexSection/IndexSection";
 
 export type GroupedLinkListItem = {
   href: string;
@@ -39,7 +39,6 @@ export function GroupedLinkList({
   groups,
   items,
   variant = "default",
-  className,
   titlePreset,
   titleClassName = "phone:w-sidebar",
   descriptionClassName = "text-text-secondary",
@@ -48,7 +47,6 @@ export function GroupedLinkList({
   groups?: GroupedLinkListGroup[];
   items?: GroupedLinkListItem[];
   variant?: "default" | "card" | "tight";
-  className?: string;
   titlePreset?: Role;
   titleClassName?: string;
   descriptionClassName?: string;
@@ -62,7 +60,7 @@ export function GroupedLinkList({
     metaClassName: item.metaClassName ?? metaClassName,
   });
   const renderItems = (list: GroupedLinkListItem[]) => (
-    <LinkList items={list.map(apply)} variant={variant} className={className} />
+    <LinkList items={list.map(apply)} variant={variant} />
   );
   if (groups) {
     return (

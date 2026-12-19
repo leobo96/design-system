@@ -1,7 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
-import { LinkList } from "../LinkList";
-import { IndexSection } from "../IndexSection";
-export function GroupedLinkList({ groups, items, variant = "default", className, titlePreset, titleClassName = "phone:w-sidebar", descriptionClassName = "text-text-secondary", metaClassName = "font-mono text-13 text-text-secondary", }) {
+import { LinkList } from "../LinkList/LinkList";
+import { IndexSection } from "../IndexSection/IndexSection";
+export function GroupedLinkList({ groups, items, variant = "default", titlePreset, titleClassName = "phone:w-sidebar", descriptionClassName = "text-text-secondary", metaClassName = "font-mono text-13 text-text-secondary", }) {
     const apply = (item) => ({
         ...item,
         titlePreset: item.titlePreset ?? titlePreset,
@@ -9,7 +9,7 @@ export function GroupedLinkList({ groups, items, variant = "default", className,
         descriptionClassName: item.descriptionClassName ?? descriptionClassName,
         metaClassName: item.metaClassName ?? metaClassName,
     });
-    const renderItems = (list) => (_jsx(LinkList, { items: list.map(apply), variant: variant, className: className }));
+    const renderItems = (list) => (_jsx(LinkList, { items: list.map(apply), variant: variant }));
     if (groups) {
         return (_jsx(_Fragment, { children: groups.map((g) => (_jsx(IndexSection, { id: g.id, title: g.title, children: renderItems(g.items) }, g.id))) }));
     }

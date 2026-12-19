@@ -8,8 +8,6 @@ import { Typography } from "../Typography/Typography";
 
 type SectionGroupProps = {
   label: string;
-  /** Extra classes on the wrapper div. */
-  className?: string;
   /** Extra classes on the heading h3. */
   headingClassName?: string;
   children: ReactNode;
@@ -17,12 +15,11 @@ type SectionGroupProps = {
 
 export function SectionGroup({
   label,
-  className,
   headingClassName,
   children,
 }: SectionGroupProps) {
   return (
-    <div className={cx("mt-28 first-of-type:mt-8", className)}>
+    <div className="mt-28 first-of-type:mt-8">
       <h3 className={cx("mb-2", headingClassName)}>
         <Typography preset="groupLabel" as="span">
           {label}

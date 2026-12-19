@@ -1,26 +1,26 @@
 // Shared component library for @leobo96/design-system.
 // Every component uses only theme.css tokens — nothing from SITE-ONLY.md.
 // Sites import what they need and add their own extensions on top.
-export { Typography } from "./components/Typography";
-export { Section } from "./components/Section";
-export { CodeBlock } from "./components/CodeBlock";
-export { SkipLink } from "./components/SkipLink";
-export { Chip } from "./components/Chip";
-export { ExternalLink } from "./components/ExternalLink";
-export { Button } from "./components/Button";
-export { Icon } from "./components/Icon";
-export { MilanTime } from "./components/MilanTime";
-export { SignatureRule } from "./components/SignatureRule";
-export { LinkRow } from "./components/LinkRow";
-export { IndexSection } from "./components/IndexSection";
-export { SectionGroup } from "./components/SectionGroup";
-export { PageFooter } from "./components/PageFooter";
-export { ThemeToggle } from "./components/ThemeToggle";
-export { InstallCommand } from "./components/InstallCommand";
-export { FallbackNote } from "./components/FallbackNote";
-export { LinkList } from "./components/LinkList";
-export { DataList } from "./components/DataList";
-export { RevealList } from "./components/RevealList";
+export { Typography } from "./components/Typography/Typography";
+export { Section } from "./components/Section/Section";
+export { CodeBlock } from "./components/CodeBlock/CodeBlock";
+export { SkipLink } from "./components/SkipLink/SkipLink";
+export { Chip } from "./components/Chip/Chip";
+export { ExternalLink } from "./components/ExternalLink/ExternalLink";
+export { Button } from "./components/Button/Button";
+export { Icon } from "./components/Icon/Icon";
+export { MilanTime } from "./components/MilanTime/MilanTime";
+export { SignatureRule } from "./components/SignatureRule/SignatureRule";
+export { LinkRow } from "./components/LinkRow/LinkRow";
+export { IndexSection } from "./components/IndexSection/IndexSection";
+export { SectionGroup } from "./components/SectionGroup/SectionGroup";
+export { PageFooter } from "./components/PageFooter/PageFooter";
+export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+export { InstallCommand } from "./components/InstallCommand/InstallCommand";
+export { FallbackNote } from "./components/FallbackNote/FallbackNote";
+export { LinkList } from "./components/LinkList/LinkList";
+export { DataList } from "./components/DataList/DataList";
+export { RevealList } from "./components/RevealList/RevealList";
 export { Reveal } from "./components/Reveal/Reveal";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.

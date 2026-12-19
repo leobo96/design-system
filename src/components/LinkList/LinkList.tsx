@@ -98,14 +98,12 @@ const linkMeta = tv({
 export function LinkList({
   items,
   variant = "default",
-  className,
 }: {
   items: LinkItem[];
   variant?: "default" | "card" | "tight";
-  className?: string;
 }) {
   return (
-    <ul className={cx(linkList({ variant }), className)}>
+    <ul className={linkList({ variant })}>
       {items.map((item) => (
         <li key={item.href} className={linkItem({ variant })}>
           <a

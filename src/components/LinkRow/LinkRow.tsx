@@ -11,17 +11,9 @@ type LinkRowProps = {
   title: ReactNode;
   description?: ReactNode;
   meta?: ReactNode;
-  /** Extra classes on the link container. */
-  className?: string;
   /** Typography role for the title. Replaces titleClassName for type; layout
-     classes still belong on titleClassName. */
+     classes still belong on titlePreset. */
   titlePreset?: Role;
-  /** Extra classes on the title span (layout only — typography goes via titlePreset). */
-  titleClassName?: string;
-  /** Extra classes on the description span. */
-  descriptionClassName?: string;
-  /** Extra classes on the meta span. */
-  metaClassName?: string;
   /** Phone layout: row on small viewports. Default true. */
   phone?: boolean;
 };
@@ -31,23 +23,15 @@ export function LinkRow({
   title,
   description,
   meta,
-  className,
   titlePreset,
-  titleClassName,
-  descriptionClassName,
-  metaClassName,
   phone = true,
 }: LinkRowProps) {
   return (
     <a
       href={href}
-      className={cx(
-        "flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline",
-        phone && "phone:flex-row phone:items-baseline phone:gap-16",
-        className,
-      )}
+      className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline"
     >
-      <span className={cx("shrink-0", titleClassName)}>
+      <span className="shrink-0">
         {titlePreset ? (
           <Typography preset={titlePreset} as="span">
             {title}
@@ -57,12 +41,10 @@ export function LinkRow({
         )}
       </span>
       {description ? (
-        <span className={cx("flex-1", descriptionClassName)}>{description}</span>
+        <span className="flex-1">{description}</span>
       ) : null}
       {meta ? (
-        <span className={cx("shrink-0 font-mono text-13 text-text-secondary", metaClassName)}>
-          {meta}
-        </span>
+        <span className="shrink-0 font-mono text-13 text-text-secondary">{meta}</span>
       ) : null}
     </a>
   );

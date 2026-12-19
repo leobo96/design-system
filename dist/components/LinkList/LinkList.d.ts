@@ -26,9 +26,8 @@ export type LinkItem = {
  * Use `variant` to control density: `default` (gap-4), `card` (gap-8 + padded),
  * or `tight` (gap-2).
  */
-export declare function LinkList({ items, variant, className, }: {
+export declare function LinkList({ items, variant, }: {
     items: LinkItem[];
     variant?: "default" | "card" | "tight";
-    className?: string;
 }): import("react").JSX.Element;
 //# sourceMappingURL=LinkList.d.ts.map

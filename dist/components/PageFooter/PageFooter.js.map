@@ -1,1 +1,1 @@
-{"version":3,"file":"PageFooter.js","sources":["../../../src/components/PageFooter/PageFooter.tsx"],"names":[],"mappings":";AAIA,OAAO,EAAE,EAAE,EAAE,MAAM,wBAAwB,CAAC;AAQ5C,MAAM,UAAU,UAAU,CAAC,EAAE,SAAS,EAAE,QAAQ,EAAmB;IACjE,OAAO,CACL,iBACE,SAAS,EAAE,EAAE,CACX,iIAAiI,EACjI,SAAS,CACV,YAEA,QAAQ,GACF,CACV,CAAC;AACJ,CAAC"}
+{"version":3,"file":"PageFooter.js","sources":["../../../src/components/PageFooter/PageFooter.tsx"],"names":[],"mappings":";AASA,MAAM,UAAU,UAAU,CAAC,EAAE,QAAQ,EAAmB;IACtD,OAAO,CACL,iBACE,SAAS,EAAC,iIAAiI,YAE1I,QAAQ,GACF,CACV,CAAC;AACJ,CAAC"}

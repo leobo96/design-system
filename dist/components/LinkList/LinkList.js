@@ -68,7 +68,7 @@ const linkMeta = tv({
  * Use `variant` to control density: `default` (gap-4), `card` (gap-8 + padded),
  * or `tight` (gap-2).
  */
-export function LinkList({ items, variant = "default", className, }) {
-    return (_jsx("ul", { className: cx(linkList({ variant }), className), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: item.titlePreset ? (_jsx(Typography, { preset: item.titlePreset, as: "span", children: item.label })) : (item.label) }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: cx(linkMeta({ variant }), item.metaClassName), children: item.meta })) : null] }) }, item.href))) }));
+export function LinkList({ items, variant = "default", }) {
+    return (_jsx("ul", { className: linkList({ variant }), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: item.titlePreset ? (_jsx(Typography, { preset: item.titlePreset, as: "span", children: item.label })) : (item.label) }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: cx(linkMeta({ variant }), item.metaClassName), children: item.meta })) : null] }) }, item.href))) }));
 }
 //# sourceMappingURL=LinkList.js.map

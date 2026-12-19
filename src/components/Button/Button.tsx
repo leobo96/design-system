@@ -5,7 +5,7 @@ const button = tv({
   base: "inline-flex min-h-44 items-center justify-center rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary transition-colors hover:border-text-primary",
 });
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   children: ReactNode;
 };
 

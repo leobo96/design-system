@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cx, tv } from "tailwind-variants/lite";
+import { tv } from "tailwind-variants/lite";
 import { Typography } from "../Typography/Typography";
 
 export type DataItem = {
@@ -28,14 +28,12 @@ const dataList = tv({
 export function DataList({
   items,
   variant = "default",
-  className,
 }: {
   items: DataItem[];
   variant?: "default" | "compact";
-  className?: string;
 }) {
   return (
-    <ul className={cx(dataList({ variant }), className)}>
+    <ul className={dataList({ variant })}>
       {items.map((item, i) => (
         <li key={i}>
           <Typography preset="controlLabel" as="span">

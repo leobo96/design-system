@@ -30,10 +30,10 @@ export function InstallCommand({
       <code className="font-mono text-14 whitespace-nowrap text-text-primary">
         {command}
       </code>
-      <Button
-        aria-live="polite"
-        className="ml-auto shrink-0"
-        onClick={async () => {
+      <div className="ml-auto shrink-0">
+        <Button
+          aria-live="polite"
+          onClick={async () => {
           try {
             await navigator.clipboard.writeText(command)
             setCopied(true)
@@ -43,6 +43,7 @@ export function InstallCommand({
       >
         {copied ? copiedLabel : copyLabel}
       </Button>
+      </div>
     </div>
   )
 }

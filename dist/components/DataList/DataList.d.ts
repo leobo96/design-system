@@ -11,9 +11,8 @@ export type DataItem = {
  * Each item renders as `<li><Typography label/><Typography value/></li>`.
  * Use `variant="compact"` for tighter spacing.
  */
-export declare function DataList({ items, variant, className, }: {
+export declare function DataList({ items, variant, }: {
     items: DataItem[];
     variant?: "default" | "compact";
-    className?: string;
 }): import("react").JSX.Element;
 //# sourceMappingURL=DataList.d.ts.map

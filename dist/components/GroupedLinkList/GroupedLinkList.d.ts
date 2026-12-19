@@ -24,11 +24,10 @@ export type GroupedLinkListGroup = {
     title: string;
     items: GroupedLinkListItem[];
 };
-export declare function GroupedLinkList({ groups, items, variant, className, titlePreset, titleClassName, descriptionClassName, metaClassName, }: {
+export declare function GroupedLinkList({ groups, items, variant, titlePreset, titleClassName, descriptionClassName, metaClassName, }: {
     groups?: GroupedLinkListGroup[];
     items?: GroupedLinkListItem[];
     variant?: "default" | "card" | "tight";
-    className?: string;
     titlePreset?: Role;
     titleClassName?: string;
     descriptionClassName?: string;

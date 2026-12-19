@@ -9,13 +9,13 @@ import { Button } from "../Button/Button";
  */
 export function InstallCommand({ command, copiedLabel = "copied", copyLabel = "copy", }) {
     const [copied, setCopied] = useState(false);
-    return (_jsxs("div", { className: "flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12", children: [_jsx(Typography, { preset: "controlLabel", as: "span", "aria-hidden": "true", children: "$" }), _jsx("code", { className: "font-mono text-14 whitespace-nowrap text-text-primary", children: command }), _jsx(Button, { "aria-live": "polite", className: "ml-auto shrink-0", onClick: async () => {
-                    try {
-                        await navigator.clipboard.writeText(command);
-                        setCopied(true);
-                        setTimeout(() => setCopied(false), 1400);
-                    }
-                    catch { }
-                }, children: copied ? copiedLabel : copyLabel })] }));
+    return (_jsxs("div", { className: "flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12", children: [_jsx(Typography, { preset: "controlLabel", as: "span", "aria-hidden": "true", children: "$" }), _jsx("code", { className: "font-mono text-14 whitespace-nowrap text-text-primary", children: command }), _jsx("div", { className: "ml-auto shrink-0", children: _jsx(Button, { "aria-live": "polite", onClick: async () => {
+                        try {
+                            await navigator.clipboard.writeText(command);
+                            setCopied(true);
+                            setTimeout(() => setCopied(false), 1400);
+                        }
+                        catch { }
+                    }, children: copied ? copiedLabel : copyLabel }) })] }));
 }
 //# sourceMappingURL=InstallCommand.js.map

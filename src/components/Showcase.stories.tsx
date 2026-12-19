@@ -114,9 +114,11 @@ export const AllComponents: Story = {
         <Typography preset="groupLabel" as="span" style={{ display: 'block', marginBottom: 16 }}>
           ExternalLink &amp; Icon
         </Typography>
-        <ExternalLink href="https://leobo96.github.io" className="flex items-center gap-4">
-          Visit leobo96.github.io <Icon id="external" />
-        </ExternalLink>
+        <div className="flex items-center gap-4">
+          <ExternalLink href="https://leobo96.github.io">
+            Visit leobo96.github.io <Icon id="external" />
+          </ExternalLink>
+        </div>
 
         <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
           Button &amp; Chip
