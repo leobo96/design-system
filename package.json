@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
