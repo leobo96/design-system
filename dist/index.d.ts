@@ -32,5 +32,10 @@ export { Header, type HeaderProps } from "./components/WikiLayout/Header";
 export { Palette, type PaletteProps } from "./components/WikiLayout/Palette";
 export { Footer, type FooterProps } from "./components/WikiLayout/Footer";
 export { useTheme, type Theme } from "./components/WikiLayout/useTheme";
+export { SiteLayout, type SiteLayoutProps, } from "./components/SiteLayout/SiteLayout";
+export { Navigation, type SiteHeaderProps, } from "./components/SiteLayout/Navigation";
+export { Colophon, type ColophonProps } from "./components/SiteLayout/Colophon";
+export { useScrollSpy } from "./components/SiteLayout/useScrollSpy";
+export type { ThemeToggleProps, } from "./components/SiteLayout/types";
 export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
 //# sourceMappingURL=index.d.ts.map
