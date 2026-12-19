@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -83,6 +83,7 @@
     "./src/components/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/Sidebar/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/DataList": "./dist/components/DataList.js",
+    "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
   }
 }
