@@ -9,9 +9,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
 import { HeadContent, Outlet, Scripts, useRouter, useLocation } from "@tanstack/react-router";
 import { SkipLink } from "../SkipLink/SkipLink";
-import { Header } from "../Header/Header";
-import { Palette } from "../Palette/Palette";
-import { Footer } from "../Footer/Footer";
+import { Header } from "./Header";
+import { Palette } from "./Palette";
+import { Footer } from "./Footer";
 
 export type Lang = 'en' | 'it';
 

@@ -3,7 +3,7 @@ export const OPEN_EVENT = 'wiki:open-palette'
 
 import { Link } from '@tanstack/react-router'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
-import { useTheme } from '../../lib/useTheme'
+import { useTheme } from './useTheme'
 import { useEffect, useState, type ReactNode } from 'react'
 
 export type Lang = 'en' | 'it'

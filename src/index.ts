@@ -32,10 +32,10 @@ export { Layout, type LayoutProps } from "./components/Layout/Layout";
 export { DocsPageLayout, type DocsPageLayoutProps } from "./components/DocsPageLayout/DocsPageLayout";
 export { PageFoot, type PageFootProps } from "./components/PageFoot/PageFoot";
 export { WikiLayout, type WikiLayoutProps } from "./components/WikiLayout/WikiLayout";
-export { Header, type HeaderProps } from "./components/Header/Header";
-export { Palette, type PaletteProps } from "./components/Palette/Palette";
-export { Footer, type FooterProps } from "./components/Footer/Footer";
-export { useTheme, type Theme } from "./lib/useTheme";
+export { Header, type HeaderProps } from "./components/WikiLayout/Header";
+export { Palette, type PaletteProps } from "./components/WikiLayout/Palette";
+export { Footer, type FooterProps } from "./components/WikiLayout/Footer";
+export { useTheme, type Theme } from "./components/WikiLayout/useTheme";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.

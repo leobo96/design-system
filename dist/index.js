@@ -30,10 +30,10 @@ export { Layout } from "./components/Layout/Layout";
 export { DocsPageLayout } from "./components/DocsPageLayout/DocsPageLayout";
 export { PageFoot } from "./components/PageFoot/PageFoot";
 export { WikiLayout } from "./components/WikiLayout/WikiLayout";
-export { Header } from "./components/Header/Header";
-export { Palette } from "./components/Palette/Palette";
-export { Footer } from "./components/Footer/Footer";
-export { useTheme } from "./lib/useTheme";
+export { Header } from "./components/WikiLayout/Header";
+export { Palette } from "./components/WikiLayout/Palette";
+export { Footer } from "./components/WikiLayout/Footer";
+export { useTheme } from "./components/WikiLayout/useTheme";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a

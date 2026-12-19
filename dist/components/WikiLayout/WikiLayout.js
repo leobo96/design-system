@@ -10,9 +10,9 @@ import { useEffect, useRef } from "react";
 import { Layout } from "../Layout/Layout";
 import { HeadContent, Outlet, Scripts, useRouter, useLocation } from "@tanstack/react-router";
 import { SkipLink } from "../SkipLink/SkipLink";
-import { Header } from "../Header/Header";
-import { Palette } from "../Palette/Palette";
-import { Footer } from "../Footer/Footer";
+import { Header } from "./Header";
+import { Palette } from "./Palette";
+import { Footer } from "./Footer";
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
 // is injected by the caller as the `shim` prop.
