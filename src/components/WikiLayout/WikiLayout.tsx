@@ -15,6 +15,8 @@ import { Footer } from "./Footer";
 export type Lang = 'en' | 'it';
 
 export type WikiLayoutProps = {
+  /** Current pathname, injected by the host router so SSR/prerender never reads window. */
+  pathname: string;
   basePath: () => string;
   isLang: (v: string) => v is Lang;
   t: (lang: Lang) => Record<string, string>;
@@ -41,6 +43,7 @@ export type WikiLayoutProps = {
 // Resolves the saved choice (light | dark | auto) into data-theme before
 // first paint. Injected by the caller as the `themeScript` prop.
 export function WikiLayout({
+  pathname,
   basePath,
   isLang,
   t,
@@ -57,7 +60,7 @@ export function WikiLayout({
   bodyScripts,
   children,
 }: WikiLayoutProps) {
-  const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean)
+  const seg = pathname.replace(basePath(), '').split('/').filter(Boolean)
   const lang: Lang = isLang(seg[0] || '') ? (seg[0] as Lang) : 'en'
   const s = t(lang)
   useEffect(() => {

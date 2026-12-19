@@ -47,8 +47,8 @@ export declare const revealRow: {
     };
 };
 export declare function motionReduced(): boolean;
-export declare function useReveal(): {
-    ref: import("react").RefObject<HTMLElement | null>;
+export declare function useReveal<T extends HTMLElement = HTMLElement>(): {
+    ref: import("react").RefObject<T | null>;
     visible: boolean;
 };
 //# sourceMappingURL=motion.d.ts.map

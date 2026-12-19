@@ -17,8 +17,8 @@ import { Footer } from "./Footer";
 // is injected by the caller as the `shim` prop.
 // Resolves the saved choice (light | dark | auto) into data-theme before
 // first paint. Injected by the caller as the `themeScript` prop.
-export function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }) {
-    const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean);
+export function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }) {
+    const seg = pathname.replace(basePath(), '').split('/').filter(Boolean);
     const lang = isLang(seg[0] || '') ? seg[0] : 'en';
     const s = t(lang);
     useEffect(() => {

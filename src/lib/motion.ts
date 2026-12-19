@@ -68,9 +68,9 @@ export function motionReduced(): boolean {
    Visible by default on the server and under reduced motion. The ref is
    intentionally element-agnostic (not <li>-tied) so any motion element can
    use it; callers render their own element. */
-export function useReveal() {
+export function useReveal<T extends HTMLElement = HTMLElement>() {
   const [visible, setVisible] = useState(() => motionReduced());
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<T | null>(null);
   useEffect(() => {
     if (visible || motionReduced()) return;
     const el = ref.current;

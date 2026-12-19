@@ -57,7 +57,7 @@ const RevealListItem = ({
   stack = false,
   children,
 }: RevealListItemProps) => {
-  const { ref, visible } = useReveal();
+  const { ref, visible } = useReveal<HTMLLIElement>();
   return (
     <motion.li
       ref={ref}

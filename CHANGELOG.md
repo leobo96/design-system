@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.17
+
+- `WikiLayout` takes the current `pathname` as a prop instead of reading `window.location` during render, so TanStack Start SSR/prerender works. `DocsPageLayout` and `WikiLayout` are exported for the toolkit wiki.
+
 ## 0.3.8
 
 - Storybook latest (11.0.7) without addons — addons@8.x incompatible with v11
