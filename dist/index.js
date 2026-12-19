@@ -20,4 +20,7 @@ export { InstallCommand } from "./components/InstallCommand";
 export { FallbackNote } from "./components/FallbackNote";
 export { LinkList } from "./components/LinkList";
 export { DataList } from "./components/DataList";
+// Motion primitives (variants, durations, easing, motionReduced, useReveal).
+// Callers apply them to their own motion elements — no element is extracted here.
+export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
 //# sourceMappingURL=index.js.map

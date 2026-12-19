@@ -21,3 +21,16 @@ export { InstallCommand, type InstallCommandProps } from "./components/InstallCo
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote";
 export { LinkList, type LinkItem } from "./components/LinkList";
 export { DataList, type DataItem } from "./components/DataList";
+
+// Motion primitives (variants, durations, easing, motionReduced, useReveal).
+// Callers apply them to their own motion elements — no element is extracted here.
+export {
+  MOTION_DURATION,
+  MOTION_EASE,
+  HERO_STAGGER_CHILDREN,
+  heroContainer,
+  heroChild,
+  revealRow,
+  motionReduced,
+  useReveal,
+} from "./lib/motion";
