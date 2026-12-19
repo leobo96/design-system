@@ -1,13 +1,12 @@
 // Wiki layout shell: abstract document shell that delegates <html><head><body>
 // to Layout from the design system. The site supplies site-specific head
 // (theme-color, theme boot script, SHIM) and body chrome (SkipLink, Header,
-// Palette) plus the footer. Children render inside <main> with an Outlet.
+// Palette) plus the footer. Children render inside <main>.
 //
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
-import { HeadContent, Outlet, Scripts, useRouter, useLocation } from "@tanstack/react-router";
 import { SkipLink } from "../SkipLink/SkipLink";
 import { Header } from "./Header";
 import { Palette } from "./Palette";
@@ -28,6 +27,8 @@ export type WikiLayoutProps = {
   openEvent: string;
   suggestions: string[];
   sourceUrl: string;
+  /** Child routes rendered inside <main>. */
+  children: ReactNode;
 };
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
@@ -48,41 +49,14 @@ export function WikiLayout({
   openEvent,
   suggestions,
   sourceUrl,
+  children,
 }: WikiLayoutProps) {
-  const location = useLocation()
-  const router = useRouter()
-  // Internal <a href> links navigate client-side (no full reload). Modified
-  // clicks, targets, downloads, other origins and non-wiki paths keep the browser default.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
-      const u = new URL(a.href)
-      const base = basePath()
-      if (u.origin !== window.location.origin || !u.pathname.startsWith(`${base}/`)) return
-      const to = u.pathname.slice(base.length)
-      if (!to.startsWith('/en/') && !to.startsWith('/it/')) return
-      if (to === window.location.pathname.slice(base.length) && u.hash) return
-      e.preventDefault()
-      router.navigate({ to: to as any, hash: u.hash.slice(1) || undefined })
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [router])
-  const seg = location.pathname.replace(basePath(), '').split('/').filter(Boolean)
+  const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean)
   const lang: Lang = isLang(seg[0] || '') ? (seg[0] as Lang) : 'en'
   const s = t(lang)
-  const first = useRef(true)
-  // After a client-side navigation, move focus to the page title so keyboard and
-  // screen-reader users land on the new content (not on the first load).
   useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
-    }
     document.getElementById('page-title')?.focus({ preventScroll: false })
-  }, [location.pathname])
+  }, [])
   return (
     <Layout
       lang={lang}
@@ -99,7 +73,6 @@ export function WikiLayout({
             content="#2D292E"
           />
           <meta name="color-scheme" content="light dark" />
-          <HeadContent />
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
           <script dangerouslySetInnerHTML={{ __html: shim }} />
         </>
@@ -130,10 +103,9 @@ export function WikiLayout({
           />
         </>
       }
-      bodyScripts={<Scripts />}
     >
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
-        <Outlet />
+        {children}
       </main>
       <Footer lang={lang} t={t} Ast={Ast} siteName={siteName} sourceUrl={sourceUrl} />
     </Layout>

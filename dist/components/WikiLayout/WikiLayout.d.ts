@@ -13,6 +13,8 @@ export type WikiLayoutProps = {
     openEvent: string;
     suggestions: string[];
     sourceUrl: string;
+    /** Child routes rendered inside <main>. */
+    children: ReactNode;
 };
-export declare function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, }: WikiLayoutProps): import("react").JSX.Element;
+export declare function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, children, }: WikiLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=WikiLayout.d.ts.map

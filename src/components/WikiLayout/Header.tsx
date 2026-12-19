@@ -1,7 +1,6 @@
 // Event name used by Header to open the Palette and by Palette to listen for it.
 export const OPEN_EVENT = 'wiki:open-palette'
 
-import { Link } from '@tanstack/react-router'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
 import { useTheme } from './useTheme'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -41,25 +40,23 @@ export function Header({
   return (
     <>
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
-      <Link
-        to="/$lang"
-        params={{ lang } as any}
+      <a
+        href={`${basePath()}/${lang}`}
         aria-label={`${siteName} — wiki home`}
         className="font-serif text-24 font-semibold tracking-neg-5 text-text-primary no-underline"
       >
         {siteName}<Ast />
-      </Link>
+      </a>
       <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
         {navItems.map(([key, labelKey]) => (
-          <Link
+          <a
             key={key}
-            to={`/$lang/${key}` as any}
-            params={{ lang } as any}
+            href={`${basePath()}/${lang}/${key}`}
             aria-current={current(key) ? 'page' : undefined}
             className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
           >
             {s[labelKey]}
-          </Link>
+          </a>
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-12">
@@ -88,15 +85,14 @@ export function Header({
       <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 font-mono text-14 phone:hidden">
         <nav aria-label={s.primaryNav} className="flex items-center gap-4">
           {navItems.map(([key, labelKey]) => (
-            <Link
+            <a
               key={key}
-              to={`/$lang/${key}` as any}
-              params={{ lang } as any}
+              href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
               className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
             >
               {s[labelKey]}
-            </Link>
+            </a>
           ))}
         </nav>
         <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />

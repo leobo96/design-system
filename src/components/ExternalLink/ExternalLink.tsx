@@ -2,7 +2,7 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 
 export type ExternalLinkProps = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
-  "target" | "rel" | "className"
+  "target" | "rel"
 > & {
   children: ReactNode;
 };

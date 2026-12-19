@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from '@tanstack/react-router'
 
 export type Lang = 'en' | 'it'
 
@@ -21,7 +20,6 @@ export function Palette({ lang, basePath, t, searchEntries, suggestions, openEve
   const [entries, setEntries] = useState<any[] | null>(null)
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
-  const router = useRouter()
 
   const open = () => {
     if (!dialog.current?.open) dialog.current?.showModal()
@@ -57,7 +55,7 @@ export function Palette({ lang, basePath, t, searchEntries, suggestions, openEve
   const href = (h: any) => `${basePath()}/${lang}/${h.path}`
   const go = (h: any) => {
     dialog.current?.close()
-    router.navigate({ to: href(h) })
+    window.location.href = href(h)
   }
 
   return (

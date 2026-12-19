@@ -1,6 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
-import { useRouter } from '@tanstack/react-router';
 // Abstract search palette on a native <dialog>. All wiki-specific data is
 // injected via props so this file imports nothing from outside the design system.
 export function Palette({ lang, basePath, t, searchEntries, suggestions, openEvent }) {
@@ -10,7 +9,6 @@ export function Palette({ lang, basePath, t, searchEntries, suggestions, openEve
     const [entries, setEntries] = useState(null);
     const [q, setQ] = useState('');
     const [active, setActive] = useState(0);
-    const router = useRouter();
     const open = () => {
         if (!dialog.current?.open)
             dialog.current?.showModal();
@@ -45,7 +43,7 @@ export function Palette({ lang, basePath, t, searchEntries, suggestions, openEve
     const href = (h) => `${basePath()}/${lang}/${h.path}`;
     const go = (h) => {
         dialog.current?.close();
-        router.navigate({ to: href(h) });
+        window.location.href = href(h);
     };
     return (_jsx("dialog", { ref: dialog, "aria-label": s.paletteLabel, className: "m-auto mt-64 w-full max-w-measure rounded-4 border border-border-subtle bg-surface-page p-0 text-text-primary backdrop:bg-surface-dark/60", onClose: () => {
             setQ('');
