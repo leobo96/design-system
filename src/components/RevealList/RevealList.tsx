@@ -8,28 +8,17 @@ export type RevealListProps = {
   children: ReactNode;
 };
 
-/**
- * Reveal list: a `<ul>` whose items reveal once when they scroll into view
- * (450ms, ease-out), honouring prefers-reduced-motion and print.
- * Items are rendered through `RevealList.Item`, which owns the `<motion.li>`.
- */
-export function RevealList({ className, children }: RevealListProps) {
-  return <ul className={className}>{children}</ul>;
-}
-
 export type RevealListItemProps = {
   className?: string;
   children: ReactNode;
 };
 
-/**
- * Reveal list item: renders `<motion.li>` with the reveal motion. Owned by
- * `RevealList` — never extracted as a standalone `<li>` component.
- */
-export function RevealListItem({
-  className,
-  children,
-}: RevealListItemProps) {
+export type RevealListComponent = {
+  (props: RevealListProps): ReactNode;
+  Item: (props: RevealListItemProps) => ReactNode;
+};
+
+const RevealListItem = ({ className, children }: RevealListItemProps) => {
   const { ref, visible } = useReveal();
   return (
     <motion.li
@@ -42,6 +31,11 @@ export function RevealListItem({
       {children}
     </motion.li>
   );
-}
+};
 
-RevealList.Item = RevealListItem;
+export const RevealList: RevealListComponent = Object.assign(
+  ({ className, children }: RevealListProps) => (
+    <ul className={className}>{children}</ul>
+  ),
+  { Item: RevealListItem }
+);

@@ -1,15 +1,14 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { motion } from "motion/react";
-import { revealRow, useReveal } from "../../lib/motion";
+import { motionReduced } from "../../lib/motion";
 /**
- * Generic motion wrapper: renders a `motion` element with reveal-on-scroll
- * (450ms, ease-out), honouring prefers-reduced-motion and print.
- * Owned by design-system — sites never import `motion` directly.
+ * Generic motion wrapper: renders a `motion` element whose entrance is owned
+ * by design-system. Honours `prefers-reduced-motion` and print (renders
+ * static, no enter animation). Sites never import `motion` directly.
  */
-export function Reveal({ as = "div", variants, className, reveal = true, children, }) {
-    const { ref, visible } = useReveal();
+export function Reveal({ as = "div", variants, initial = "hidden", animate = "visible", className, children, }) {
+    const reduced = motionReduced();
     const Tag = motion[as];
-    const initial = reveal ? (visible ? "visible" : "hidden") : "visible";
-    return (_jsx(Tag, { ref: ref, variants: variants ?? revealRow, initial: initial, animate: "visible", className: className, children: children }));
+    return (_jsx(Tag, { variants: variants, initial: reduced ? "visible" : initial, animate: animate, className: className, children: children }));
 }
 //# sourceMappingURL=Reveal.js.map

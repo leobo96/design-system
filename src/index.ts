@@ -22,7 +22,6 @@ export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote"
 export { LinkList, type LinkItem } from "./components/LinkList";
 export { DataList, type DataItem } from "./components/DataList";
 export { RevealList, type RevealListProps } from "./components/RevealList";
-export { RevealListItem, type RevealListItemProps } from "./components/RevealList";
 export { Reveal, type RevealProps } from "./components/Reveal";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
