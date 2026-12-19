@@ -55,6 +55,7 @@
     "./DESIGN.md": "./DESIGN.md",
     "./package.json": "./package.json",
     "./src/components/Typography": "./dist/components/Typography/index.js",
+    "./src/components/Typography/Typography": "./dist/components/Typography/Typography.js",
     "./src/components/Section": "./dist/components/Section.js",
     "./src/components/CodeBlock": "./dist/components/CodeBlock.js",
     "./src/components/SkipLink": "./dist/components/SkipLink.js",
@@ -73,6 +74,14 @@
     "./src/components/FallbackNote": "./dist/components/FallbackNote.js",
     "./src/components/LinkList": "./dist/components/LinkList/index.js",
     "./src/components/GroupedLinkList": "./dist/components/GroupedLinkList/index.js",
+    "./src/components/Breadcrumb": "./dist/components/Breadcrumb/Breadcrumb.js",
+    "./src/components/Breadcrumb/Breadcrumb": "./dist/components/Breadcrumb/Breadcrumb.js",
+    "./src/components/OnThisPage": "./dist/components/OnThisPage/OnThisPage.js",
+    "./src/components/OnThisPage/OnThisPage": "./dist/components/OnThisPage/OnThisPage.js",
+    "./src/components/PrevNext": "./dist/components/PrevNext/PrevNext.js",
+    "./src/components/PrevNext/PrevNext": "./dist/components/PrevNext/PrevNext.js",
+    "./src/components/Sidebar": "./dist/components/Sidebar/Sidebar.js",
+    "./src/components/Sidebar/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/DataList": "./dist/components/DataList.js",
     "./src/index": "./dist/index.js"
   }
