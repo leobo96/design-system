@@ -20,7 +20,12 @@ export { InstallCommand } from "./components/InstallCommand";
 export { FallbackNote } from "./components/FallbackNote";
 export { LinkList } from "./components/LinkList";
 export { DataList } from "./components/DataList";
+export { RevealList } from "./components/RevealList";
+export { RevealListItem } from "./components/RevealList";
+export { Reveal } from "./components/Reveal";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
+// The `motion` library itself is NOT re-exported; design-system owns it as a
+// dependency and exposes motion-backed components instead.
 export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
 //# sourceMappingURL=index.js.map

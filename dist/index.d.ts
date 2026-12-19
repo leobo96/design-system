@@ -17,5 +17,8 @@ export { InstallCommand, type InstallCommandProps } from "./components/InstallCo
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote";
 export { LinkList, type LinkItem } from "./components/LinkList";
 export { DataList, type DataItem } from "./components/DataList";
+export { RevealList, type RevealListProps } from "./components/RevealList";
+export { RevealListItem, type RevealListItemProps } from "./components/RevealList";
+export { Reveal, type RevealProps } from "./components/Reveal";
 export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
 //# sourceMappingURL=index.d.ts.map

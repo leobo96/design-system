@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -45,6 +45,9 @@
     "tailwind-variants": "^4",
     "tailwindcss": "^4.3.5"
   },
+  "dependencies": {
+    "motion": "15.0.3"
+  },
   "bin": {
     "design-check-arbitrary": "bin/design-check-arbitrary.mjs",
     "design-sync": "bin/design-sync.mjs"
@@ -83,6 +86,8 @@
     "./src/components/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/Sidebar/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/DataList": "./dist/components/DataList.js",
+    "./src/components/RevealList": "./dist/components/RevealList/index.js",
+    "./src/components/Reveal": "./dist/components/Reveal/index.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
   }
