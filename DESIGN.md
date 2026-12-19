@@ -237,6 +237,9 @@ rules:
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it.", "applies": "All markup"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-source-of-truth", "rule": "`theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift.", "applies": "Tokens"}
+  - {"id": "R-layout-folder", "rule": "Layout components live in a `layout/` folder separate from `components/`; content/presentational components stay under `components/`. No component folder mixes layout and content.", "applies": "Component structure"}
+  - {"id": "R-data-presentation-split", "rule": "Data concerns are separated from presentational concerns: a custom query hook owns fetching/caching and a container component wires data into a presentational component that renders only.", "applies": "Components with data"}
+  - {"id": "R-hook-extraction", "rule": "When more than one hook refers to the same concern, extract a single custom hook and reuse it everywhere.", "applies": "Custom hooks"}
 responsive:
   - {"at": ">1024px", "change": "Full desktop layout."}
   - {"at": "641-1024px", "change": "Tablet: the `tablet` variant applies."}
@@ -276,6 +279,9 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it. | All markup |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-source-of-truth` | `theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift. | Tokens |
+| `R-layout-folder` | Layout components live in a `layout/` folder separate from `components/`; content/presentational components stay under `components/`. No component folder mixes layout and content. | Component structure |
+| `R-data-presentation-split` | Data concerns are separated from presentational concerns: a custom query hook owns fetching/caching and a container component wires data into a presentational component that renders only. | Components with data |
+| `R-hook-extraction` | When more than one hook refers to the same concern, extract a single custom hook and reuse it everywhere. | Custom hooks |
 <!-- /design:rules -->
 
 *Generated.*

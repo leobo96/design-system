@@ -1,4 +1,4 @@
-import { Section, type SectionRhythm } from "../Section/Section";
+import { Section, type SectionRhythm } from "../../layout/Section/Section";
 import { Typography } from "../Typography/Typography";
 import type { Entry, EntryGroup, EntryListProps } from "./types";
 import { EntryItem } from "./EntryItem";

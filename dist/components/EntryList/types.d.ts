@@ -1,4 +1,4 @@
-import type { SectionRhythm } from "../Section/Section";
+import type { SectionRhythm } from "../../layout/Section/Section";
 export type Segment = {
     text: string;
     href?: string;

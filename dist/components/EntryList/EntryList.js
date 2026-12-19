@@ -1,5 +1,5 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Section } from "../Section/Section";
+import { Section } from "../../layout/Section/Section";
 import { Typography } from "../Typography/Typography";
 import { EntryItem } from "./EntryItem";
 import { Segments } from "./Segments";

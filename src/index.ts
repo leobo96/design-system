@@ -2,10 +2,9 @@
 // Every component uses only theme.css tokens — nothing from SITE-ONLY.md.
 // Sites import what they need and add their own extensions on top.
 
+// Presentational / content components
 export { Typography, type Role } from "./components/Typography/Typography";
-export { Section, type SectionRhythm } from "./components/Section/Section";
 export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock/CodeBlock";
-export { SkipLink, type SkipLinkProps } from "./components/SkipLink/SkipLink";
 export { Chip, type ChipProps } from "./components/Chip/Chip";
 export { ExternalLink, type ExternalLinkProps } from "./components/ExternalLink/ExternalLink";
 export { Button, type ButtonProps } from "./components/Button/Button";
@@ -14,8 +13,6 @@ export { MilanTime } from "./components/MilanTime/MilanTime";
 export { SignatureRule } from "./components/SignatureRule/SignatureRule";
 export { LinkRow } from "./components/LinkRow/LinkRow";
 export { IndexSection } from "./components/IndexSection/IndexSection";
-export { SectionGroup } from "./components/SectionGroup/SectionGroup";
-export { PageFooter } from "./components/PageFooter/PageFooter";
 export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
 export { InstallCommand, type InstallCommandProps } from "./components/InstallCommand/InstallCommand";
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote/FallbackNote";
@@ -28,30 +25,42 @@ export { EntryTitle, type EntryTitleProps } from "./components/EntryList/EntryTi
 export { Segments, type Segment } from "./components/EntryList/Segments";
 export type { Entry, EntryGroup, Logo } from "./components/EntryList/types";
 export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
-export { Layout, type LayoutProps } from "./components/Layout/Layout";
-export { DocsPageLayout, type DocsPageLayoutProps } from "./components/DocsPageLayout/DocsPageLayout";
-export { PageFoot, type PageFootProps } from "./components/PageFoot/PageFoot";
-export { WikiLayout, type WikiLayoutProps } from "./components/WikiLayout/WikiLayout";
-export { Header, type HeaderProps } from "./components/WikiLayout/Header";
-export { Palette, type PaletteProps } from "./components/WikiLayout/Palette";
-export { Footer, type FooterProps } from "./components/WikiLayout/Footer";
-export { useTheme, type Theme } from "./components/WikiLayout/useTheme";
+export { PageFooter, type PageFooterProps } from "./components/PageFooter/PageFooter";
+export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb";
+export { OnThisPage } from "./components/OnThisPage/OnThisPage";
+export { PrevNext } from "./components/PrevNext/PrevNext";
+
+// Layout components (separate from content per R-layout-folder)
+export { Section, type SectionRhythm } from "./layout/Section/Section";
+export { SectionGroup } from "./layout/SectionGroup/SectionGroup";
+export { Sidebar } from "./layout/Sidebar/Sidebar";
+export { SkipLink, type SkipLinkProps } from "./layout/SkipLink/SkipLink";
+export { Layout, type LayoutProps } from "./layout/Layout/Layout";
+export { DocsPageLayout, type DocsPageLayoutProps } from "./layout/DocsPageLayout/DocsPageLayout";
+export { PageFoot, type PageFootProps } from "./layout/PageFoot/PageFoot";
+export { WikiLayout, type WikiLayoutProps } from "./layout/WikiLayout/WikiLayout";
+export { Header, type HeaderProps } from "./layout/WikiLayout/Header";
+export { PaletteContainer, type PaletteContainerProps } from "./layout/WikiLayout/PaletteContainer";
+export { Palette, type PaletteProps } from "./layout/WikiLayout/Palette";
+export { useSearchIndex, type SearchIndexEntry } from "./layout/WikiLayout/useSearchIndex";
+export { Footer, type FooterProps } from "./layout/WikiLayout/Footer";
+export { useTheme, type Theme } from "./layout/WikiLayout/useTheme";
 
 // Site layout: abstract document shell + navigation + colophon.
 // Sites inject their own content (nav items, signature, theme state) via props.
 export {
   SiteLayout,
   type SiteLayoutProps,
-} from "./components/SiteLayout/SiteLayout";
+} from "./layout/SiteLayout/SiteLayout";
 export {
   Navigation,
   type SiteHeaderProps,
-} from "./components/SiteLayout/Navigation";
-export { Colophon, type ColophonProps } from "./components/SiteLayout/Colophon";
-export { useScrollSpy } from "./components/SiteLayout/useScrollSpy";
+} from "./layout/SiteLayout/Navigation";
+export { Colophon, type ColophonProps } from "./layout/SiteLayout/Colophon";
+export { useScrollSpy } from "./layout/SiteLayout/useScrollSpy";
 export type {
   ThemeToggleProps,
-} from "./components/SiteLayout/types";
+} from "./layout/SiteLayout/types";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
