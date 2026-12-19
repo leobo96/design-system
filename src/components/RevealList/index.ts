@@ -1,1 +1,1 @@
-export { RevealList, type RevealListProps } from './RevealList';
+export { RevealList, type RevealListProps, type RevealListItemProps } from './RevealList';

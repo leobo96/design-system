@@ -21,7 +21,7 @@ export { FallbackNote } from "./components/FallbackNote";
 export { LinkList } from "./components/LinkList";
 export { DataList } from "./components/DataList";
 export { RevealList } from "./components/RevealList";
-export { Reveal } from "./components/Reveal";
+export { Reveal } from "./components/Reveal/Reveal";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a

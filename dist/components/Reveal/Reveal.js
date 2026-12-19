@@ -6,9 +6,9 @@ import { motionReduced } from "../../lib/motion";
  * by design-system. Honours `prefers-reduced-motion` and print (renders
  * static, no enter animation). Sites never import `motion` directly.
  */
-export function Reveal({ as = "div", variants, initial = "hidden", animate = "visible", className, children, }) {
+export function Reveal({ as = "div", variants, initial = "hidden", animate = "visible", children, }) {
     const reduced = motionReduced();
     const Tag = motion[as];
-    return (_jsx(Tag, { variants: variants, initial: reduced ? "visible" : initial, animate: animate, className: className, children: children }));
+    return (_jsx(Tag, { variants: variants, initial: reduced ? "visible" : initial, animate: animate, children: children }));
 }
 //# sourceMappingURL=Reveal.js.map

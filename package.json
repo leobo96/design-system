@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -87,7 +87,7 @@
     "./src/components/Sidebar/Sidebar": "./dist/components/Sidebar/Sidebar.js",
     "./src/components/DataList": "./dist/components/DataList.js",
     "./src/components/RevealList": "./dist/components/RevealList/index.js",
-    "./src/components/Reveal": "./dist/components/Reveal/index.js",
+    "./src/components/Reveal": "./dist/components/Reveal/Reveal.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
   }

@@ -11,7 +11,6 @@ export type RevealProps = {
   initial?: string;
   /** Target motion state (defaults to `"visible"`). */
   animate?: string;
-  className?: string;
   children: ReactNode;
 };
 
@@ -25,7 +24,6 @@ export function Reveal({
   variants,
   initial = "hidden",
   animate = "visible",
-  className,
   children,
 }: RevealProps) {
   const reduced = motionReduced();
@@ -35,7 +33,6 @@ export function Reveal({
       variants={variants}
       initial={reduced ? "visible" : initial}
       animate={animate}
-      className={className}
     >
       {children}
     </Tag>

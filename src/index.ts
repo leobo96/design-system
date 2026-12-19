@@ -21,8 +21,8 @@ export { InstallCommand, type InstallCommandProps } from "./components/InstallCo
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote";
 export { LinkList, type LinkItem } from "./components/LinkList";
 export { DataList, type DataItem } from "./components/DataList";
-export { RevealList, type RevealListProps } from "./components/RevealList";
-export { Reveal, type RevealProps } from "./components/Reveal";
+export { RevealList, type RevealListProps, type RevealListItemProps } from "./components/RevealList";
+export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
