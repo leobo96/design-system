@@ -24,6 +24,8 @@ export { DataList, type DataItem } from "./components/DataList/DataList";
 export { RevealList, type RevealListProps, type RevealListItemProps } from "./components/RevealList/RevealList";
 export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
 export { Layout, type LayoutProps } from "./components/Layout/Layout";
+export { DocsPageLayout, type DocsPageLayoutProps } from "./components/DocsPageLayout/DocsPageLayout";
+export { PageFoot, type PageFootProps } from "./components/PageFoot/PageFoot";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.

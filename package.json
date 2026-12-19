@@ -89,6 +89,8 @@
     "./src/components/RevealList": "./dist/components/RevealList/RevealList.js",
     "./src/components/Reveal": "./dist/components/Reveal/Reveal.js",
     "./src/components/Layout": "./dist/components/Layout/Layout.js",
+    "./src/components/DocsPageLayout/DocsPageLayout": "./dist/components/DocsPageLayout/DocsPageLayout.js",
+    "./src/components/PageFoot/PageFoot": "./dist/components/PageFoot/PageFoot.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
   }

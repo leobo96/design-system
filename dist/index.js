@@ -23,6 +23,8 @@ export { DataList } from "./components/DataList/DataList";
 export { RevealList } from "./components/RevealList/RevealList";
 export { Reveal } from "./components/Reveal/Reveal";
 export { Layout } from "./components/Layout/Layout";
+export { DocsPageLayout } from "./components/DocsPageLayout/DocsPageLayout";
+export { PageFoot } from "./components/PageFoot/PageFoot";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a
