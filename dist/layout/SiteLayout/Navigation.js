@@ -42,8 +42,8 @@ const RAIL_TIME_PAD = "pt-8 rail-short:pt-0 rail-short:pl-8";
 const BAR_PLACE = "sticky top-0 z-bar -mx-28 hidden max-rail:block max-phone:-mx-20 print:hidden!";
 const BAR_LOOK = "border-0 border-b border-solid border-border-subtle bg-surface-page";
 const BAR_ROW = "flex flex-nowrap items-center justify-between gap-8 px-28 py-8 max-phone:px-20 narrow:px-12 tablet:gap-24 tiny:gap-4 tiny:px-12";
-const BAR_NAV = "flex flex-nowrap gap-x-16 gap-y-2 narrow:gap-x-8 tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 tiny:gap-x-4";
-const BAR_LINK = "-mr-12 inline-flex min-h-size-44 min-w-size-44 items-center gap-4 py-8 pr-12 tiny:gap-2";
+const BAR_NAV = "flex flex-nowrap gap-x-16 gap-y-2 narrow:gap-x-8 tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 tiny:gap-x-4 font-mono text-13 whitespace-nowrap narrow:tracking-neg-50 tiny:text-12 tiny:tracking-neg-110";
+const BAR_LINK = "-mr-12 inline-flex min-h-size-44 min-w-size-44 items-center gap-4 py-8 pr-12 tiny:gap-2 no-underline text-text-secondary";
 export function Navigation({ activeId, theme, railExpanded, onToggleTheme, onToggleRail, onNavigate, topbar, navItems, aboutLinks, signature, }) {
     const railRef = useRef(null);
     const [railAtEnd, setRailAtEnd] = useState(false);
