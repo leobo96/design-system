@@ -365,6 +365,149 @@
   max-width: --value(--size-*);
 }
 
+/* --- Layout tokens: wiki sidebar, on-this-page rail, header and page frame ---- */
+@theme static {
+  /* Wiki layout: sidebar width, TOC width, header height, page width.
+     Used by DocsPageLayout and wiki style extensions. */
+  --size-sidebar-width: calc(var(--spacing-64) * 4);
+  --size-toc-width: calc(var(--spacing-64) * 3);
+  --size-header-height: var(--spacing-56);
+  --size-page-width: calc(var(--spacing-64) * 18);
+
+  /* Content sizing: max width, portrait dimensions, page margin. */
+  --size-content-max: 760px;
+  --size-portrait: 216px;
+  --size-portrait-compact: 184px;
+  --size-portrait-phone: 240px;
+  --size-portrait-fit: min(var(--size-portrait), 100%);
+  --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
+  --size-page-margin: calc((100vw - var(--size-rail-width) - var(--spacing-page-gap) - var(--size-content-max)) / 2);
+}
+
+/* --- Layout utilities: used by DocsPageLayout and wiki style extensions. ---- */
+@utility max-w-page {
+  max-width: var(--size-page-width);
+}
+
+@utility w-sidebar {
+  width: var(--size-sidebar-width);
+}
+
+@utility w-toc {
+  width: var(--size-toc-width);
+}
+
+@utility h-header {
+  height: var(--size-header-height);
+}
+
+@utility top-header {
+  top: var(--size-header-height);
+}
+
+@utility scroll-mt-header {
+  scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
+}
+
+/* "Where am I" line under the title: plugin, section, type. */
+@utility where {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  line-height: var(--leading-150);
+  letter-spacing: var(--tracking-30);
+}
+
+/* Page type chip (Overview, How-to guide, Reference...). */
+@utility chip {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  line-height: var(--leading-135);
+  letter-spacing: var(--tracking-40);
+  text-transform: uppercase;
+}
+
+/* Rendered markdown (skill bodies, concepts, resources, changelog, entries):
+   element rules, because the HTML comes from the generator and carries no classes. */
+@utility prose-doc {
+  max-width: var(--container-measure);
+  & > * + * {
+    margin-top: var(--spacing-16);
+  }
+  & h2,
+  & h3,
+  & h4 {
+    scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
+    margin-top: var(--spacing-32);
+    font-family: var(--font-mono);
+    font-size: var(--text-13);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--tracking-120);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  & h2 {
+    font-size: var(--text-14);
+  }
+  & ul,
+  & ol {
+    padding-left: var(--spacing-24);
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: var(--spacing-4);
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: var(--text-15);
+    overflow-wrap: anywhere;
+  }
+  & pre {
+    overflow-x: auto;
+    padding: var(--spacing-12) var(--spacing-16);
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-card);
+  }
+  & pre code {
+    font-size: var(--text-13);
+  }
+  & blockquote {
+    padding-left: var(--spacing-16);
+    border-left: 2px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+  }
+  & .tablewrap {
+    overflow-x: auto;
+  }
+  & table {
+    border-collapse: collapse;
+    font-size: var(--text-16);
+  }
+  & th,
+  & td {
+    padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+  & th {
+    font-family: var(--font-mono);
+    font-size: var(--text-13);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--tracking-80);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+}
+
 /* Visually hidden until focused (skip link). */
 @utility clip-hidden {
   clip-path: inset(50%);
