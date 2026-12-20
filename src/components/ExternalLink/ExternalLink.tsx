@@ -16,9 +16,6 @@ export function ExternalLink({ children, href, className, ...props }: ExternalLi
       className={`inline-flex items-center gap-1 ${className || ""}`}
     >
       {children}
-      <span className="inline-block" aria-hidden="true">
-        ↗
-      </span>
     </a>
   );
 }

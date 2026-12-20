@@ -61,6 +61,9 @@ export function Colophon({
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
+                    <span className="inline-block" aria-hidden="true">
+                      ↗
+                    </span>
                   </ExternalLink>
                 ))}
               </nav>
