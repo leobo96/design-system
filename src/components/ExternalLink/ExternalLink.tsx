@@ -6,20 +6,13 @@ export type ExternalLinkProps = Omit<
 > & {
   children: ReactNode;
 };
-
-/**
- * External link: opens in a new tab with safety attributes applied and an
- * external-link indicator (↗) appended after the children. Link styling
- * (underline, accent, hover) is provided by the caller via className so the
- * component composes with typography presets.
- */
-export function ExternalLink({ children, href, className = "", ...props }: ExternalLinkProps) {
+export function ExternalLink({ children, href, ...props }: ExternalLinkProps) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1 ${className}`}
+      className="inline-flex items-center gap-1"
     >
       {children}
       <span className="inline-block" aria-hidden="true">
