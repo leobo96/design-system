@@ -6,7 +6,6 @@
 // All data is injected via props; no import from outside the design system.
 import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "../../components/ExternalLink/ExternalLink";
-import { Icon } from "../../components/Icon/Icon";
 import { MilanTime } from "../../components/MilanTime/MilanTime";
 import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
 import { Typography } from "../../components/Typography/Typography";
@@ -55,17 +54,14 @@ export function Colophon({
                 aria-label="Elsewhere"
               >
                 {aboutLinks.map((link) => (
-                  <div
-                    key={link.href}
-                    className={cx("inline-flex min-h-size-44 items-center")}
+                  <ExternalLink
+                    href={link.href}
+                    className="min-h-size-44 text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark"
                   >
-                    <ExternalLink href={link.href}>
-                      <Typography preset="elsewhereLink" as="span">
-                        {link.label}
-                      </Typography>
-                      <Icon id="external" />
-                    </ExternalLink>
-                  </div>
+                    <Typography preset="elsewhereLink" as="span">
+                      {link.label}
+                    </Typography>
+                  </ExternalLink>
                 ))}
               </nav>
               <p className={cx("max-rail:mt-8")}>

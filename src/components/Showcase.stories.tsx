@@ -30,11 +30,11 @@ type Story = StoryObj<typeof Typography>
 
 export const AllComponents: Story = {
   render: () => (
-    <div style={{ maxWidth: 1000, margin: '0 auto', padding: 40, fontFamily: 'Newsreader, serif' }}>
-      <h1 style={{ fontSize: '3rem', fontWeight: 600, letterSpacing: '-0.01em', marginBottom: 32 }}>
+    <div className="mx-auto max-w-1000 p-40 font-serif">
+      <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
         Marginalia Design System — Component Library
       </h1>
-      <p style={{ fontSize: '1.1rem', color: '#52463F', marginBottom: 48 }}>
+      <p className="mb-48 text-size-xl text-text-secondary">
         One theme for all; a project adds only its own extensions. Shared Tailwind v4 theme,
         DESIGN.md and React component library consumed by <em>leobo96.github.io</em> and the
         <em>96-toolkit</em> wiki.
@@ -43,41 +43,41 @@ export const AllComponents: Story = {
       {/* Typography */}
       <Section id="typography" heading="Typography">
         <Typography preset="sectionHeading" as="h2">Typography Roles</Typography>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 24, marginBottom: 32 }}>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-24 mb-32">
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="sectionHeading" as="h3">sectionHeading</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="body" as="p">body — Newsreader serif, 19px</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="intro" as="p">intro — secondary color</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="teaser" as="p">teaser — secondary color</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="entryTitle" as="span">entryTitle</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="entryTitleCompact" as="span">entryTitleCompact</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="noteTitle" as="span">noteTitle</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="groupLabel" as="span">groupLabel</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="metaLabel" as="span">metaLabel</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="caption" as="p">caption</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="controlLabel" as="span">controlLabel</Typography>
           </div>
-          <div style={{ padding: 16, border: '1px solid #D5CEC3', borderRadius: 2 }}>
+          <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="colophon" as="p">colophon</Typography>
           </div>
         </div>
@@ -85,21 +85,27 @@ export const AllComponents: Story = {
 
       {/* Layout */}
       <Section id="layout" heading="Layout & Structure">
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginBottom: 16 }}>
-          Section
-        </Typography>
+        <span className="block mb-16">
+          <Typography preset="groupLabel" as="span">
+            Section
+          </Typography>
+        </span>
         <Section id="showcase-section" heading="Sample Section">
           <p>This is a shared Section component with a hairline rule, padded body, and heading anchor.</p>
         </Section>
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          SectionGroup
-        </Typography>
+        <span className="block mt-32 mb-16">
+          <Typography preset="groupLabel" as="span">
+            SectionGroup
+          </Typography>
+        </span>
         <SectionGroup label="Tools">
           <Typography preset="body" as="p">This is a SectionGroup with a labeled heading and children.</Typography>
         </SectionGroup>
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          PageFooter
-        </Typography>
+        <span className="block mb-16">
+          <Typography preset="groupLabel" as="span">
+            PageFooter
+          </Typography>
+        </span>
         <PageFooter>
           <span>Last updated: 2026-12-18</span>
           <a href="https://github.com/leobo96/design-system" target="_blank" rel="noopener noreferrer">
@@ -111,52 +117,66 @@ export const AllComponents: Story = {
 
       {/* Components */}
       <Section id="components" heading="UI Components">
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginBottom: 16 }}>
-          ExternalLink &amp; Icon
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            ExternalLink &amp; Icon
+          </Typography>
+        </span>
         <div className="flex items-center gap-4">
           <ExternalLink href="https://leobo96.github.io">
             Visit leobo96.github.io <Icon id="external" />
           </ExternalLink>
         </div>
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          Button &amp; Chip
-        </Typography>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 16 }}>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            Button &amp; Chip
+          </Typography>
+        </span>
+        <div className="flex gap-16 align-center mb-16">
           <Button>Click me</Button>
           <Chip variant="default">Overview</Chip>
           <Chip variant="guide">How-to guide</Chip>
         </div>
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          CodeBlock &amp; SignatureRule
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            CodeBlock &amp; SignatureRule
+          </Typography>
+        </span>
         <CodeBlock>const message = "Hello, World!"\nconsole.log(message)</CodeBlock>
         <SignatureRule />
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          MilanTime
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            MilanTime
+          </Typography>
+        </span>
         <MilanTime place="rail" />
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          SkipLink
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            SkipLink
+          </Typography>
+        </span>
         <SkipLink to="main">Skip to main content</SkipLink>
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          InstallCommand &amp; FallbackNote
-        </Typography>
-        <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', marginBottom: 16 }}>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            InstallCommand &amp; FallbackNote
+          </Typography>
+        </span>
+        <div className="flex gap-32 flex-wrap mb-16">
           <InstallCommand command="npm install @leobo96/design-system" />
           <FallbackNote text="not yet translated — showing English" />
         </div>
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          ThemeToggle
-        </Typography>
-        <div style={{ display: 'flex', gap: 24, marginBottom: 16 }}>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            ThemeToggle
+          </Typography>
+        </span>
+        <div className="flex gap-24 mb-16">
           <ThemeToggle theme="light" placement="rail" onToggleTheme={() => {}} />
           <ThemeToggle theme="dark" placement="rail" onToggleTheme={() => {}} />
           <ThemeToggle theme="light" placement="bar" onToggleTheme={() => {}} />
@@ -166,9 +186,11 @@ export const AllComponents: Story = {
 
       {/* Lists */}
       <Section id="lists" heading="List Components">
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginBottom: 16 }}>
-          LinkList (default)
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            LinkList (default)
+          </Typography>
+        </span>
         <LinkList
           items={[
             { href: '/plugins/qa/', label: 'QA Plugin', description: 'QA sign-off capabilities', meta: 'QA · 3 skills' },
@@ -177,9 +199,11 @@ export const AllComponents: Story = {
           ]}
         />
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          LinkList (card variant)
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            LinkList (card variant)
+          </Typography>
+        </span>
         <LinkList
           items={[
             { href: '/plugins/qa/', label: 'QA Plugin', description: 'QA sign-off capabilities', meta: 'QA · 3 skills' },
@@ -188,9 +212,11 @@ export const AllComponents: Story = {
           variant="card"
         />
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          LinkList (tight variant)
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            LinkList (tight variant)
+          </Typography>
+        </span>
         <LinkList
           items={[
             { href: '/plugins/qa/', label: 'QA Plugin', meta: 'QA · 3 skills' },
@@ -199,9 +225,11 @@ export const AllComponents: Story = {
           variant="tight"
         />
 
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 32, marginBottom: 16 }}>
-          DataList
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            DataList
+          </Typography>
+        </span>
         <DataList
           items={[
             { label: 'Plugin', value: 'QA · 3 skills' },
@@ -214,18 +242,22 @@ export const AllComponents: Story = {
 
       {/* LinkRow */}
       <Section id="linkrow" heading="LinkRow">
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginBottom: 16 }}>
-          Default
-        </Typography>
+        <span className="block mb-32">
+          <Typography preset="groupLabel" as="span">
+            Default
+          </Typography>
+        </span>
         <LinkRow
           href="/plugins/qa/"
           title="QA Plugin"
           description="QA sign-off capabilities"
           meta="QA · 3 skills"
         />
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 24, marginBottom: 8 }}>
-          Card style
-        </Typography>
+        <span className="block mb-24">
+          <Typography preset="groupLabel" as="span">
+            Card style
+          </Typography>
+        </span>
         <LinkRow
           href="/plugins/guard/"
           title="Guard Plugin"
@@ -235,25 +267,31 @@ export const AllComponents: Story = {
           descriptionClassName="text-text-secondary"
           metaClassName="font-mono text-13 text-text-secondary"
         />
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 24, marginBottom: 8 }}>
-          Without Description
-        </Typography>
+        <span className="block mb-24">
+          <Typography preset="groupLabel" as="span">
+            Without Description
+          </Typography>
+        </span>
         <LinkRow
           href="/plugins/guard/"
           title="Guard Plugin"
           meta="QA · 5 skills"
         />
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 24, marginBottom: 8 }}>
-          Without Meta
-        </Typography>
+        <span className="block mb-24">
+          <Typography preset="groupLabel" as="span">
+            Without Meta
+          </Typography>
+        </span>
         <LinkRow
           href="/plugins/guard/"
           title="Guard Plugin"
-          description="Guard hooks and lint rules"
+          meta="QA · 5 skills"
         />
-        <Typography preset="groupLabel" as="span" style={{ display: 'block', marginTop: 24, marginBottom: 8 }}>
-          Without Phone Layout
-        </Typography>
+        <span className="block mb-24">
+          <Typography preset="groupLabel" as="span">
+            Without Phone Layout
+          </Typography>
+        </span>
         <LinkRow
           href="/plugins/qa/"
           title="QA Plugin"
