@@ -212,10 +212,7 @@
 
   --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
   --color-surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
-  --color-surface-card-dark: oklch(
-    0.255 0.011 319.5
-  ); /* review86 V08: slab raised toward Carbone, no near-black band in dark */
-
+  
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
   --color-text-on-dark: oklch(0.854 0.017 79.3);

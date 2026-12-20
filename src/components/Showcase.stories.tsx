@@ -32,7 +32,7 @@ export const AllComponents: Story = {
   render: () => (
     <div className="mx-auto max-w-size-page-width p-40 font-serif">
       <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
-        Marginalia Design System — Component Library
+        <Typography preset="stackTitle" as="span">Marginalia Design System — Component Library</Typography>
       </h1>
       <p className="mb-48 text-size-xl text-text-secondary">
         One theme for all; a project adds only its own extensions. Shared Tailwind v4 theme,
@@ -263,9 +263,8 @@ export const AllComponents: Story = {
           title="Guard Plugin"
           description="Guard hooks and lint rules"
           meta="QA · 5 skills"
-          titleClassName="font-serif text-entryTitleCompact phone:w-size-sidebar-width"
+          titlePreset="labelMuted"
           descriptionClassName="text-text-secondary"
-          metaClassName="font-mono text-13 text-text-secondary"
         />
         <span className="block mb-24">
           <Typography preset="groupLabel" as="span">

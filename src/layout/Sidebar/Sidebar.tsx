@@ -5,12 +5,11 @@ export type SidebarItem = { label: string; href: string; mono?: boolean };
 export type SidebarGroup = { id: string; title: string; items: SidebarItem[] };
 
 const link = tv({
-  base: "flex min-h-44 items-center border-l-2 px-12 text-16 no-underline",
+  base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
   variants: {
-    mono: { true: "font-mono text-14" },
     current: {
-      true: "border-accent-text-small font-semibold text-accent-text-small",
-      false: "border-border-subtle text-text-primary",
+      true: "border-accent-text-small",
+      false: "border-border-subtle",
     },
   },
 });
@@ -47,9 +46,11 @@ export function Sidebar({
                   <a
                     href={i.href}
                     aria-current={on ? "page" : undefined}
-                    className={link({ mono: i.mono, current: on })}
+                    className={link({ current: on })}
                   >
-                    {i.label}
+                    <Typography preset={on ? "navItem" : "navItem"} fontVariant={i.mono ? "mono" : "inherit"} as="span">
+                      {i.label}
+                    </Typography>
                   </a>
                 </li>
               );

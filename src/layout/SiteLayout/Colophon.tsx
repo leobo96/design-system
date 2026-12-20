@@ -16,8 +16,6 @@ export type ColophonProps = {
   footerColophon: string;
 };
 
-const ICON_LEAD = "align-icon text-15 text-text-primary";
-
 export function Colophon({
   signature,
   aboutLinks,
@@ -39,7 +37,11 @@ export function Colophon({
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
-                <span className="mt-4">{signature.note}</span>
+                <span className="mt-4">
+                  <Typography preset="footerSignatureNote" as="span">
+                    {signature.note}
+                  </Typography>
+                </span>
               </p>
               <nav
                 className={cx(
@@ -55,16 +57,16 @@ export function Colophon({
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
-                    <span
-                      className={ICON_LEAD}
-                      aria-hidden="true"
-                    >
+                    <Typography preset="extIcon" as="span" aria-hidden="true">
                       ↗
-                    </span>
+                    </Typography>
                   </ExternalLink>
                 ))}
               </nav>
-              <p className="max-rail:mt-8">{footerColophon} <MilanTime place="footer" /></p>
+              <p className="max-rail:mt-8">
+                <Typography preset="footerText" as="span">{footerColophon}</Typography>
+                <MilanTime place="footer" />
+              </p>
             </div>
           </div>
         </div>

@@ -66,7 +66,7 @@ const typography = tv({
       extIconEntry:
         "align-icon text-15 leading-[1] tracking-[0] icon-lead no-underline group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small",
       navItem:
-        "font-normal text-size-inherit leading-[1] tracking-[0]",
+        "font-normal text-size-inherit leading-[1] tracking-[0] __leading-[1.2] whitespace-nowrap narrow:tracking-[-0.05em] tiny:text-12 tiny:tracking-[-0.11em]",
       elsewhereLink:
         "font-normal text-size-inherit leading-[1] tracking-[0]",
       railHeading:

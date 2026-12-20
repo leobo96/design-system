@@ -7,6 +7,8 @@ const fonts = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
 const DENY = /rail|hero|stack|mark(-|$)|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/;
 // Single-component tokens the deny-list regexp cannot see (review: used only by the site's hero, marks and nudges).
 const SITE_ONLY_EXACT = ["--text-name", "--text-jobTitle", "--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
+// Stack-related tokens added after review (allow deny-listed word "stack" but tokens are core design-system roles).
+const STACK_CORE_TOKENS = ["--text-stackTitle", "--text-stackLabel"];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
 const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
 
@@ -29,7 +31,7 @@ test("no site-only token or variant in the core", () => {
     ...names(themeBody),
     ...names(darkBody),
     ...[...css.matchAll(/@custom-variant ([\w-]+)/g)].map((m) => m[1]),
-  ].filter((n) => DENY.test(n));
+  ].filter((n) => DENY.test(n) && !STACK_CORE_TOKENS.some((allowed) => n === allowed || n.startsWith(allowed + "--")));
   assert.deepEqual(offenders, [], `site-only names in core: ${offenders.join(", ")}`);
 });
 

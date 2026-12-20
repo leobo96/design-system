@@ -28,9 +28,8 @@ export const WithAllFields: Story = {
     label: 'Guard Plugin',
     description: 'Guard hooks and lint rules',
     meta: 'QA · 5 skills',
-    titleClassName: 'font-serif text-entryTitleCompact phone:w-size-sidebar-width',
+    titlePreset: 'labelMuted',
     descriptionClassName: 'text-text-secondary',
-    metaClassName: 'font-mono text-13 text-text-secondary',
   },
 }
 

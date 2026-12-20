@@ -18,8 +18,8 @@ export type LinkItem = {
   titleClassName?: string;
   /** Extra classes on the description span. */
   descriptionClassName?: string;
-  /** Extra classes on the meta span. */
-  metaClassName?: string;
+  /** Typography role for the meta. If metaPreset is provided, meta text is rendered via Typography with font-mono variant. */
+  metaPreset?: Role;
 };
 
 const linkList = tv({
@@ -56,11 +56,11 @@ const linkAnchor = tv({
 });
 
 const linkTitle = tv({
-  base: "shrink-0 font-mono text-14 break-words",
+  base: "shrink-0",
   variants: {
     variant: {
-      default: "phone:w-size-sidebar-width",
-      card: "phone:w-size-sidebar-width",
+      default: "font-mono phone:w-size-sidebar-width",
+      card: "font-mono phone:w-size-sidebar-width",
       tight: "",
     },
   },
@@ -78,12 +78,12 @@ const linkDescription = tv({
 });
 
 const linkMeta = tv({
-  base: "shrink-0 font-mono text-13 text-text-secondary",
+  base: "shrink-0 font-mono",
   variants: {
     variant: {
-      default: "",
-      card: "",
-      tight: "",
+      default: "text-text-secondary",
+      card: "text-text-secondary",
+      tight: "text-text-secondary",
     },
   },
 });
@@ -130,8 +130,10 @@ export function LinkList({
               </span>
             ) : null}
             {item.meta ? (
-              <span className={cx(linkMeta({ variant }), item.metaClassName)}>
-                {item.meta}
+              <span className={linkMeta({ variant })}>
+                <Typography preset={item.metaPreset ?? "smallMeta"} fontVariant="mono" as="span">
+                  {item.meta}
+                </Typography>
               </span>
             ) : null}
           </a>

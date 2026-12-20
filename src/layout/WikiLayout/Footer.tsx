@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { Typography } from '../../components/Typography/Typography'
 
 export type Lang = 'en' | 'it'
 
@@ -16,17 +17,17 @@ export type FooterProps = {
 export function Footer({ lang, t, Ast, siteName, sourceUrl }: FooterProps) {
   const s = t(lang)
   return (
-    <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24 font-mono text-13 text-text-secondary">
-      <span>
+    <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24">
+      <Typography preset="smallMeta" fontVariant="mono" as="span">
         {siteName}<Ast /> — {s.by}
-      </span>
-      <span>
+      </Typography>
+      <Typography preset="linkLabel" fontVariant="mono" as="span">
         <a href={sourceUrl} target="_blank" rel="noreferrer">
           source
         </a>{' '}
         · MIT
-      </span>
-      <span>{s.container}</span>
+      </Typography>
+      <Typography preset="smallMeta" fontVariant="mono" as="span">{s.container}</Typography>
     </footer>
   )
 }

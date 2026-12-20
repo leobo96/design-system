@@ -32,13 +32,13 @@ export function Palette({
 }: PaletteProps) {
   const s = t(lang)
   const dialog = useRef<HTMLDialogElement>(null)
-  const input = useRef<HTMLInputElement>(null)
+  const inputEl = useRef<HTMLInputElement>(null)
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
 
   const open = () => {
     if (!dialog.current?.open) dialog.current?.showModal()
-    input.current?.focus()
+    inputEl.current?.focus()
     onOpen()
   }
 
@@ -84,7 +84,7 @@ export function Palette({
     >
       <div className="flex flex-col gap-12 p-16">
         <input
-          ref={input}
+          ref={inputEl}
           type="search"
           role="combobox"
           aria-expanded={hits.length > 0}
@@ -132,7 +132,9 @@ export function Palette({
         </ul>
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
-            <p className="text-text-secondary">{s.paletteEmpty}: "{q}"</p>
+            <Typography preset="smallMeta" fontVariant="mono" as="p">
+              {s.paletteEmpty}: "{q}"
+            </Typography>
             <Typography preset="smallMeta" fontVariant="mono" as="p">
               {s.paletteSuggest}
             </Typography>
@@ -141,7 +143,7 @@ export function Palette({
                 <button
                   key={x}
                   type="button"
-                  className="min-h-44 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary"
+                  className="min-h-44 rounded-2 border border-border-subtle px-12"
                   onClick={() => setQ(x)}
                 >
                   <Typography preset="metaCaption" fontVariant="mono" as="span">

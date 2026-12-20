@@ -50,7 +50,7 @@ export function Header({
             {siteName}<Ast />
           </Typography>
         </a>
-        <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
+        <nav aria-label={s.primaryNav} className="hidden items-center gap-4 phone:flex">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
@@ -72,7 +72,7 @@ export function Header({
           >
             <Typography preset="smallMeta" fontVariant="mono" as="span">
               <span>{s.searchButton}</span>
-              <kbd className="font-mono text-13">{s.searchHint}</kbd>
+              <Typography preset="metaCaption" fontVariant="mono" as="kbd">{s.searchHint}</Typography>
             </Typography>
           </button>
           <span className="hidden phone:inline">
@@ -83,13 +83,13 @@ export function Header({
             hrefLang={otherLang}
             lang={otherLang}
             aria-label={`${s.languageLabel}: ${otherLang.toUpperCase()}`}
-            className="flex min-h-44 items-center px-8 font-mono text-13 text-text-secondary"
+            className="flex min-h-44 items-center px-8"
           >
-            {otherLang.toUpperCase()}
+            <Typography preset="smallMeta" fontVariant="mono" as="span">{otherLang.toUpperCase()}</Typography>
           </a>
         </div>
       </header>
-      <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 font-mono text-14 phone:hidden">
+      <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 phone:hidden">
         <nav aria-label={s.primaryNav} className="flex items-center gap-4">
           {navItems.map(([key, labelKey]) => (
             <a

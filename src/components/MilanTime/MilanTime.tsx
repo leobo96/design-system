@@ -1,29 +1,12 @@
 import { useEffect, useState } from "react";
 import { cx, tv, type VariantProps } from "tailwind-variants/lite";
+import { Typography } from "../Typography/Typography";
 
 const milanTime = tv({
   variants: {
     place: {
       rail: "block",
       footer: "",
-    },
-  },
-});
-
-const clockLabel = tv({
-  variants: {
-    place: {
-      rail: "font-mono text-13 text-text-secondary",
-      footer: "font-mono text-13 text-text-secondary",
-    },
-  },
-});
-
-const clockTime = tv({
-  variants: {
-    place: {
-      rail: "font-mono text-text-primary",
-      footer: "font-mono text-text-primary",
     },
   },
 });
@@ -50,8 +33,8 @@ export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
 
   return (
     <span className={cx(milanTime({ place }))} aria-label={time ? `Milan, ${time}` : undefined}>
-      <span className={clockLabel({ place })}>Milan&nbsp;</span>
-      <span className={clockTime({ place })}>{time ?? "--:--"}</span>
+      <Typography preset="clockLabel" fontVariant="mono" as="span">Milan&nbsp;</Typography>
+      <Typography preset="clockTime" fontVariant="mono" as="span">{time ?? "--:--"}</Typography>
     </span>
   );
 }

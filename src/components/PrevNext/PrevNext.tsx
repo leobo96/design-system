@@ -31,7 +31,9 @@ export function PrevNext({
           <Typography preset="controlLabel" as="span">
             ← {previousText}
           </Typography>
-          <span className={prev.mono ? "font-mono text-16" : "text-16"}>{prev.label}</span>
+          <Typography preset={prev.mono ? "stackName" : "linkLabel"} fontVariant={prev.mono ? "mono" : "inherit"} as="span">
+            {prev.label}
+          </Typography>
         </a>
       ) : (
         <span />
@@ -45,7 +47,9 @@ export function PrevNext({
           <Typography preset="controlLabel" as="span">
             {nextText} →
           </Typography>
-          <span className={next.mono ? "font-mono text-16" : "text-16"}>{next.label}</span>
+          <Typography preset={next.mono ? "stackName" : "linkLabel"} fontVariant={next.mono ? "mono" : "inherit"} as="span">
+            {next.label}
+          </Typography>
         </a>
       ) : null}
     </nav>
