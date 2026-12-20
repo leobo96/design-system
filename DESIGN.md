@@ -23,8 +23,8 @@ colors:
     state-success: "oklch(0.5 0.15 140)"        # green
     border-subtle: "oklch(0.174 0.013 300.3 / 0.16)"   # hairlines read
     border-on-dark: "oklch(0.854 0.017 79.3 / 0.24)"
-    toggle-track: "oklch(0.554 0.018 67.4)"        # #7A7168, neutral
-    toggle-track-on: "oklch(0.43 0.014 67)"        # neutral warm grey, one step darker
+    toggle-track: "var(--color-text-secondary)"        # Bruno scuro #52463F
+    toggle-track-on: "var(--color-accent-primary)"  # Blu Mediterraneo #2F7FBF
     toggle-knob-on: "oklch(0.675 0.102 208.5)"     # Turchese Vivo #35A8B8
   dark:
     surface-page: "oklch(0.287 0.011 319.5)"       # Carbone #2D292E
@@ -40,8 +40,8 @@ colors:
     state-error: "oklch(0.6 0.2 30)"              # brighter red on dark
     state-success: "oklch(0.6 0.15 140)"          # brighter green on dark
     border-subtle: "oklch(0.854 0.017 79.3 / 0.24)"
-    toggle-track: "oklch(0.52 0.012 72)"           # neutral, edge survives on Carbone
-    toggle-track-on: "oklch(0.52 0.012 72)"        # track stays neutral when on
+    toggle-track: "var(--color-text-secondary)"           # Bruno scuro, dark
+    toggle-track-on: "var(--color-accent-primary)"    # Turchese Vivo, dark
     # Inherited unchanged from light (not redeclared in dark CSS):
     # accent-on-dark, border-on-dark, toggle-knob-on, focus-ring-on-dark.
 typography:
@@ -181,7 +181,7 @@ scales:
     measure-narrow: "34em"
   aspect:
   shadow:
-    knob-edge: "inset 0 0 0 1.5px var(--color-toggle-knob-edge)"
+    knob-edge: "inset 0 0 0 1.5px var(--color-text-primary)"
   z-index:
   opacity:
   scale:
@@ -306,8 +306,8 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `state-success` | `oklch(0.5 0.15 140)`<br>green | `oklch(0.6 0.15 140)`<br>brighter green on dark |
 | `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
 | `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
-| `toggle-track` | `oklch(0.554 0.018 67.4)`<br>#7A7168, neutral | `oklch(0.52 0.012 72)`<br>neutral, edge survives on Carbone |
-| `toggle-track-on` | `oklch(0.43 0.014 67)`<br>neutral warm grey, one step darker | `oklch(0.52 0.012 72)`<br>track stays neutral when on |
+| `toggle-track` | `var(--color-text-secondary)`<br>Bruno scuro, light | `var(--color-text-secondary)`<br>Bruno scuro, dark |
+| `toggle-track-on` | `var(--color-accent-primary)`<br>Blu Mediterraneo, light | `var(--color-accent-primary)`<br>Turchese Vivo, dark |
 | `toggle-knob-on` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
 <!-- /design:palette -->
 
@@ -512,7 +512,7 @@ role to markup and never passes raw sizes.
 | radius | `pill` | `999px` |
 | container | `measure` | `36em` |
 | container | `measure-narrow` | `34em` |
-| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-toggle-knob-edge)` |
+| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-text-primary)` |
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
 | outline-offset | `focus` | `2px` |

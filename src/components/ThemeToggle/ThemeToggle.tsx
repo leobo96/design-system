@@ -12,15 +12,15 @@ const toggle = tv({
   slots: {
     wrap: "inline-flex items-center gap-8 min-h-size-44",
     button:
-      "group cursor-pointer border-0 border toggle-track border-toggle-track bg-transparent rounded-2 transition-colors duration-hover ease-out",
+      "group cursor-pointer border-0 border border-text-secondary bg-transparent rounded-2 transition-colors duration-hover ease-out",
     inner: "flex h-full items-center gap-8 px-4 py-0",
     trackBox: "relative grid h-size-18 w-size-36 flex-none",
     track:
-      "relative block h-full w-full rounded-2 border border-toggle-track",
+      "relative block h-full w-full rounded-2 border border-text-secondary",
     trackInner: "relative block h-full w-full",
     knobBox: "absolute top-2 left-2 grid h-size-12 w-size-14",
     knob:
-      "rounded-1 bg-toggle-knob shadow-knob-edge transition-transform duration-hover ease-out",
+      "rounded-1 bg-surface-page shadow-knob-edge transition-transform duration-hover ease-out",
   },
   variants: {
     bar: {
@@ -53,7 +53,7 @@ export function ThemeToggle({
     <span className={t.wrap()}>
       <button
         type="button"
-        className={cx(t.button(), dark ? "border-toggle-track-on" : "")}
+        className={cx(t.button(), dark ? "border-accent-primary" : "")}
         role="switch"
         aria-checked={dark}
         aria-label="Dark mode"
@@ -68,7 +68,7 @@ export function ThemeToggle({
               <span className={t.trackInner()} />
             </span>
             <span className={t.knobBox()}>
-              <span className={cx(t.knob(), dark ? "translate-x-16 bg-toggle-knob-on shadow-none" : "")} />
+              <span className={cx(t.knob(), dark ? "translate-x-16 bg-accent-on-dark shadow-none" : "")} />
             </span>
           </span>
           <span aria-hidden="true">

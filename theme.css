@@ -79,18 +79,6 @@
     var(--color-text-secondary)
   );
 
-  /* Theme toggle (review-90, state review85 V07): a marginalia
-     plate, not an iOS pill — hairline rectangle, square knob, the
-     state word always beside it. The knob itself now says the
-     state: hollow paper square in light (an ink-filled square
-     read as "dark"), Turchese Vivo filled in dark; the plate
-     itself never fills with accent. */
-  --color-toggle-track: oklch(0.554 0.018 67.4); /* #7A7168 hairline */
-  --color-toggle-track-on: oklch(0.43 0.014 67);
-  --color-toggle-knob: var(--color-surface-page);
-  --color-toggle-knob-edge: var(--color-text-primary);
-  --color-toggle-knob-on: var(--color-accent-on-dark); /* Turchese Vivo #35A8B8 */
-
   /* Type: Newsreader serif carries the page, mono carries the marginalia */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -182,7 +170,7 @@
   --tracking-neg-110: -0.11em;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
-  --shadow-knob-edge: inset 0 0 0 1.5px var(--color-toggle-knob-edge);
+  --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
   --outline-offset-focus: 2px;
   --text-underline-offset-link: var(--spacing-4);
   --text-underline-offset-current: var(--spacing-4);
@@ -251,8 +239,6 @@
 
   /* Toggle plate hairline lightens so its edge survives on Carbone;
      the turquoise knob is inherited from light. */
-  --color-toggle-track: oklch(0.52 0.012 72);
-  --color-toggle-track-on: oklch(0.52 0.012 72);
 }
 
 /* --- Layout variable that follows the viewport ---------------------------- */
@@ -375,13 +361,11 @@
   --size-page-width: calc(var(--spacing-64) * 18);
 
   /* Content sizing: max width, portrait dimensions, page margin. */
-  --size-content-max: 760px;
   --size-portrait: 216px;
   --size-portrait-compact: 184px;
   --size-portrait-phone: 240px;
   --size-portrait-fit: min(var(--size-portrait), 100%);
   --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
-  --size-page-margin: calc((100vw - var(--size-rail-width) - var(--spacing-page-gap) - var(--size-content-max)) / 2);
 }
 
 /* --- Layout utilities: used by DocsPageLayout and wiki style extensions. ---- */
