@@ -225,8 +225,9 @@ export function Navigation({
                 </div>
                 {aboutLinks.map((link) => (
                   <div key={link.href} className={cx(RAIL_ELSEWHERE_LINK)}>
-                    <ExternalLink
+                    <a
                       href={link.href}
+                      className={cx(RAIL_LABEL_PAD, "underline underline-offset-auto underline-offset-link focus-visible:underline-offset-link focus-visible:text-text-primary")}
                       aria-current={
                         activeId === "about" &&
                         link.href === window.location.href
@@ -234,11 +235,8 @@ export function Navigation({
                           : undefined
                       }
                     >
-                      <Typography preset="elsewhereLink" as="span">
-                        {link.label}
-                      </Typography>
-                      <Icon id="external" />
-                    </ExternalLink>
+                      {link.label}
+                    </a>
                   </div>
                 ))}
               </div>
