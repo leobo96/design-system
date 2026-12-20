@@ -112,5 +112,11 @@
     "./src/layout/SiteLayout/types": "./dist/layout/SiteLayout/types.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/index": "./dist/index.js"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher"
+    ]
   }
 }
