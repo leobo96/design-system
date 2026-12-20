@@ -27,9 +27,11 @@ export function InstallCommand({
       <Typography preset="controlLabel" as="span" aria-hidden="true">
         $
       </Typography>
-      <code className="font-mono text-14 whitespace-nowrap text-text-primary">
-        {command}
-      </code>
+      <span className="whitespace-nowrap">
+        <Typography preset="text14Primary" fontVariant="mono" as="code" aria-hidden="true">
+          {command}
+        </Typography>
+      </span>
       <div className="ml-auto shrink-0">
         <Button
           aria-live="polite"
@@ -40,9 +42,9 @@ export function InstallCommand({
             setTimeout(() => setCopied(false), 1400)
           } catch {}
         }}
-      >
-        {copied ? copiedLabel : copyLabel}
-      </Button>
+        >
+          {copied ? copiedLabel : copyLabel}
+        </Button>
       </div>
     </div>
   )

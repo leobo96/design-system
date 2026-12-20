@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { tv, type VariantProps } from "tailwind-variants/lite";
+import { Typography } from "../Typography/Typography";
 
 const chip = tv({
-  base: "inline-block rounded-2 border border-border-subtle px-8 py-2 font-mono text-13 uppercase tracking-80 text-text-secondary",
+  base: "inline-block rounded-2 border border-border-subtle px-8 py-2",
   variants: {
     variant: {
       default: "",
@@ -17,5 +18,9 @@ export type ChipProps = VariantProps<typeof chip> & {
 };
 
 export function Chip({ variant, children }: ChipProps) {
-  return <span className={chip({ variant })}>{children}</span>;
+  return (
+    <span className={chip({ variant })}>
+      <Typography preset="text13Chip" fontVariant="mono" as="span">{children}</Typography>
+    </span>
+  );
 }

@@ -30,7 +30,7 @@ type Story = StoryObj<typeof Typography>
 
 export const AllComponents: Story = {
   render: () => (
-    <div className="mx-auto max-w-1000 p-40 font-serif">
+    <div className="mx-auto max-w-size-page-width p-40 font-serif">
       <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
         Marginalia Design System — Component Library
       </h1>
@@ -263,7 +263,7 @@ export const AllComponents: Story = {
           title="Guard Plugin"
           description="Guard hooks and lint rules"
           meta="QA · 5 skills"
-          titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
+          titleClassName="font-serif text-entryTitleCompact phone:w-size-sidebar-width"
           descriptionClassName="text-text-secondary"
           metaClassName="font-mono text-13 text-text-secondary"
         />

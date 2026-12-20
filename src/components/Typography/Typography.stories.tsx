@@ -8,14 +8,17 @@ const meta: Meta<typeof Typography> = {
   argTypes: {
     preset: {
       options: [
+        // Shared semantic roles
         'sectionHeading', 'body', 'intro', 'teaser', 'entryTitle',
         'entryTitleCompact', 'noteTitle', 'groupLabel', 'metaLabel',
         'caption', 'controlLabel', 'colophon',
+        // Site-specific roles
         'name', 'jobTitle', 'jobTitleSegment', 'heroLine', 'stackName',
         'inlineLink', 'inventoryTitle', 'inventoryTool', 'bookTitle',
         'bookMeta', 'extIcon', 'extIconEntry', 'navItem', 'elsewhereLink',
         'railHeading', 'clockLabel', 'clockTime', 'signatureMark',
         'signatureNote', 'railMark', 'railNote',
+        // Block roles
         'flow', 'secondaryFlow', 'sectionHeadingBlock',
         'signatureNoteBlock', 'jobTitleBlock', 'heroLineBlock',
         'bookTitleBlock', 'bookMetaBlock', 'stackGroupBlock', 'linkBlock',
@@ -32,8 +35,19 @@ const meta: Meta<typeof Typography> = {
         'entryTitleBlock', 'entryTitleLinkedBlock',
         'entryTitleCompactBlock', 'entryTitleCompactLinkedBlock',
         'entryLink', 'segmentLink',
+        // Utility presets (font-agnostic: use with fontVariant="serif" or "mono")
+        'text12Primary', 'text13Primary', 'text13Secondary',
+        'text14Primary', 'text14Secondary', 'text16Primary',
+        'text14GroupLabel', 'text13Chip', 'text24Primary',
       ],
       control: { type: 'select' },
+    },
+    fontVariant: {
+      options: ['serif', 'mono', 'inherit'],
+      control: { type: 'select' },
+    },
+    light: {
+      control: { type: 'boolean' },
     },
     as: {
       options: ['p', 'h1', 'h2', 'h3', 'h4', 'span', 'a', 'li', 'nav'],
@@ -93,6 +107,14 @@ export const Colophon: Story = {
   args: { preset: 'colophon', as: 'p', children: 'Colophon text (serif, italic, secondary)' },
 }
 
+export const Mono14Primary: Story = {
+  args: { preset: 'text14Primary', fontVariant: 'mono', as: 'span', children: 'Mono 14 Primary' },
+}
+
+export const Text16Primary: Story = {
+  args: { preset: 'text16Primary', as: 'span', children: 'Text 16 Primary (serif)' },
+}
+
 export const AllRoles: Story = {
   render: () => (
     <div style={{ maxWidth: 600, padding: 20 }}>
@@ -108,6 +130,8 @@ export const AllRoles: Story = {
       <Typography preset="caption" as="p">Caption role — serif, secondary.</Typography>
       <Typography preset="controlLabel" as="span">Control Label — mono, secondary.</Typography>
       <Typography preset="colophon" as="p">Colophon role — serif, italic, secondary.</Typography>
+      <Typography preset="text14Primary" fontVariant="mono" as="span">Mono 14 Utility Role</Typography>
+      <Typography preset="text16Primary" as="span">Text 16 Utility Role (serif)</Typography>
     </div>
   ),
 }

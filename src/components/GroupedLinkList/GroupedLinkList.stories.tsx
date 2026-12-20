@@ -49,7 +49,7 @@ export const WithOverrides: Story = {
       {
         href: '/plugins/guard/',
         label: 'Guard Plugin',
-        titleClassName: 'font-serif text-entryTitleCompact phone:w-sidebar',
+        titleClassName: 'font-serif text-entryTitleCompact phone:w-size-sidebar-width',
         descriptionClassName: 'text-text-secondary',
         metaClassName: 'font-mono text-13 text-text-secondary',
       },

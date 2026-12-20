@@ -85,6 +85,9 @@ size:
   size-44: 44px
   size-48: 48px
   size-56: 56px
+  size-sidebar-width: 256px
+  size-toc-width: 192px
+  size-page-width: 1152px
 scales:
   text:
     12: "12px"
@@ -306,8 +309,6 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `state-success` | `oklch(0.5 0.15 140)`<br>green | `oklch(0.6 0.15 140)`<br>brighter green on dark |
 | `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
 | `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
-| `toggle-track` | `var(--color-text-secondary)`<br>Bruno scuro, light | `var(--color-text-secondary)`<br>Bruno scuro, dark |
-| `toggle-track-on` | `var(--color-accent-primary)`<br>Blu Mediterraneo, light | `var(--color-accent-primary)`<br>Turchese Vivo, dark |
 | `toggle-knob-on` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
 <!-- /design:palette -->
 

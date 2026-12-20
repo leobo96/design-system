@@ -4,6 +4,7 @@ export const OPEN_EVENT = 'wiki:open-palette'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
 import { useTheme } from './useTheme'
 import { useEffect, useState, type ReactNode } from 'react'
+import { Typography } from '../../components/Typography/Typography'
 
 export type Lang = 'en' | 'it'
 
@@ -35,53 +36,59 @@ export function Header({
   const rest = seg.slice(1).join('/')
   const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`
   const current = (key: string) => section === key.split('/')[0] || (key === 'skills' && section === 'agents')
-
   const { theme, toggleTheme } = useTheme()
+
   return (
     <>
-    <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
-      <a
-        href={`${basePath()}/${lang}`}
-        aria-label={`${siteName} — wiki home`}
-        className="font-serif text-24 font-semibold tracking-neg-5 text-text-primary no-underline"
-      >
-        {siteName}<Ast />
-      </a>
-      <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
-        {navItems.map(([key, labelKey]) => (
-          <a
-            key={key}
-            href={`${basePath()}/${lang}/${key}`}
-            aria-current={current(key) ? 'page' : undefined}
-            className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
-          >
-            {s[labelKey]}
-          </a>
-        ))}
-      </nav>
-      <div className="ml-auto flex items-center gap-12">
-        <button
-          type="button"
-          onClick={() => document.dispatchEvent(new Event(OPEN_EVENT))}
-          className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-secondary"
-        >
-          <span>{s.searchButton}</span>
-          <kbd className="font-mono text-13">{s.searchHint}</kbd>
-        </button>
-        <span className="hidden phone:inline">
-          <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
-        </span>
+      <header className="h-[56px] sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
         <a
-          href={otherHref}
-          hrefLang={otherLang}
-          lang={otherLang}
-          aria-label={`${s.languageLabel}: ${otherLang.toUpperCase()}`}
-          className="flex min-h-44 items-center px-8 font-mono text-13 text-text-secondary"
+          href={`${basePath()}/${lang}`}
+          aria-label={`${siteName} — wiki home`}
+          className="no-underline"
         >
-          {otherLang.toUpperCase()}
-        </a>
-      </div>
-    </header>
+          <Typography preset="text24Primary" fontVariant="serif" as="span">
+                      {siteName}<Ast />
+                    </Typography>
+                  </a>
+                  <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
+                    {navItems.map(([key, labelKey]) => (
+                      <a
+                        key={key}
+                        href={`${basePath()}/${lang}/${key}`}
+                        aria-current={current(key) ? 'page' : undefined}
+                        className="flex min-h-44 items-center px-8"
+                      >
+                        <Typography preset="label" fontVariant="mono" as="span">
+                          {s[labelKey]}
+                        </Typography>
+                      </a>
+                    ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-12">
+          <button
+            type="button"
+            onClick={() => document.dispatchEvent(new Event(OPEN_EVENT))}
+            className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12"
+          >
+            <Typography preset="text13Secondary" fontVariant="mono" as="span">
+              <span>{s.searchButton}</span>
+              <kbd className="font-mono text-13">{s.searchHint}</kbd>
+            </Typography>
+          </button>
+          <span className="hidden phone:inline">
+            <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
+          </span>
+          <a
+            href={otherHref}
+            hrefLang={otherLang}
+            lang={otherLang}
+            aria-label={`${s.languageLabel}: ${otherLang.toUpperCase()}`}
+            className="flex min-h-44 items-center px-8 font-mono text-13 text-text-secondary"
+          >
+            {otherLang.toUpperCase()}
+          </a>
+        </div>
+      </header>
       <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 font-mono text-14 phone:hidden">
         <nav aria-label={s.primaryNav} className="flex items-center gap-4">
           {navItems.map(([key, labelKey]) => (
@@ -89,9 +96,11 @@ export function Header({
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
+              className="flex min-h-44 items-center px-8"
             >
-              {s[labelKey]}
+              <Typography preset="text14Primary" fontVariant="mono" as="span">
+                {s[labelKey]}
+              </Typography>
             </a>
           ))}
         </nav>
