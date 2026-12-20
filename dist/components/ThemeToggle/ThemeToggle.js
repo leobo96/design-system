@@ -4,7 +4,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // site-specific. Works in both "rail" (vertical stack) and "bar" (horizontal
 // row) placements.
 import { cx, tv } from "tailwind-variants/lite";
-import { Typography } from "../Typography/Typography";
+import { Typography } from "../Typography/Typography.js";
 const toggle = tv({
     slots: {
         wrap: "inline-flex items-center gap-8 min-h-size-44",

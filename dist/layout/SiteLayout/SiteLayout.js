@@ -1,8 +1,8 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { cx } from "tailwind-variants/lite";
-import { Layout } from "../Layout/Layout";
-import { Navigation } from "./Navigation";
-import { Colophon } from "./Colophon";
+import { Layout } from "../Layout/Layout.js";
+import { Navigation } from "./Navigation.js";
+import { Colophon } from "./Colophon.js";
 /**
  * Site layout shell. Renders the document skeleton via design-system Layout
  * and injects site-specific <head> (color-scheme, theme-color, boot script)

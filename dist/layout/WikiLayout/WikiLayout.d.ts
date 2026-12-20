@@ -1,6 +1,8 @@
 import { type ReactNode } from "react";
 export type Lang = 'en' | 'it';
 export type WikiLayoutProps = {
+    /** Current pathname, injected by the host router so SSR/prerender never reads window. */
+    pathname: string;
     basePath: () => string;
     isLang: (v: string) => v is Lang;
     t: (lang: Lang) => Record<string, string>;
@@ -20,5 +22,5 @@ export type WikiLayoutProps = {
     /** Child routes rendered inside <main>. */
     children: ReactNode;
 };
-export declare function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }: WikiLayoutProps): import("react").JSX.Element;
+export declare function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }: WikiLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=WikiLayout.d.ts.map

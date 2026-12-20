@@ -7,11 +7,11 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
 import { useEffect } from "react";
-import { Layout } from "../Layout/Layout";
-import { SkipLink } from "../SkipLink/SkipLink";
-import { Header } from "./Header";
-import { Palette } from "./Palette";
-import { Footer } from "./Footer";
+import { Layout } from "../Layout/Layout.js";
+import { SkipLink } from "../SkipLink/SkipLink.js";
+import { Header } from "./Header.js";
+import { Palette } from "./Palette.js";
+import { Footer } from "./Footer.js";
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
 // is injected by the caller as the `shim` prop.

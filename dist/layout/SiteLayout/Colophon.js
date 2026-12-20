@@ -6,11 +6,11 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // the fixed rail, whose height reserves the footer (z-60).
 // All data is injected via props; no import from outside the design system.
 import { cx } from "tailwind-variants/lite";
-import { ExternalLink } from "../../components/ExternalLink/ExternalLink";
-import { Icon } from "../../components/Icon/Icon";
-import { MilanTime } from "../../components/MilanTime/MilanTime";
-import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
-import { Typography } from "../../components/Typography/Typography";
+import { ExternalLink } from "../../components/ExternalLink/ExternalLink.js";
+import { Icon } from "../../components/Icon/Icon.js";
+import { MilanTime } from "../../components/MilanTime/MilanTime.js";
+import { SignatureRule } from "../../components/SignatureRule/SignatureRule.js";
+import { Typography } from "../../components/Typography/Typography.js";
 const FOOTER_PLACE = "relative z-footer";
 const FOOTER_LOOK = "border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent";
 const FOOTER_BODY = "py-16 max-rail:pt-28 max-rail:pb-32";

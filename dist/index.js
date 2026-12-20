@@ -2,55 +2,55 @@
 // Every component uses only theme.css tokens — nothing from SITE-ONLY.md.
 // Sites import what they need and add their own extensions on top.
 // Presentational / content components
-export { Typography } from "./components/Typography/Typography";
-export { CodeBlock } from "./components/CodeBlock/CodeBlock";
-export { Chip } from "./components/Chip/Chip";
-export { ExternalLink } from "./components/ExternalLink/ExternalLink";
-export { Button } from "./components/Button/Button";
-export { Icon } from "./components/Icon/Icon";
-export { MilanTime } from "./components/MilanTime/MilanTime";
-export { SignatureRule } from "./components/SignatureRule/SignatureRule";
-export { LinkRow } from "./components/LinkRow/LinkRow";
-export { IndexSection } from "./components/IndexSection/IndexSection";
-export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
-export { InstallCommand } from "./components/InstallCommand/InstallCommand";
-export { FallbackNote } from "./components/FallbackNote/FallbackNote";
-export { LinkList } from "./components/LinkList/LinkList";
-export { DataList } from "./components/DataList/DataList";
-export { RevealList } from "./components/RevealList/RevealList";
-export { EntryList } from "./components/EntryList/EntryList";
-export { EntryItem } from "./components/EntryList/EntryItem";
-export { EntryTitle } from "./components/EntryList/EntryTitle";
-export { Segments } from "./components/EntryList/Segments";
-export { Reveal } from "./components/Reveal/Reveal";
-export { PageFooter } from "./components/PageFooter/PageFooter";
-export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb";
-export { OnThisPage } from "./components/OnThisPage/OnThisPage";
-export { PrevNext } from "./components/PrevNext/PrevNext";
+export { Typography } from "./components/Typography/Typography.js";
+export { CodeBlock } from "./components/CodeBlock/CodeBlock.js";
+export { Chip } from "./components/Chip/Chip.js";
+export { ExternalLink } from "./components/ExternalLink/ExternalLink.js";
+export { Button } from "./components/Button/Button.js";
+export { Icon } from "./components/Icon/Icon.js";
+export { MilanTime } from "./components/MilanTime/MilanTime.js";
+export { SignatureRule } from "./components/SignatureRule/SignatureRule.js";
+export { LinkRow } from "./components/LinkRow/LinkRow.js";
+export { IndexSection } from "./components/IndexSection/IndexSection.js";
+export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle.js";
+export { InstallCommand } from "./components/InstallCommand/InstallCommand.js";
+export { FallbackNote } from "./components/FallbackNote/FallbackNote.js";
+export { LinkList } from "./components/LinkList/LinkList.js";
+export { DataList } from "./components/DataList/DataList.js";
+export { RevealList } from "./components/RevealList/RevealList.js";
+export { EntryList } from "./components/EntryList/EntryList.js";
+export { EntryItem } from "./components/EntryList/EntryItem.js";
+export { EntryTitle } from "./components/EntryList/EntryTitle.js";
+export { Segments } from "./components/EntryList/Segments.js";
+export { Reveal } from "./components/Reveal/Reveal.js";
+export { PageFooter } from "./components/PageFooter/PageFooter.js";
+export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb.js";
+export { OnThisPage } from "./components/OnThisPage/OnThisPage.js";
+export { PrevNext } from "./components/PrevNext/PrevNext.js";
 // Layout components (separate from content per R-layout-folder)
-export { Section } from "./layout/Section/Section";
-export { SectionGroup } from "./layout/SectionGroup/SectionGroup";
-export { Sidebar } from "./layout/Sidebar/Sidebar";
-export { SkipLink } from "./layout/SkipLink/SkipLink";
-export { Layout } from "./layout/Layout/Layout";
-export { DocsPageLayout } from "./layout/DocsPageLayout/DocsPageLayout";
-export { PageFoot } from "./layout/PageFoot/PageFoot";
-export { WikiLayout } from "./layout/WikiLayout/WikiLayout";
-export { Header } from "./layout/WikiLayout/Header";
-export { PaletteContainer } from "./layout/WikiLayout/PaletteContainer";
-export { Palette } from "./layout/WikiLayout/Palette";
-export { useSearchIndex } from "./layout/WikiLayout/useSearchIndex";
-export { Footer } from "./layout/WikiLayout/Footer";
-export { useTheme } from "./layout/WikiLayout/useTheme";
+export { Section } from "./layout/Section/Section.js";
+export { SectionGroup } from "./layout/SectionGroup/SectionGroup.js";
+export { Sidebar } from "./layout/Sidebar/Sidebar.js";
+export { SkipLink } from "./layout/SkipLink/SkipLink.js";
+export { Layout } from "./layout/Layout/Layout.js";
+export { DocsPageLayout } from "./layout/DocsPageLayout/DocsPageLayout.js";
+export { PageFoot } from "./layout/PageFoot/PageFoot.js";
+export { WikiLayout } from "./layout/WikiLayout/WikiLayout.js";
+export { Header } from "./layout/WikiLayout/Header.js";
+export { PaletteContainer } from "./layout/WikiLayout/PaletteContainer.js";
+export { Palette } from "./layout/WikiLayout/Palette.js";
+export { useSearchIndex } from "./layout/WikiLayout/useSearchIndex.js";
+export { Footer } from "./layout/WikiLayout/Footer.js";
+export { useTheme } from "./layout/WikiLayout/useTheme.js";
 // Site layout: abstract document shell + navigation + colophon.
 // Sites inject their own content (nav items, signature, theme state) via props.
-export { SiteLayout, } from "./layout/SiteLayout/SiteLayout";
-export { Navigation, } from "./layout/SiteLayout/Navigation";
-export { Colophon } from "./layout/SiteLayout/Colophon";
-export { useScrollSpy } from "./layout/SiteLayout/useScrollSpy";
+export { SiteLayout, } from "./layout/SiteLayout/SiteLayout.js";
+export { Navigation, } from "./layout/SiteLayout/Navigation.js";
+export { Colophon } from "./layout/SiteLayout/Colophon.js";
+export { useScrollSpy } from "./layout/SiteLayout/useScrollSpy.js";
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.
 // The `motion` library itself is NOT re-exported; design-system owns it as a
 // dependency and exposes motion-backed components instead.
-export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion";
+export { MOTION_DURATION, MOTION_EASE, HERO_STAGGER_CHILDREN, heroContainer, heroChild, revealRow, motionReduced, useReveal, } from "./lib/motion.js";
 //# sourceMappingURL=index.js.map

@@ -7,18 +7,18 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
 import { useEffect } from "react";
-import { Layout } from "../Layout/Layout";
-import { SkipLink } from "../SkipLink/SkipLink";
-import { Header } from "./Header";
-import { PaletteContainer } from "./PaletteContainer";
-import { Footer } from "./Footer";
+import { Layout } from "../Layout/Layout.js";
+import { SkipLink } from "../SkipLink/SkipLink.js";
+import { Header } from "./Header.js";
+import { PaletteContainer } from "./PaletteContainer.js";
+import { Footer } from "./Footer.js";
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
 // is injected by the caller as the `shim` prop.
 // Resolves the saved choice (light | dark | auto) into data-theme before
 // first paint. Injected by the caller as the `themeScript` prop.
-export function WikiLayout({ basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }) {
-    const seg = window.location.pathname.replace(basePath(), '').split('/').filter(Boolean);
+export function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }) {
+    const seg = pathname.replace(basePath(), '').split('/').filter(Boolean);
     const lang = isLang(seg[0] || '') ? seg[0] : 'en';
     const s = t(lang);
     useEffect(() => {

@@ -1,10 +1,10 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { cx, tv } from "tailwind-variants/lite";
-import { ExternalLink } from "../ExternalLink/ExternalLink";
-import { Typography } from "../Typography/Typography";
-import { RevealList } from "../RevealList/RevealList";
-import { EntryTitle } from "./EntryTitle";
-import { Segments } from "./Segments";
+import { ExternalLink } from "../ExternalLink/ExternalLink.js";
+import { Typography } from "../Typography/Typography.js";
+import { RevealList } from "../RevealList/RevealList.js";
+import { EntryTitle } from "./EntryTitle.js";
+import { Segments } from "./Segments.js";
 const entryBody = tv({
     base: "py-16",
     variants: { compact: { true: "max-phone:py-8" } },

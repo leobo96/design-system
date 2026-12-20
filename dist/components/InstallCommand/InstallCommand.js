@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from "react";
-import { Typography } from "../Typography/Typography";
-import { Button } from "../Button/Button";
+import { Typography } from "../Typography/Typography.js";
+import { Button } from "../Button/Button.js";
 /**
  * Command line with a copy-to-clipboard button. The command renders in a
  * monospace box on a card surface; the button flips to "copied" for 1.4s

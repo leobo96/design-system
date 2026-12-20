@@ -3,14 +3,14 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // i18n `t`, `basePath`, `prevNext`, and `editBase` are injected via props,
 // so this file imports nothing from outside the design system.
 import { useRef } from 'react';
-import { Breadcrumb } from '../../components/Breadcrumb/Breadcrumb';
-import { OnThisPage } from '../../components/OnThisPage/OnThisPage';
-import { PrevNext } from '../../components/PrevNext/PrevNext';
-import { Sidebar } from '../Sidebar/Sidebar';
-import { Chip } from '../../components/Chip/Chip';
-import { Typography } from '../../components/Typography/Typography';
-import { labelOf, hrefFor } from './docsSidebar';
-import { PageFoot } from '../PageFoot/PageFoot';
+import { Breadcrumb } from '../../components/Breadcrumb/Breadcrumb.js';
+import { OnThisPage } from '../../components/OnThisPage/OnThisPage.js';
+import { PrevNext } from '../../components/PrevNext/PrevNext.js';
+import { Sidebar } from '../Sidebar/Sidebar.js';
+import { Chip } from '../../components/Chip/Chip.js';
+import { Typography } from '../../components/Typography/Typography.js';
+import { labelOf, hrefFor } from './docsSidebar.js';
+import { PageFoot } from '../PageFoot/PageFoot.js';
 const GROUP_LABEL = {
     overview: 'groupOverview',
     'get-started': 'groupGetStarted',

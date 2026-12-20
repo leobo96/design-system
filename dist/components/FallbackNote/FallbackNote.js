@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { Typography } from "../Typography/Typography";
+import { Typography } from "../Typography/Typography.js";
 /**
  * Fallback note: italic control-label text with a left accent border.
  * Used for translated-content fallbacks and similar notes.

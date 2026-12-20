@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Typography } from "../Typography/Typography";
+import { Typography } from "../Typography/Typography.js";
 /**
  * Previous / next page links at the foot of a docs page. Renders nothing when
  * both are missing. Texts (`label`, `previousText`, `nextText`) come in already
