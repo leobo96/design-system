@@ -1,4 +1,5 @@
 import { tv } from "tailwind-variants/lite";
+import { Typography } from "../../components/Typography/Typography";
 
 export type SidebarItem = { label: string; href: string; mono?: boolean };
 export type SidebarGroup = { id: string; title: string; items: SidebarItem[] };
@@ -33,8 +34,10 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-16">
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
-          <summary className="flex min-h-44 cursor-pointer items-center font-mono text-13 uppercase tracking-120 text-text-secondary">
-            {g.title}
+          <summary className="flex min-h-44 cursor-pointer items-center">
+            <Typography preset="groupLabel" fontVariant="mono" as="span">
+              {g.title}
+            </Typography>
           </summary>
           <ul className="flex flex-col">
             {g.items.map((i) => {

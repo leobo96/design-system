@@ -3,6 +3,7 @@
 // theme.css tokens — no site-only values.
 
 import type { ReactNode } from "react";
+import { Typography } from "../Typography/Typography";
 
 export type CodeBlockProps = {
   children: ReactNode;
@@ -12,8 +13,10 @@ export type CodeBlockProps = {
 
 export function CodeBlock({ children, copy }: CodeBlockProps) {
   return (
-    <div className="overflow-x-auto p-12 border border-border-subtle bg-surface-card text-text-primary font-mono text-13 leading-150">
-      {children}
+    <div className="overflow-x-auto p-12 border border-border-subtle bg-surface-card text-text-primary">
+      <Typography preset="smallMeta" fontVariant="mono" as="pre">
+        {children}
+      </Typography>
     </div>
   );
 }

@@ -28,7 +28,7 @@ export function InstallCommand({
         $
       </Typography>
       <span className="whitespace-nowrap">
-        <Typography preset="text14Primary" fontVariant="mono" as="code" aria-hidden="true">
+        <Typography preset="label" fontVariant="mono" as="code" aria-hidden="true">
           {command}
         </Typography>
       </span>

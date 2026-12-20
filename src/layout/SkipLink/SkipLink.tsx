@@ -3,6 +3,7 @@
 // Pass `className` to override focus styling; pass `children` for custom link text.
 
 import type { ReactNode } from "react";
+import { Typography } from "../../components/Typography/Typography";
 
 export type SkipLinkProps = {
   children?: ReactNode;
@@ -12,11 +13,15 @@ export type SkipLinkProps = {
 
 export function SkipLink({ children, to = "main" }: SkipLinkProps) {
   return (
-    <a
-      href={`#${to}`}
-      className="clip-hidden z-bar focus:clip-none focus:absolute focus:top-4 focus:left-4 focus:p-8 focus:font-mono focus:text-13 focus:leading-120 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link"
-    >
-      {children ?? "Skip to main content"}
+    <a href={`#${to}`} className="clip-hidden z-bar focus:clip-none focus:absolute focus:top-4 focus:left-4 focus:p-8">
+      <Typography
+        preset="skipLink"
+        fontVariant="mono"
+        as="span"
+        light={false}
+      >
+        {children ?? "Skip to main content"}
+      </Typography>
     </a>
   );
 }

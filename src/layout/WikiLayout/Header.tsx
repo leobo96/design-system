@@ -46,23 +46,23 @@ export function Header({
           aria-label={`${siteName} — wiki home`}
           className="no-underline"
         >
-          <Typography preset="text24Primary" fontVariant="serif" as="span">
-                      {siteName}<Ast />
-                    </Typography>
-                  </a>
-                  <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
-                    {navItems.map(([key, labelKey]) => (
-                      <a
-                        key={key}
-                        href={`${basePath()}/${lang}/${key}`}
-                        aria-current={current(key) ? 'page' : undefined}
-                        className="flex min-h-44 items-center px-8"
-                      >
-                        <Typography preset="label" fontVariant="mono" as="span">
-                          {s[labelKey]}
-                        </Typography>
-                      </a>
-                    ))}
+          <Typography preset="stackTitle" fontVariant="serif" as="span">
+            {siteName}<Ast />
+          </Typography>
+        </a>
+        <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
+          {navItems.map(([key, labelKey]) => (
+            <a
+              key={key}
+              href={`${basePath()}/${lang}/${key}`}
+              aria-current={current(key) ? 'page' : undefined}
+              className="flex min-h-44 items-center px-8"
+            >
+              <Typography preset="label" fontVariant="mono" as="span">
+                {s[labelKey]}
+              </Typography>
+            </a>
+          ))}
         </nav>
         <div className="ml-auto flex items-center gap-12">
           <button
@@ -70,7 +70,7 @@ export function Header({
             onClick={() => document.dispatchEvent(new Event(OPEN_EVENT))}
             className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12"
           >
-            <Typography preset="text13Secondary" fontVariant="mono" as="span">
+            <Typography preset="smallMeta" fontVariant="mono" as="span">
               <span>{s.searchButton}</span>
               <kbd className="font-mono text-13">{s.searchHint}</kbd>
             </Typography>
@@ -98,7 +98,7 @@ export function Header({
               aria-current={current(key) ? 'page' : undefined}
               className="flex min-h-44 items-center px-8"
             >
-              <Typography preset="text14Primary" fontVariant="mono" as="span">
+              <Typography preset="label" fontVariant="mono" as="span">
                 {s[labelKey]}
               </Typography>
             </a>

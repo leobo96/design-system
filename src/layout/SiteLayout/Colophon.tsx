@@ -16,13 +16,7 @@ export type ColophonProps = {
   footerColophon: string;
 };
 
-const FOOTER_PLACE = "relative z-footer";
-const FOOTER_LOOK =
-  "border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent";
-const FOOTER_BODY = "py-16 max-rail:pt-28 max-rail:pb-32";
-
-const PAGE_GRID =
-  "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
+const ICON_LEAD = "align-icon text-15 text-text-primary";
 
 export function Colophon({
   signature,
@@ -30,22 +24,22 @@ export function Colophon({
   footerColophon,
 }: ColophonProps) {
   return (
-    <footer className={FOOTER_PLACE}>
-      <div className={FOOTER_LOOK}>
-        <div className={cx(FOOTER_BODY)}>
-          <div className={PAGE_GRID}>
+    <footer className="relative z-footer">
+      <div className="border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent">
+        <div className="py-16 max-rail:pt-28 max-rail:pb-32">
+          <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block">
             <div className="col-start-1 min-w-size-0">
               <p
                 className="mb-12 flex flex-col items-start rail:hidden print:flex"
                 aria-hidden="true"
               >
-                <Typography as="span" preset="footerSignatureMark">
+                <Typography preset="footerSignatureMark" as="span">
                   {signature.mark}
                 </Typography>
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
-                <span className={cx("mt-4")}>{signature.note}</span>
+                <span className="mt-4">{signature.note}</span>
               </p>
               <nav
                 className={cx(
@@ -62,7 +56,7 @@ export function Colophon({
                       {link.label}
                     </Typography>
                     <span
-                      className="inline-block align-icon font-mono text-15 leading-none tracking-0 icon-lead no-underline"
+                      className={ICON_LEAD}
                       aria-hidden="true"
                     >
                       ↗
@@ -70,9 +64,7 @@ export function Colophon({
                   </ExternalLink>
                 ))}
               </nav>
-              <p className={cx("max-rail:mt-8")}>
-                {footerColophon} <MilanTime place="footer" />
-              </p>
+              <p className="max-rail:mt-8">{footerColophon} <MilanTime place="footer" /></p>
             </div>
           </div>
         </div>

@@ -133,7 +133,7 @@ export function Palette({
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
             <p className="text-text-secondary">{s.paletteEmpty}: "{q}"</p>
-            <Typography preset="text13Secondary" fontVariant="mono" as="p">
+            <Typography preset="smallMeta" fontVariant="mono" as="p">
               {s.paletteSuggest}
             </Typography>
             <div className="flex flex-wrap gap-8">

@@ -36,9 +36,9 @@ const meta: Meta<typeof Typography> = {
         'entryTitleCompactBlock', 'entryTitleCompactLinkedBlock',
         'entryLink', 'segmentLink',
         // Utility presets (font-agnostic: use with fontVariant="serif" or "mono")
-        'text12Primary', 'text13Primary', 'text13Secondary',
-        'text14Primary', 'text14Secondary', 'text16Primary',
-        'text14GroupLabel', 'text13Chip', 'text24Primary',
+        'microCaption', 'metaCaption', 'smallMeta',
+        'label', 'labelMuted', 'linkLabel',
+        'stackLabel', 'chipLabel', 'stackTitle',
       ],
       control: { type: 'select' },
     },
@@ -107,12 +107,12 @@ export const Colophon: Story = {
   args: { preset: 'colophon', as: 'p', children: 'Colophon text (serif, italic, secondary)' },
 }
 
-export const Mono14Primary: Story = {
-  args: { preset: 'text14Primary', fontVariant: 'mono', as: 'span', children: 'Mono 14 Primary' },
+export const MonoLabel: Story = {
+  args: { preset: 'label', fontVariant: 'mono', as: 'span', children: 'Mono Label' },
 }
 
-export const Text16Primary: Story = {
-  args: { preset: 'text16Primary', as: 'span', children: 'Text 16 Primary (serif)' },
+export const LinkLabelSerif: Story = {
+  args: { preset: 'linkLabel', as: 'span', children: 'Link Label (serif)' },
 }
 
 export const AllRoles: Story = {
@@ -130,8 +130,8 @@ export const AllRoles: Story = {
       <Typography preset="caption" as="p">Caption role — serif, secondary.</Typography>
       <Typography preset="controlLabel" as="span">Control Label — mono, secondary.</Typography>
       <Typography preset="colophon" as="p">Colophon role — serif, italic, secondary.</Typography>
-      <Typography preset="text14Primary" fontVariant="mono" as="span">Mono 14 Utility Role</Typography>
-      <Typography preset="text16Primary" as="span">Text 16 Utility Role (serif)</Typography>
+      <Typography preset="label" fontVariant="mono" as="span">Mono Label Utility Role</Typography>
+      <Typography preset="linkLabel" as="span">Link Label Utility Role (serif)</Typography>
     </div>
   ),
 }

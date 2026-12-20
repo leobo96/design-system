@@ -91,7 +91,7 @@ export function DocsPageLayout({
             onClick={() => drawer.current?.showModal()}
             className="min-h-44 rounded-2 border border-border-subtle px-12"
           >
-            <Typography preset="text13Primary" fontVariant="mono" as="span">
+            <Typography preset="metaCaption" fontVariant="mono" as="span">
               {s.sections}
             </Typography>
           </button>
@@ -109,7 +109,7 @@ export function DocsPageLayout({
             onClick={() => drawer.current?.close()}
             className="mb-16 min-h-44 rounded-2 border border-border-subtle px-12"
           >
-            <Typography preset="text13Secondary" fontVariant="mono" as="span">
+            <Typography preset="smallMeta" fontVariant="mono" as="span">
               {s.closeSections}
             </Typography>
           </button>

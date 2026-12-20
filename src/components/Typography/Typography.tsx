@@ -23,7 +23,7 @@ const RAIL_LINK_TEXT =
   "rail-640:whitespace-nowrap rail-compact:whitespace-nowrap";
 /* The stack-name link and its static twin share one set of type classes. */
 const STACK_NAME_TEXT =
-  "underline-offset-link font-mono text-14 tracking-40 text-text-primary max-phone:text-13 max-phone:tracking-10";
+  "underline-offset-link font-mono text-14 __leading-[0.04em] text-text-primary max-phone:text-13 max-phone:tracking-[-0.01em]";
 
 const typography = tv({
   variants: {
@@ -62,13 +62,13 @@ const typography = tv({
       bookTitle: "text-bookTitle",
       bookMeta: "text-bookMeta text-text-secondary",
       extIcon:
-        "align-icon text-15 leading-none tracking-0 icon-lead no-underline",
+        "align-icon text-15 leading-[1] tracking-[0] icon-lead no-underline",
       extIconEntry:
-        "align-icon text-15 leading-none tracking-0 icon-lead no-underline group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small",
+        "align-icon text-15 leading-[1] tracking-[0] icon-lead no-underline group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small",
       navItem:
-        "font-normal text-size-inherit leading-inherit tracking-inherit",
+        "font-normal text-size-inherit leading-[1] tracking-[0]",
       elsewhereLink:
-        "font-normal text-size-inherit leading-inherit tracking-inherit",
+        "font-normal text-size-inherit leading-[1] tracking-[0]",
       railHeading:
         "text-railHeading uppercase text-accent-text-small",
       clockLabel: "text-clockLabel text-text-secondary",
@@ -88,8 +88,8 @@ const typography = tv({
       label: "text-14 text-text-primary",
       labelMuted: "text-14 text-text-secondary",
       linkLabel: "text-16 text-text-primary",
-      stackLabel: "text-14 uppercase tracking-120 text-text-secondary",
-      chipLabel: "text-13 uppercase tracking-80 text-text-secondary",
+      stackLabel: "text-14 uppercase text-text-secondary",
+      chipLabel: "text-13 uppercase text-text-secondary",
       stackTitle: "text-24 font-semibold text-text-primary",
 
       // Block roles: the type context of a wrapper whose child carries the role proper.
@@ -99,72 +99,72 @@ const typography = tv({
       secondaryFlow: "text-text-secondary",
       sectionHeadingBlock: "text-sectionHeading text-text-primary",
       signatureNoteBlock:
-        "text-16 leading-130 text-text-secondary italic",
+        "text-16 text-text-secondary italic",
       jobTitleBlock: "text-jobTitle text-text-primary",
       heroLineBlock:
-        "leading-155 text-balance text-text-secondary max-phone:text-19 max-phone:tracking-neg-5",
-      bookTitleBlock: "leading-130",
+        "text-19 text-balance text-text-secondary max-phone:text-19 max-phone:tracking-[-0.005em]",
+      bookTitleBlock: "text-13 font-normal text-text-primary",
       bookMetaBlock:
         "text-right whitespace-nowrap text-text-secondary max-phone:text-left max-phone:whitespace-normal",
       stackGroupBlock:
-        "text-13 font-normal tracking-120 text-text-secondary uppercase",
+        "font-mono text-13 text-text-secondary uppercase",
       linkBlock: "text-inherit no-underline",
       stackNameStaticBlock: `${STACK_NAME_TEXT} no-underline`,
       stackNameLinkBlock: `${STACK_NAME_TEXT} underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:whitespace-normal`,
-      stackLineBlock: "leading-140 text-pretty text-text-secondary",
+      stackLineBlock: "__leading-[1.4] text-pretty text-text-secondary",
       inventoryTitleBlock: "text-text-secondary group-hover/sum:text-text-primary",
       inventoryToggleBlock:
-        "text-13 tracking-80 whitespace-nowrap text-accent-text-small uppercase",
+        "__leading-[0.08em] text-13 whitespace-nowrap text-accent-text-small uppercase",
       inventoryLabelBlock: "whitespace-nowrap text-text-secondary",
       inventoryItemBlock:
-        "text-13 leading-135 whitespace-nowrap text-text-primary",
-      toggle: "text-13 tracking-40 text-text-primary",
-      toggleLabelRail: "text-left rail-short:leading-none",
+        "__leading-[1.35] text-13 text-text-primary",
+      toggle: "__leading-[1.0] text-13 tracking-[0.04em] text-text-primary",
+      toggleLabelRail: "text-left rail-short:__leading-[1]",
       toggleLabelBar: "text-left narrow:whitespace-nowrap",
-      railText: "text-14 leading-150 rail-compact:text-13",
+      railText: "text-14 __leading-[1.5] rail-compact:text-13",
       railMarkLink:
-        "text-28 leading-110 font-semibold text-text-primary no-underline rail-collapsed:text-24 rail-collapsed:whitespace-nowrap rail-479:text-24",
+        "text-28 font-semibold text-text-primary no-underline rail-collapsed:text-24 rail-collapsed:whitespace-nowrap rail-479:text-24",
       railToggle:
-        "text-13 leading-none tracking-20 whitespace-nowrap text-text-secondary hover:text-accent-text-small",
-      railChevron: "text-20 leading-70 italic",
+        "text-13 __leading-[1] tracking-[0.02em] whitespace-nowrap text-text-secondary hover:text-accent-text-small",
+      railChevron: "__leading-[0.7] text-20 italic",
       railNavLink: `no-underline ${RAIL_LINK_TEXT} ${LABEL_HOVER}`,
       railNavLinkCurrent: `no-underline ${RAIL_LINK_TEXT} ${LABEL_CURRENT}`,
       railElsewhereLink: `${RAIL_LINK_TEXT} underline decoration-accent-primary underline-thickness-hairline underline-offset-link text-text-secondary hover:text-accent-text-small`,
       railCue:
-        "text-13 leading-none tracking-140 whitespace-nowrap text-text-secondary uppercase hover:text-accent-text-small",
+        "text-13 __leading-[1] text-text-secondary uppercase hover:text-accent-text-small",
       barNavText:
-        "text-13 whitespace-nowrap narrow:tracking-neg-50 tiny:text-12 tiny:tracking-neg-110",
+        "__leading-[1.2] text-13 whitespace-nowrap narrow:tracking-[-0.05em] tiny:text-12 tiny:tracking-[-0.11em]",
       barLink: "no-underline text-text-secondary",
       barLinkCurrent: `no-underline ${LABEL_CURRENT}`,
       skipLink:
-        "whitespace-nowrap focus:text-13 focus:leading-120 focus:tracking-80 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link",
+        "whitespace-nowrap focus:text-13 focus:__leading-[1.2] focus:tracking-[0.08em] focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link",
       footerText:
         "text-left text-text-secondary max-rail:text-text-on-dark print:text-text-secondary",
       footerSignatureMark:
-        "text-24 leading-110 font-semibold text-text-on-dark print:text-text-primary",
+        "text-24 font-semibold text-text-on-dark print:text-text-primary",
       footerSignatureNote:
-        "text-16 leading-130 text-text-on-dark-muted italic print:text-text-secondary",
+        "text-16 text-text-on-dark-muted italic print:text-text-secondary",
       footerNav: "text-14 max-phone:text-13",
       footerLink:
         "text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap",
       footerColophon:
         "text-17 text-left text-text-secondary italic max-rail:text-text-on-dark rail:dark:text-text-footer-note print:text-text-secondary",
       clockRail:
-        "text-13 text-text-secondary rail-collapsed:leading-135 rail-short:leading-none rail-short:whitespace-nowrap rail-short:rail-collapsed:leading-135",
+        "text-13 text-text-secondary rail-collapsed:__leading-[1.35] rail-short:__leading-[1] rail-short:whitespace-nowrap rail-short:rail-collapsed:__leading-[1.35]",
       clockFooter:
         "text-13 text-text-on-dark not-italic first-span:text-text-on-dark-soft! last-span:text-text-on-dark!",
       accentMark: "text-vivid-once",
       linkPlain: "no-underline",
-      figureCaption: "text-13 leading-145 text-text-secondary",
-      metaBlock: "text-13 tracking-30 text-text-secondary uppercase",
-      teaserBlock: "text-17 leading-155 text-text-secondary",
-      figureLinkBlock: "text-13 leading-150",
-      entryTitleBlock: "leading-125 text-24 font-normal",
-      entryTitleLinkedBlock: "leading-125 text-24 font-semibold",
+      figureCaption: "text-13 __leading-[1.45] text-text-secondary",
+      metaBlock: "text-13 tracking-[0.03em] text-text-secondary uppercase",
+      teaserBlock: "text-17 __leading-[1.55] text-text-secondary",
+      figureLinkBlock: "text-13 __leading-[1.5]",
+      entryTitleBlock: "__leading-[1.25] text-24 font-normal",
+      entryTitleLinkedBlock: "__leading-[1.25] text-24 font-semibold",
       entryTitleCompactBlock:
-        "leading-125 text-20 font-normal text-text-secondary italic",
+        "__leading-[1.25] text-20 font-normal text-text-secondary italic",
       entryTitleCompactLinkedBlock:
-        "leading-125 text-20 font-semibold text-text-primary",
+        "__leading-[1.25] text-20 font-semibold text-text-primary",
       entryLink:
         "text-text-primary decoration-accent-primary underline-thickness-hairline transition-link duration-ledger ease-out hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
       segmentLink: "transition-link duration-ledger ease-out",

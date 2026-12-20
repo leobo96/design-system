@@ -15,17 +15,17 @@ export function Breadcrumb({ label, crumbs }: { label: string; crumbs: Crumb[] }
           <li key={`${c.title}-${i}`} className="flex items-center gap-8">
             {c.href ? (
               <a href={c.href} className="inline-flex min-h-44 items-center">
-                <Typography preset="text13Secondary" fontVariant="mono" as="span">
+                <Typography preset="smallMeta" fontVariant="mono" as="span">
                   {c.title}
                 </Typography>
               </a>
             ) : (
-              <Typography preset="text13Secondary" fontVariant="mono" as="span" aria-current={i === crumbs.length - 1 ? "page" : undefined}>
+              <Typography preset="smallMeta" fontVariant="mono" as="span" aria-current={i === crumbs.length - 1 ? "page" : undefined}>
                 {c.title}
               </Typography>
             )}
             {i < crumbs.length - 1 ? (
-              <Typography preset="text13Secondary" fontVariant="mono" as="span" aria-hidden="true">
+              <Typography preset="smallMeta" fontVariant="mono" as="span" aria-hidden="true">
                 /
               </Typography>
             ) : null}
