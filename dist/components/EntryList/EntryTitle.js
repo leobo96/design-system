@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Icon } from "../Icon/Icon.js";
-import { Typography } from "../Typography/Typography.js";
+import { Icon } from "../Icon/Icon";
+import { Typography } from "../Typography/Typography";
 /* Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
    every product mark is the same squircle tile before the serif
    title. Third-party marks render greyscale so brand colours never

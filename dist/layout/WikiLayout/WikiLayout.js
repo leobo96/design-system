@@ -1,4 +1,4 @@
-import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // Wiki layout shell: abstract document shell that delegates <html><head><body>
 // to Layout from the design system. The site supplies site-specific head
 // (theme-color, theme boot script, SHIM) and body chrome (SkipLink, Header,
@@ -7,11 +7,11 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
 import { useEffect } from "react";
-import { Layout } from "../Layout/Layout.js";
-import { SkipLink } from "../SkipLink/SkipLink.js";
-import { Header } from "./Header.js";
-import { PaletteContainer } from "./PaletteContainer.js";
-import { Footer } from "./Footer.js";
+import { Layout } from "../Layout/Layout";
+import { SkipLink } from "../SkipLink/SkipLink";
+import { Header } from "./Header";
+import { PaletteContainer } from "./PaletteContainer";
+import { Footer } from "./Footer";
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
 // is injected by the caller as the `shim` prop.

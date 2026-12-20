@@ -1,8 +1,8 @@
-import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // Event name used by Header to open the Palette and by Palette to listen for it.
 export const OPEN_EVENT = 'wiki:open-palette';
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle';
-import { useTheme } from './useTheme.js';
+import { useTheme } from './useTheme';
 // Abstract header. All wiki-specific data (nav items, site name, translations,
 // base path, Ast logo) is injected via props so this file imports nothing from
 // outside the design system.

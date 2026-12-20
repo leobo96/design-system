@@ -3,8 +3,8 @@ import { jsx as _jsx } from "react/jsx-runtime";
 // and the open/close lifecycle, then delegates rendering to presentational
 // Palette. No UI markup lives here.
 import { useCallback, useState } from 'react';
-import { useSearchIndex } from './useSearchIndex.js';
-import { Palette } from './Palette.js';
+import { useSearchIndex } from './useSearchIndex';
+import { Palette } from './Palette';
 // Container: data concern (fetching search index) + open/close lifecycle.
 // Presentational concern delegated to Palette.
 export function PaletteContainer({ lang, basePath, t, searchEntries, suggestions, openEvent, }) {

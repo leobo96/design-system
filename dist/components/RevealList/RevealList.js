@@ -1,7 +1,7 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { tv } from "tailwind-variants/lite";
 import { motion } from "motion/react";
-import { revealRow, useReveal } from "../../lib/motion.js";
+import { revealRow, useReveal } from "../../lib/motion";
 const entryItem = tv({
     base: "border-0 border-t border-dotted border-border-subtle first:border-t-0",
     variants: {

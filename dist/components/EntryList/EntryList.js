@@ -1,8 +1,8 @@
-import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Section } from "../../layout/Section/Section.js";
-import { Typography } from "../Typography/Typography.js";
-import { EntryItem } from "./EntryItem.js";
-import { Segments } from "./Segments.js";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { Section } from "../../layout/Section/Section";
+import { Typography } from "../Typography/Typography";
+import { EntryItem } from "./EntryItem";
+import { Segments } from "./Segments";
 /* One sectioned list of ledger entries: intro, an optional lead entry,
    then the entry rows. Used by Projects (multi-group) and Notes (single
    list). HALVES lives here once instead of on every page. */

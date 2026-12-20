@@ -1,6 +1,6 @@
-import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
-import { LinkList } from "../LinkList/LinkList.js";
-import { IndexSection } from "../IndexSection/IndexSection.js";
+import { jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+import { LinkList } from "../LinkList/LinkList";
+import { IndexSection } from "../IndexSection/IndexSection";
 export function GroupedLinkList({ groups, items, variant = "default", titlePreset, titleClassName = "phone:w-sidebar", descriptionClassName = "text-text-secondary", metaClassName = "font-mono text-13 text-text-secondary", }) {
     const apply = (item) => ({
         ...item,

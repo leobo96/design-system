@@ -56,12 +56,15 @@ export function Colophon({
                 {aboutLinks.map((link) => (
                   <ExternalLink
                     href={link.href}
-                    className="min-h-size-44 text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark"
+                    className="inline-flex min-h-size-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                   >
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
-                    <span className="inline-block" aria-hidden="true">
+                    <span
+                      className="inline-block align-icon font-mono text-15 leading-none tracking-0 icon-lead no-underline"
+                      aria-hidden="true"
+                    >
                       ↗
                     </span>
                   </ExternalLink>

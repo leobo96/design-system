@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { motion } from "motion/react";
-import { motionReduced } from "../../lib/motion.js";
+import { motionReduced } from "../../lib/motion";
 /**
  * Generic motion wrapper: renders a `motion` element whose entrance is owned
  * by design-system. Honours `prefers-reduced-motion` and print (renders

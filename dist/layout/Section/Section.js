@@ -1,6 +1,6 @@
-import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { tv } from "tailwind-variants/lite";
-import { Typography } from "../../components/Typography/Typography.js";
+import { Typography } from "../../components/Typography/Typography";
 const section = tv({
     slots: {
         anchor: "",

@@ -1,5 +1,5 @@
-export { SiteLayout } from "./SiteLayout.js";
-export { Navigation } from "./Navigation.js";
-export { Colophon } from "./Colophon.js";
-export { useScrollSpy } from "./useScrollSpy.js";
+export { SiteLayout } from "./SiteLayout";
+export { Navigation } from "./Navigation";
+export { Colophon } from "./Colophon";
+export { useScrollSpy } from "./useScrollSpy";
 //# sourceMappingURL=index.js.map

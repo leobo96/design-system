@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { cx, tv } from "tailwind-variants/lite";
-import { Typography } from "../Typography/Typography.js";
+import { Typography } from "../Typography/Typography";
 const linkList = tv({
     base: "flex flex-col",
     variants: {

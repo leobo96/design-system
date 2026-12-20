@@ -13,7 +13,7 @@ export function ExternalLink({ children, href, className, ...props }: ExternalLi
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1 ${className || ""}`}
+      className={className || ""}
     >
       {children}
     </a>

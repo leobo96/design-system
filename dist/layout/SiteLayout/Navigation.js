@@ -1,14 +1,14 @@
-import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // Site navigation: rail + top bar. Contains the theme toggle,
 // Elsewhere links, and the collapsed rail overflow cue.
 // Layout, look and text sit on different elements.
 // All data is injected via props; no import from outside the design system.
 import { useEffect, useRef, useState } from "react";
 import { cx } from "tailwind-variants/lite";
-import { MilanTime } from "../../components/MilanTime/MilanTime.js";
-import { SignatureRule } from "../../components/SignatureRule/SignatureRule.js";
-import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle.js";
-import { Typography } from "../../components/Typography/Typography.js";
+import { MilanTime } from "../../components/MilanTime/MilanTime";
+import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
+import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
+import { Typography } from "../../components/Typography/Typography";
 const RAIL_TOGGLE_WRAP = "hidden js:inline-grid print:hidden! h-size-44 min-w-size-44 flex-none rail-collapsed:min-w-size-56";
 const RAIL_TOGGLE_LOOK = "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-text-color duration-ledger ease-out rail-collapsed:border-t rail-collapsed:border-l-0";
 const RAIL_TOGGLE_INNER = "flex h-full items-center justify-center rail-collapsed:justify-start gap-4 py-0 pr-2 pl-12 rail-collapsed:p-0";
