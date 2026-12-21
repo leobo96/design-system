@@ -1,0 +1,17 @@
+import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
+import { LinkList } from "../LinkList/LinkList.js";
+import { IndexSection } from "../IndexSection/IndexSection.js";
+export function GroupedLinkList({ groups, items, variant = "default", titlePreset, titleClassName = "phone:w-sidebar-width", descriptionClassName = "text-text-secondary", }) {
+    const apply = (item) => ({
+        ...item,
+        titlePreset: item.titlePreset ?? titlePreset,
+        titleClassName: item.titleClassName ?? titleClassName,
+        descriptionClassName: item.descriptionClassName ?? descriptionClassName,
+    });
+    const renderItems = (list) => (_jsx(LinkList, { items: list.map(apply), variant: variant }));
+    if (groups) {
+        return (_jsx(_Fragment, { children: groups.map((g) => (_jsx(IndexSection, { id: g.id, title: g.title, children: renderItems(g.items) }, g.id))) }));
+    }
+    return renderItems(items ?? []);
+}
+//# sourceMappingURL=GroupedLinkList.js.map

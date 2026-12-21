@@ -1,0 +1,20 @@
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+// Event name used by Header to open the Palette and by Palette to listen for it.
+export const OPEN_EVENT = 'wiki:open-palette';
+import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle';
+import { useTheme } from './useTheme.js';
+import { Typography } from '../../components/Typography/Typography.js';
+// Abstract header. All wiki-specific data (nav items, site name, translations,
+// base path, Ast logo) is injected via props so this file imports nothing from
+// outside the design system.
+export function Header({ lang, seg, basePath, t, Ast, navItems, siteName, }) {
+    const s = t(lang);
+    const section = seg[1] || '';
+    const otherLang = lang === 'en' ? 'it' : 'en';
+    const rest = seg.slice(1).join('/');
+    const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`;
+    const current = (key) => section === key.split('/')[0] || (key === 'skills' && section === 'agents');
+    const { theme, toggleTheme } = useTheme();
+    return (_jsxs(_Fragment, { children: [_jsxs("header", { className: "h-[56px] sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16", children: [_jsx("a", { href: `${basePath()}/${lang}`, "aria-label": `${siteName} — wiki home`, className: "no-underline", children: _jsxs(Typography, { preset: "sectionHeading", fontVariant: "serif", as: "span", children: [siteName, _jsx(Ast, {})] }) }), _jsx("nav", { "aria-label": s.primaryNav, className: "hidden items-center gap-4 phone:flex", children: navItems.map(([key, labelKey]) => (_jsx("a", { href: `${basePath()}/${lang}/${key}`, "aria-current": current(key) ? 'page' : undefined, className: "flex min-h-44 items-center px-8", children: _jsx(Typography, { preset: "regular", fontVariant: "mono", as: "span", children: s[labelKey] }) }, key))) }), _jsxs("div", { className: "ml-auto flex items-center gap-12", children: [_jsx("button", { type: "button", onClick: () => document.dispatchEvent(new Event(OPEN_EVENT)), className: "flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12", children: _jsxs(Typography, { preset: "small", fontVariant: "mono", as: "span", children: [_jsx("span", { children: s.searchButton }), _jsx(Typography, { preset: "small", fontVariant: "mono", as: "kbd", children: s.searchHint })] }) }), _jsx("span", { className: "hidden phone:inline", children: _jsx(ThemeToggle, { theme: theme, onToggleTheme: toggleTheme, placement: "bar" }) }), _jsx("a", { href: otherHref, hrefLang: otherLang, lang: otherLang, "aria-label": `${s.languageLabel}: ${otherLang.toUpperCase()}`, className: "flex min-h-44 items-center px-8", children: _jsx(Typography, { preset: "small", fontVariant: "mono", as: "span", children: otherLang.toUpperCase() }) })] })] }), _jsxs("div", { className: "flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 phone:hidden", children: [_jsx("nav", { "aria-label": s.primaryNav, className: "flex items-center gap-4", children: navItems.map(([key, labelKey]) => (_jsx("a", { href: `${basePath()}/${lang}/${key}`, "aria-current": current(key) ? 'page' : undefined, className: "flex min-h-44 items-center px-8", children: _jsx(Typography, { preset: "regular", fontVariant: "mono", as: "span", children: s[labelKey] }) }, key))) }), _jsx(ThemeToggle, { theme: theme, onToggleTheme: toggleTheme, placement: "bar" })] })] }));
+}
+//# sourceMappingURL=Header.js.map
