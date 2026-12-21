@@ -62,6 +62,7 @@
   --color-border-subtle: oklch(
     0.174 0.013 300.3 / 0.16
   ); /* review87: hairlines must read */
+  --color-focus-ring: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
   --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
   --color-border-on-dark-strong: color-mix(
     in oklch,
@@ -144,6 +145,7 @@
 
   --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
   --color-surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
+  --color-surface-dark: oklch(0.255 0.011 319.5); /* dark slab raised toward Carbone */
   
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
@@ -158,7 +160,8 @@
 
 
   --color-border-subtle: oklch(0.854 0.017 79.3 / 0.24);
-
+  --color-focus-ring: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
+  
   /* Toggle plate hairline lightens so its edge survives on Carbone;
      the turquoise knob is inherited from light. */
 }
@@ -208,8 +211,8 @@
   --text-noteTitle--leading: 1.25;
 
   /* Stack titles: 24px, semibold */
-  --text-stackTitle: 24px;
-  --text-stackTitle--leading: 1.25;
+  --text-sectionTitle: 24px;
+  --text-sectionTitle--leading: 1.25;
 
   /* Meta labels: 13px, uppercase, normal spacing */
   --text-metaLabel: 13px;
@@ -256,10 +259,10 @@
   --text-name--leading: 1.0;
   --text-jobTitle: clamp(21px, 2.6vw, 26px);
   --text-jobTitle--leading: 1.1;
-  --text-heroLine: 20px;
-  --text-heroLine--leading: 1.55;
-  --text-stackName: 14px;
-  --text-stackName--leading: 1.65;
+  --text-promoLine: 20px;
+  --text-promoLine--leading: 1.55;
+  --text-sectionName: 14px;
+  --text-sectionName--leading: 1.65;
   --text-inventoryTitle: 20px;
   --text-inventoryTitle--leading: 1.3;
   --text-inventoryTool: 13px;
@@ -268,28 +271,28 @@
   --text-bookTitle--leading: 1.3;
   --text-bookMeta: 13px;
   --text-bookMeta--leading: 1.5;
-  --text-railHeading: 13px;
-  --text-railHeading--leading: 1.5;
-  --text-railMark: 28px;
-  --text-railMark--leading: 1.1;
-  --text-railNote: 16px;
-  --text-railNote--leading: 1.3;
+  --text-navHeading: 13px;
+  --text-navHeading--leading: 1.5;
+  --text-navBadge: 28px;
+  --text-navBadge--leading: 1.1;
+  --text-navNote: 16px;
+  --text-navNote--leading: 1.3;
   --text-clockLabel: 13px;
   --text-clockLabel--leading: 1.0;
   --text-clockTime: 13px;
   --text-clockTime--leading: 1.0;
-  --text-signatureMark: 24px;
-  --text-signatureMark--leading: 1.1;
+  --text-signatureBadge: 24px;
+  --text-signatureBadge--leading: 1.1;
   --text-signatureNote: 16px;
   --text-signatureNote--leading: 1.3;
-  --text-railText: 14px;
-  --text-railText--leading: 1.5;
+  --text-navText: 14px;
+  --text-navText--leading: 1.5;
   --text-footerText: 14px;
   --text-footerText--leading: 1.5;
   --text-footerNav: 14px;
   --text-footerNav--leading: 1.2;
-  --text-footerSignatureMark: 24px;
-  --text-footerSignatureMark--leading: 1.0;
+  --text-footerSignatureBadge: 24px;
+  --text-footerSignatureBadge--leading: 1.0;
   --text-footerSignatureNote: 16px;
   --text-footerSignatureNote--leading: 1.3;
   --text-footerColophon: 17px;
@@ -312,28 +315,28 @@
   --text-extIcon--leading: 1.0;
   --text-signatureNoteBlock: 16px;
   --text-signatureNoteBlock--leading: 1.3;
-  --text-heroLineBlock: 19px;
-  --text-heroLineBlock--leading: 1.55;
+  --text-promoLineBlock: 19px;
+  --text-promoLineBlock--leading: 1.55;
   --text-bookTitleBlock: 13px;
   --text-bookTitleBlock--leading: 1.3;
-  --text-stackGroupBlock: 13px;
-  --text-stackGroupBlock--leading: 1.3;
-  --text-stackLineBlock: 14px;
-  --text-stackLineBlock--leading: 1.4;
+  --text-sectionGroupBlock: 13px;
+  --text-sectionGroupBlock--leading: 1.3;
+  --text-sectionLineBlock: 14px;
+  --text-sectionLineBlock--leading: 1.4;
   --text-inventoryToggleBlock: 13px;
   --text-inventoryToggleBlock--leading: 1.3;
   --text-inventoryItemBlock: 13px;
   --text-inventoryItemBlock--leading: 1.35;
   --text-toggle: 13px;
   --text-toggle--leading: 1.0;
-  --text-railMarkLink: 28px;
-  --text-railMarkLink--leading: 1.1;
-  --text-railToggle: 13px;
-  --text-railToggle--leading: 1.0;
-  --text-railChevron: 20px;
-  --text-railChevron--leading: 0.7;
-  --text-railCue: 13px;
-  --text-railCue--leading: 1.0;
+  --text-navBadgeLink: 28px;
+  --text-navBadgeLink--leading: 1.1;
+  --text-navToggle: 13px;
+  --text-navToggle--leading: 1.0;
+  --text-navChevron: 20px;
+  --text-navChevron--leading: 0.7;
+  --text-navCue: 13px;
+  --text-navCue--leading: 1.0;
   --text-barNavText: 13px;
   --text-barNavText--leading: 1.2;
   --text-skipLink: 13px;
