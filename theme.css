@@ -207,10 +207,6 @@
   --text-noteTitle: 20px;
   --text-noteTitle--leading: 1.25;
 
-  /* Group/Stack labels: 14px, uppercase, tight tracking */
-  --text-stackLabel: 14px;
-  --text-stackLabel--leading: 1.2;
-
   /* Stack titles: 24px, semibold */
   --text-stackTitle: 24px;
   --text-stackTitle--leading: 1.25;
@@ -252,10 +248,6 @@
   /* Small meta / secondary text: 13px, secondary */
   --text-smallMeta: 13px;
   --text-smallMeta--leading: 1.3;
-
-  /* Chip labels: 13px, uppercase, tracking-80 */
-  --text-chipLabel: 13px;
-  --text-chipLabel--leading: 1.2;
 
   /* Micro captions: 12px (rare, for very small text) */
   --text-microCaption: 12px;

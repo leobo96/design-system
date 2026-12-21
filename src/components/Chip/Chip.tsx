@@ -20,7 +20,7 @@ export type ChipProps = VariantProps<typeof chip> & {
 export function Chip({ variant, children }: ChipProps) {
   return (
     <span className={chip({ variant })}>
-      <Typography preset="chipLabel" fontVariant="mono" as="span">{children}</Typography>
+      <Typography preset="smallCaption" fontVariant="mono" as="span">{children}</Typography>
     </span>
   );
 }

@@ -109,7 +109,7 @@ export function DocsPageLayout({
             onClick={() => drawer.current?.close()}
             className="mb-16 min-h-44 rounded-2 border border-border-subtle px-12"
           >
-            <Typography preset="smallMeta" fontVariant="mono" as="span">
+            <Typography preset="smallCaption" fontVariant="mono" as="span">
               {s.closeSections}
             </Typography>
           </button>

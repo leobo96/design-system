@@ -36,9 +36,9 @@ const meta: Meta<typeof Typography> = {
         'entryTitleCompactBlock', 'entryTitleCompactLinkedBlock',
         'entryLink', 'segmentLink',
         // Utility presets (font-agnostic: use with fontVariant="serif" or "mono")
-        'microCaption', 'metaCaption', 'smallMeta',
+        'microCaption', 'metaCaption', 'smallCaption',
         'label', 'labelMuted', 'linkLabel',
-        'stackLabel', 'chipLabel', 'stackTitle',
+        'stackTitle',
       ],
       control: { type: 'select' },
     },
@@ -127,7 +127,7 @@ export const AllRoles: Story = {
       <Typography preset="noteTitle" as="h3">Note Title role — italic, secondary.</Typography>
       <Typography preset="groupLabel" as="span">GROUP LABEL</Typography>
       <Typography preset="metaLabel" as="span">META LABEL</Typography>
-      <Typography preset="caption" as="p">Caption role — serif, secondary.</Typography>
+      <Typography preset="smallCaption" as="p">Caption role — serif, secondary.</Typography>
       <Typography preset="controlLabel" as="span">Control Label — mono, secondary.</Typography>
       <Typography preset="colophon" as="p">Colophon role — serif, italic, secondary.</Typography>
       <Typography preset="label" fontVariant="mono" as="span">Mono Label Utility Role</Typography>

@@ -89,15 +89,13 @@ const typography = tv({
       // Utility presets: bare size/weight/color tuples without font family
       // (font-family comes from the fontVariant prop). Used when a component
       // needs a plain text size/colour and the semantic presets carry too
-      // much baggage.
+      // much baggage. One preset per size; leading may differ between roles.
       microCaption: "text-microCaption text-text-primary",
       metaCaption: "text-metaCaption text-text-primary",
-      smallMeta: "text-smallMeta text-text-secondary",
+      smallCaption: "text-smallMeta text-text-secondary",
       label: "text-label text-text-primary",
       labelMuted: "text-labelMuted text-text-secondary",
       linkLabel: "text-linkLabel text-text-primary",
-      stackLabel: "text-stackLabel uppercase text-text-secondary",
-      chipLabel: "text-chipLabel uppercase text-text-secondary",
       stackTitle: "text-stackTitle font-semibold text-text-primary",
 
       // Block roles: the type context of a wrapper whose child carries the role proper.

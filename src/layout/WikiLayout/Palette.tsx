@@ -122,7 +122,7 @@ export function Palette({
                 <Typography preset="linkLabel" fontVariant="mono" as="span">
                   {h.type === 'plugin' ? h.title : h.name}
                 </Typography>
-                <Typography preset="smallMeta" fontVariant="mono" as="span">
+                <Typography preset="smallCaption" fontVariant="mono" as="span">
                   {h.type}
                   {h.plugin && h.type === 'skill' ? ` · ${h.plugin}` : ''}
                 </Typography>
@@ -132,10 +132,10 @@ export function Palette({
         </ul>
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
-            <Typography preset="smallMeta" fontVariant="mono" as="p">
+            <Typography preset="smallCaption" fontVariant="mono" as="p">
               {s.paletteEmpty}: "{q}"
             </Typography>
-            <Typography preset="smallMeta" fontVariant="mono" as="p">
+            <Typography preset="smallCaption" fontVariant="mono" as="p">
               {s.paletteSuggest}
             </Typography>
             <div className="flex flex-wrap gap-8">
@@ -154,7 +154,7 @@ export function Palette({
             </div>
           </div>
         ) : null}
-        <Typography preset="smallMeta" fontVariant="mono" as="p">
+        <Typography preset="smallCaption" fontVariant="mono" as="p">
           {s.paletteHelp}
         </Typography>
       </div>

@@ -72,7 +72,7 @@ export const AllComponents: Story = {
             <Typography preset="metaLabel" as="span">metaLabel</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="caption" as="p">caption</Typography>
+            <Typography preset="smallCaption" as="p">caption</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="controlLabel" as="span">controlLabel</Typography>

@@ -131,7 +131,7 @@ export function LinkList({
             ) : null}
             {item.meta ? (
               <span className={linkMeta({ variant })}>
-                <Typography preset={item.metaPreset ?? "smallMeta"} fontVariant="mono" as="span">
+                <Typography preset={item.metaPreset ?? "smallCaption"} fontVariant="mono" as="span">
                   {item.meta}
                 </Typography>
               </span>
