@@ -26,10 +26,6 @@
 
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
-  /* Nothing from Tailwind's default theme survives: every class resolves to a
-     token below or to a named @utility further down. */
-  --*: initial;
-
   /* Typography convention: every --text-<role> token defines font-size, and
      every --text-<role>--leading token defines line-height. Tailwind's text-<role>
      utility automatically applies both (via __leading). Never use inline
