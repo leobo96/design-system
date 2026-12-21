@@ -31,7 +31,6 @@
   --*: initial;
 
   /* Breakpoints: phone starts at 641px (max-phone is <=640px). */
-  --breakpoint-phone: 641px;
 
   /* Surfaces */
   --color-surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
@@ -47,26 +46,16 @@
   --color-accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
   --color-accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
   --color-vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro #B03A78 */
-  --color-accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro #276A9E */
   --color-accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta-only */
 
   /* States: edge states (error, success) for form feedback, alerts and status.
      Light values pass 4.5:1 on Carta (#EDE6DA); dark values pass 4.5:1 on Carbone (#2D292E). */
-  --color-state-error: oklch(0.5 0.2 30); /* muted red */
-  --color-state-success: oklch(0.5 0.15 140); /* muted green */
 
   /* Borders & focus */
   --color-border-subtle: oklch(
     0.174 0.013 300.3 / 0.16
   ); /* review87: hairlines must read */
   --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
-  --color-focus-ring: var(--color-accent-primary);
-  --color-focus-ring-on-dark: var(--color-accent-on-dark);
-  --color-border-hover: color-mix(
-    in oklch,
-    var(--color-text-secondary) 42%,
-    transparent
-  );
   --color-border-on-dark-strong: color-mix(
     in oklch,
     var(--color-text-on-dark) 36%,
@@ -76,16 +65,6 @@
     in oklch,
     var(--color-text-on-dark) 78%,
     transparent
-  );
-  --color-text-on-dark-soft: color-mix(
-    in oklch,
-    var(--color-text-on-dark) 82%,
-    transparent
-  );
-  --color-text-footer-note: color-mix(
-    in oklch,
-    var(--color-text-primary) 90%,
-    var(--color-text-secondary)
   );
 
   /* Type: Newsreader serif carries the page, mono carries the marginalia */
@@ -113,29 +92,11 @@
   /* Size scale (px steps) for width, height and tracks; used as w-size-*, min-h-size-*.
      These are DEPRECATED: use --text-<role> tokens instead. */
   --size-0: 0px;
-  --size-1: 1px;
-  --size-3: 3px;
-  --size-9: 9px;
-  --size-12: 12px;
-  --size-14: 14px;
-  --size-18: 18px;
-  --size-24: 24px;
-  --size-28: 28px;
-  --size-30: 30px;
-  --size-36: 36px;
-  --size-40: 40px;
   --size-44: 44px;
-  --size-48: 48px;
-  --size-56: 56px;
 
   /* Component-specific sizes used by wiki layout (sidebar, TOC, page frame). */
-  --size-sidebar-width: 256px;
-  --size-toc-width: 192px;
-  --size-page-width: 1152px;
 
   /* Measure of running text */
-  --container-measure: 36em;
-  --container-measure-narrow: 34em;
 
   /* Radius */
   --radius-1: 1px;
@@ -144,7 +105,6 @@
   --radius-7: 7px;
   --radius-9: 9px;
   --radius-button: 8px;
-  --radius-pill: 999px;
 
   /* Spacing scale: px steps for gap, padding, margin and offsets.
      Width, height and track sizes are --size-*; a spacing class never reads a size token.
@@ -159,60 +119,25 @@
   --leading-130: 1.3;
   --leading-135: 1.35;
   --leading-140: 1.4;
-  --leading-145: 1.45;
   --leading-150: 1.5;
   --leading-155: 1.55;
 
   /* Tracking: letter-spacing in em units (negative for tightening). */
   --tracking-0: 0em;
-  --tracking-10: 0.01em;
   --tracking-20: 0.02em;
   --tracking-30: 0.03em;
   --tracking-40: 0.04em;
   --tracking-80: 0.08em;
   --tracking-120: 0.12em;
   --tracking-140: 0.14em;
-  --tracking-neg-5: -0.005em;
-  --tracking-neg-50: -0.05em;
-  --tracking-neg-110: -0.11em;
 
-  --font-weight-normal: 400;
-  --font-weight-semibold: 600;
   --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
-  --outline-offset-focus: 2px;
-  --text-underline-offset-link: var(--spacing-4);
-  --text-underline-offset-current: var(--spacing-4);
-  --underline-thickness-hairline: 1px;
-  --underline-thickness-current: 2px;
-  --vertical-align-icon: 0.12em;
-  --vertical-align-knob: -1px;
-  --scale-lift: 1.05;
-  --scale-zoom: 1.04;
 
   /* Grid tracks and areas */
-  --grid-template-columns-fill: minmax(0, 1fr);
-  --grid-template-columns-halves: 1fr 1fr;
-  --grid-template-columns-thirds: repeat(3, minmax(0, 1fr));
 
   /* Motion */
   --transition-duration-hover: 150ms;
-  --transition-duration-ledger: 180ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --default-transition-duration: var(--transition-duration-hover);
-  --default-transition-timing-function: var(--ease-out);
-  --transition-property-link: color, background-color, border-color,
-    text-decoration-color;
-  --transition-property-border-color: border-color;
-  --transition-property-border-top-color: border-top-color;
-  --transition-property-text-color: color;
-  --transition-property-grid-columns: grid-template-columns;
-  --transition-property-fade-move: opacity, transform;
-  --transition-property-move-color: transform, color;
-  --transition-property-knob: translate, background-color, box-shadow;
-  --animation-delay-step-1: 40ms;
-  --animation-delay-step-2: 80ms;
-  --animation-delay-step-3: 120ms;
-  --animation-delay-step-4: 160ms;
 }
 
 /* --- Tokens: dark (full remap, accents desaturated ~20%) ---------- */
@@ -232,15 +157,9 @@
   --color-accent-text-small: oklch(0.675 0.102 208.5);
   /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
   --color-vivid-once: oklch(0.68 0.131 351);
-  --color-accent-fill: oklch(
-    0.507 0.106 245.7
-  ); /* unchanged: white on it is 5.77:1 */
 
-  --color-state-error: oklch(0.6 0.2 30); /* brighter muted red on dark */
-  --color-state-success: oklch(0.6 0.15 140); /* brighter muted green on dark */
 
   --color-border-subtle: oklch(0.854 0.017 79.3 / 0.24);
-  --color-focus-ring: var(--color-accent-on-dark);
 
   /* Toggle plate hairline lightens so its edge survives on Carbone;
      the turquoise knob is inherited from light. */
@@ -259,117 +178,57 @@
      element's class (font-serif, font-mono). */
 
   /* Section titles (h2): largest heading, Newsreader serif, 30px */
-  --text-stackTitle: 30px;
-  --text-stackTitle--line-height: 1.1;
-  --text-stackTitle--letter-spacing: -0.01em;
-  --text-stackTitle--font-weight: 600;
 
   /* Page headings (h1): Newsreader serif, clamped 30px (mobile) */
   --text-sectionHeading: clamp(27px, 4vw, 30px);
-  --text-sectionHeading--line-height: 1.1;
-  --text-sectionHeading--letter-spacing: -0.01em;
-  --text-sectionHeading--font-weight: 600;
   --text-sectionHeading-phone: 27px;
 
   /* Running body text: clamped 18px (4vw), 19px (default) */
   --text-body: clamp(18px, 4vw, 19px);
-  --text-body--line-height: 1.65;
-  --text-body--font-weight: 400;
 
   /* Introductory text: secondary colour, 19px */
   --text-intro: 19px;
-  --text-intro--line-height: 1.65;
-  --text-intro--font-weight: 400;
 
   /* Teaser / pull-quote text: secondary colour, 17px */
   --text-teaser: 17px;
-  --text-teaser--line-height: 1.55;
-  --text-teaser--font-weight: 400;
 
   /* Entry titles: serif heading, 24px */
   --text-entryTitle: 24px;
-  --text-entryTitle--line-height: 1.25;
-  --text-entryTitle--font-weight: 600;
 
   /* Compact entry titles: 20px, secondary, italic */
   --text-entryTitleCompact: 20px;
-  --text-entryTitleCompact--line-height: 1.25;
-  --text-entryTitleCompact--font-weight: 400;
-  --text-entryTitleCompact--font-style: italic;
 
   /* Note titles: italic, secondary, 20px */
   --text-noteTitle: 20px;
-  --text-noteTitle--line-height: 1.25;
-  --text-noteTitle--font-weight: 400;
-  --text-noteTitle--font-style: italic;
 
   /* Group/Stack labels: 14px, uppercase, tight tracking */
-  --text-stackLabel: 14px;
-  --text-stackLabel--line-height: 1.2;
-  --text-stackLabel--letter-spacing: 0.12em;
-  --text-stackLabel--font-weight: 400;
-  --text-stackLabel--text-transform: uppercase;
 
   /* Meta labels: 13px, uppercase, normal spacing */
   --text-metaLabel: 13px;
-  --text-metaLabel--line-height: 1.65;
-  --text-metaLabel--letter-spacing: 0.03em;
-  --text-metaLabel--font-weight: 400;
-  --text-metaLabel--text-transform: uppercase;
 
   /* Caption / footnote text: 16px */
   --text-caption: 16px;
-  --text-caption--line-height: 1.4;
-  --text-caption--font-weight: 400;
   --text-caption-phone: 15px;
 
   /* Control labels: tiny, secondary, no transform */
   --text-controlLabel: 13px;
-  --text-controlLabel--line-height: 1;
-  --text-controlLabel--letter-spacing: 0.04em;
-  --text-controlLabel--font-weight: 400;
 
   /* Colophon / small print: italic, secondary, 17px */
   --text-colophon: 17px;
-  --text-colophon--line-height: 1.5;
-  --text-colophon--font-weight: 400;
 
   /* Link labels: 16px, primary */
-  --text-linkLabel: 16px;
-  --text-linkLabel--line-height: 1.35;
-  --text-linkLabel--font-weight: 400;
 
   /* General labels: 14px, primary */
-  --text-label: 14px;
-  --text-label--line-height: 1.45;
-  --text-label--font-weight: 400;
 
   /* Muted labels: 14px, secondary */
-  --text-labelMuted: 14px;
-  --text-labelMuted--line-height: 1.45;
-  --text-labelMuted--font-weight: 400;
 
   /* Meta captions: 13px, primary */
-  --text-metaCaption: 13px;
-  --text-metaCaption--line-height: 1.45;
-  --text-metaCaption--font-weight: 400;
 
   /* Small meta / secondary text: 13px, secondary */
-  --text-smallMeta: 13px;
-  --text-smallMeta--line-height: 1.45;
-  --text-smallMeta--font-weight: 400;
 
   /* Chip labels: 13px, uppercase, tracking-80 */
-  --text-chipLabel: 13px;
-  --text-chipLabel--line-height: 1.35;
-  --text-chipLabel--letter-spacing: 0.08em;
-  --text-chipLabel--font-weight: 400;
-  --text-chipLabel--text-transform: uppercase;
 
   /* Micro captions: 12px (rare, for very small text) */
-  --text-microCaption: 12px;
-  --text-microCaption--line-height: 1.3;
-  --text-microCaption--font-weight: 400;
 }
 
 /* --- Deprecated tokens ---------------------------------------------------- */

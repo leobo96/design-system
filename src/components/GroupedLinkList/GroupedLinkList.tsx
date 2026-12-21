@@ -32,7 +32,7 @@ export function GroupedLinkList({
   items,
   variant = "default",
   titlePreset,
-  titleClassName = "phone:w-size-sidebar-width",
+  titleClassName = "phone:w-sidebar-width",
   descriptionClassName = "text-text-secondary",
 }: {
   groups?: GroupedLinkListGroup[];
