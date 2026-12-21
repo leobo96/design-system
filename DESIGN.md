@@ -237,9 +237,6 @@ scales:
     1: "1px"
     2: "2px"
     4: "4px"
-    7: "7px"
-    9: "9px"
-    button: "8px"
   container:
   aspect:
   shadow:
@@ -259,7 +256,6 @@ scales:
   grid-areas:
   mixed-colours:
     border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
-    text-on-dark-muted: "color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)"
 breakpoints:
   width: [1024, 640, 430, 340]
 rules:
@@ -602,13 +598,9 @@ role to markup and never passes raw sizes.
 | radius | `1` | `1px` |
 | radius | `2` | `2px` |
 | radius | `4` | `4px` |
-| radius | `7` | `7px` |
-| radius | `9` | `9px` |
-| radius | `button` | `8px` |
 | shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-text-primary)` |
 | duration | `hover` | `150ms` |
 | mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
-| mixed-colours | `text-on-dark-muted` | `color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)` |
 <!-- /design:scales -->
 
 *Generated.*

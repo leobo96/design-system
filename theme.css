@@ -69,11 +69,6 @@
     var(--color-text-on-dark) 36%,
     transparent
   );
-  --color-text-on-dark-muted: color-mix(
-    in oklch,
-    var(--color-text-on-dark) 78%,
-    transparent
-  );
 
   /* Type: Newsreader serif carries the page, mono carries the marginalia */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -110,9 +105,6 @@
   --radius-1: 1px;
   --radius-2: 2px;
   --radius-4: 4px;
-  --radius-7: 7px;
-  --radius-9: 9px;
-  --radius-button: 8px;
 
   /* Spacing scale: px steps for gap, padding, margin and offsets.
      Width, height and track sizes are --size-*; a spacing class never reads a size token.
