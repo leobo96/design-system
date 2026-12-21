@@ -20,7 +20,7 @@ const STACK_CORE_TOKENS = [
   "--text-stackLineBlock", "--text-stackLineBlock--leading",
 ];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
-const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
+const SCALE = [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
 
 const blocks = (re) => [...css.matchAll(re)].map((m) => m[1]);
 const themeBody = blocks(/@theme static \{([\s\S]*?)\n\}/g).join("\n");

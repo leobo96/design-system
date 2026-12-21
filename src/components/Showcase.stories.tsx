@@ -31,10 +31,10 @@ type Story = StoryObj<typeof Typography>
 export const AllComponents: Story = {
   render: () => (
     <div className="mx-auto max-w-size-page-width p-40 font-serif">
-      <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
+      <h1 className="mb-32 font-semibold">
         <Typography preset="sectionHeading" as="span">Marginalia Design System — Component Library</Typography>
       </h1>
-      <p className="mb-48 text-size-xl text-text-secondary">
+      <p className="mb-48 text-text-secondary">
         One theme for all; a project adds only its own extensions. Shared Tailwind v4 theme,
         DESIGN.md and React component library consumed by <em>leobo96.github.io</em> and the
         <em>96-toolkit</em> wiki.
