@@ -93,17 +93,11 @@ size:
   size-page-width: 1152px
 scales:
   text:
-    13: "13px"
-    14: "14px"
-    15: "15px"
   text-role:
     tiny: "12px"
     tiny--leading: "1.2"
     small: "13px"
     small--leading: "1.3"
-    13--leading: "1.3"
-    14--leading: "1.35"
-    15--leading: "1.5"
     regular: "14px"
     regular--leading: "1.35"
     body: "clamp(18px, 4vw, 19px)"
@@ -350,16 +344,10 @@ role to markup and never passes raw sizes.
 <!-- design:scales -->
 | Group | Token | Value |
 |---|---|---|
-| text | `13` | `13px` |
-| text | `14` | `14px` |
-| text | `15` | `15px` |
 | text-role | `tiny` | `12px` |
 | text-role | `tiny--leading` | `1.2` |
 | text-role | `small` | `13px` |
 | text-role | `small--leading` | `1.3` |
-| text-role | `13--leading` | `1.3` |
-| text-role | `14--leading` | `1.35` |
-| text-role | `15--leading` | `1.5` |
 | text-role | `regular` | `14px` |
 | text-role | `regular--leading` | `1.35` |
 | text-role | `body` | `clamp(18px, 4vw, 19px)` |
