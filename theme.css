@@ -7,6 +7,15 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* --- Base layer: element-level resets shared across projects --- */
+@layer base {
+  /* Buttons carry no padding of their own: the row inside a button holds it,
+     so the user-agent padding is reset once here instead of per component. */
+  button {
+    padding: 0;
+  }
+}
+
 /* dark: variant follows the persisted toggle, never the OS colour scheme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* html.js is set once scripts run; without it the page stays light and complete. */
