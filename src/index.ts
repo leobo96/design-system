@@ -23,6 +23,7 @@ export { EntryList, type EntryListProps } from "./components/EntryList/EntryList
 export { EntryItem, type EntryItemProps } from "./components/EntryList/EntryItem";
 export { EntryTitle, type EntryTitleProps } from "./components/EntryList/EntryTitle";
 export { Segments, type Segment } from "./components/EntryList/Segments";
+export { Prose, type ProseProps } from "./components/Prose/Prose";
 export type { Entry, EntryGroup, Logo } from "./components/EntryList/types";
 export { Reveal, type RevealProps } from "./components/Reveal/Reveal";
 export { PageFooter, type PageFooterProps } from "./components/PageFooter/PageFooter";
