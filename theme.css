@@ -26,6 +26,20 @@
 
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
+  /* Enforce theme-only tokens: no implicit Tailwind defaults for variables we
+     own. Only declared --color-/--text-/--spacing-/etc. tokens resolve;
+     everything else falls back to Tailwind utilities (not-themed values). */
+  --color-*: initial;
+  --text-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --tracking-*: initial;
+  --font-*: initial;
+  --size-*: initial;
+  --shadow-*: initial;
+  --transition-*: initial;
+  --ease-*: initial;
+
   /* Typography convention: every --text-<role> token defines font-size, and
      every --text-<role>--leading token defines line-height. Tailwind's text-<role>
      utility automatically applies both (via __leading). Never use inline
