@@ -31,14 +31,14 @@ export function Colophon({
                 className="mb-12 flex flex-col items-start rail:hidden print:flex"
                 aria-hidden="true"
               >
-                <Typography preset="huge" as="span">
+                <Typography preset="sectionHeading" as="span">
                   {signature.mark}
                 </Typography>
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
                 <span className="mt-4">
-                  <Typography preset="medium" italic as="span">
+                  <Typography preset="body" italic as="span">
                     {signature.note}
                   </Typography>
                 </span>
@@ -57,7 +57,7 @@ export function Colophon({
                     <Typography preset="small" as="span">
                       {link.label}
                     </Typography>
-                    <Typography preset="medium" fontVariant="mono" as="span" aria-hidden="true">
+                    <Typography preset="body" fontVariant="mono" as="span" aria-hidden="true">
                       ↗
                     </Typography>
                   </ExternalLink>

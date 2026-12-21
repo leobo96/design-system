@@ -142,13 +142,13 @@ export function Navigation({
                 href="#home"
                 onClick={() => onNavigate("home")}
               >
-                <Typography preset="gigantic" as="span">
+                <Typography preset="name" as="span">
                   {signature.mark}
                 </Typography>
                 <span className="mt-8 rail-479:mt-4">
                   <SignatureRule />
                 </span>
-                <Typography preset="large" italic as="span">
+                <Typography preset="body" italic as="span">
                   {signature.note}
                 </Typography>
               </a>

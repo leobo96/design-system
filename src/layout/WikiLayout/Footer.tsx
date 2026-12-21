@@ -21,7 +21,7 @@ export function Footer({ lang, t, Ast, siteName, sourceUrl }: FooterProps) {
       <Typography preset="small" fontVariant="mono" as="span">
         {siteName}<Ast /> — {s.by}
       </Typography>
-      <Typography preset="medium" fontVariant="mono" as="span">
+      <Typography preset="body" fontVariant="mono" as="span">
         <a href={sourceUrl} target="_blank" rel="noreferrer">
           source
         </a>{' '}

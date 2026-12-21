@@ -26,7 +26,7 @@ export function EntryList({
     <Section id={id} heading={heading} rhythm={rhythm}>
       {intro ? (
         <p className="mb-16 max-w-measure">
-          <Typography preset="xlarge" as="span">
+          <Typography preset="jobTitle" as="span">
             {intro}
           </Typography>
         </p>

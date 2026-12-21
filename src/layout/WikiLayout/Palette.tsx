@@ -119,7 +119,7 @@ export function Palette({
                 href={href(h)}
                 className={`flex min-h-44 items-baseline justify-between gap-16 px-8 py-8 no-underline ${i === active ? 'bg-surface-card' : ''}`}
               >
-                <Typography preset="medium" fontVariant="mono" as="span">
+                <Typography preset="body" fontVariant="mono" as="span">
                   {h.type === 'plugin' ? h.title : h.name}
                 </Typography>
                 <Typography preset="small" fontVariant="mono" as="span">

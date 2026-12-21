@@ -39,7 +39,7 @@ export function DataList({
           <Typography preset="small" as="span">
             {item.label}
           </Typography>
-          <Typography preset="xlarge" as="span">
+          <Typography preset="jobTitle" as="span">
             {item.value}
           </Typography>
         </li>

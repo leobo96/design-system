@@ -14,7 +14,7 @@ export function EntryTitle({
   linked,
 }: EntryTitleProps) {
   const title = (
-    <Typography preset={compact ? "xlarge" : "huge"} as="span">
+    <Typography preset={compact ? "sectionHeading" : "jobTitle"} as="span">
       {entry.title}
       {entry.logo === "asterisk" ? (
         <span className="text-vivid-once" aria-hidden="true">*</span>

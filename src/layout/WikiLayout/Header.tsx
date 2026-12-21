@@ -46,7 +46,7 @@ export function Header({
           aria-label={`${siteName} — wiki home`}
           className="no-underline"
         >
-          <Typography preset="huge" fontVariant="serif" as="span">
+          <Typography preset="sectionHeading" fontVariant="serif" as="span">
             {siteName}<Ast />
           </Typography>
         </a>

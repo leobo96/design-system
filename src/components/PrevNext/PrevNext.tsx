@@ -31,7 +31,7 @@ export function PrevNext({
           <Typography preset="small" as="span">
             ← {previousText}
           </Typography>
-          <Typography preset={prev.mono ? "regular" : "medium"} fontVariant={prev.mono ? "mono" : "inherit"} as="span">
+          <Typography preset={prev.mono ? "body" : "regular"} fontVariant={prev.mono ? "mono" : "inherit"} as="span">
             {prev.label}
           </Typography>
         </a>
@@ -47,7 +47,7 @@ export function PrevNext({
           <Typography preset="small" as="span">
             {nextText} →
           </Typography>
-          <Typography preset={next.mono ? "regular" : "medium"} fontVariant={next.mono ? "mono" : "inherit"} as="span">
+          <Typography preset={next.mono ? "body" : "regular"} fontVariant={next.mono ? "mono" : "inherit"} as="span">
             {next.label}
           </Typography>
         </a>

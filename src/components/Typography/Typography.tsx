@@ -54,11 +54,6 @@ const typography = tv({
       tiny: "text-tiny text-text-primary",
       small: "text-small text-text-primary",
       regular: "text-regular text-text-primary",
-      medium: "text-medium text-text-primary",
-      large: "text-large text-text-primary",
-      xlarge: "text-xlarge text-text-primary",
-      huge: "text-huge text-text-primary",
-      gigantic: "text-gigantic text-text-primary",
 
       // Fluid / clamped sizes
       body: "text-body text-text-primary",

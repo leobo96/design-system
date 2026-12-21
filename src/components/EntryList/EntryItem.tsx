@@ -57,7 +57,7 @@ export function EntryItem({
           </ExternalLink>
         </div>
         <figcaption className="mt-8">
-          <Typography preset="medium" as="figcaption">
+          <Typography preset="body" as="figcaption">
             {entry.image.caption}
           </Typography>
         </figcaption>
@@ -103,7 +103,7 @@ export function EntryItem({
               </p>
             ) : null}
             <p className="max-w-measure">
-              <Typography preset={compact ? "large" : "xlarge"} as="span">
+              <Typography preset={compact ? "body" : "jobTitle"} as="span">
                 <Segments segments={teaserSegments} />
               </Typography>
             </p>

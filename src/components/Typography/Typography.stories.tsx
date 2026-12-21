@@ -9,7 +9,7 @@ const meta: Meta<typeof Typography> = {
     preset: {
       options: [
         // Size buckets
-        'tiny', 'small', 'regular', 'medium', 'large', 'xlarge', 'huge', 'gigantic',
+        'tiny', 'small', 'regular',
         // Fluid / clamped sizes
         'body', 'jobTitle', 'sectionHeading', 'name',
       ],
@@ -48,27 +48,7 @@ export const Small: Story = {
 
 export const Regular: Story = {
   args: { preset: 'regular', as: 'span', children: 'Regular (14px)' },
-}
-
-export const Medium: Story = {
-  args: { preset: 'medium', as: 'span', children: 'Medium (16px)' },
-}
-
-export const Large: Story = {
-  args: { preset: 'large', as: 'span', children: 'Large (17px)' },
-}
-
-export const XLarge: Story = {
-  args: { preset: 'xlarge', as: 'span', children: 'XLarge (20px)' },
-}
-
-export const Huge: Story = {
-  args: { preset: 'huge', as: 'span', children: 'Huge (24px)' },
-}
-
-export const Gigantic: Story = {
-  args: { preset: 'gigantic', as: 'span', children: 'Gigantic (28px)' },
-}
+};
 
 export const Body: Story = {
   args: { preset: 'body', as: 'p', children: 'Body — clamped 18–19px serif' },
@@ -91,18 +71,18 @@ export const AllRoles: Story = {
     <div style={{ maxWidth: 600, padding: 20 }}>
       <Typography preset="sectionHeading" as="h1">Typography Roles</Typography>
       <Typography preset="body" as="p">Body — clamped serif text.</Typography>
-      <Typography preset="xlarge" as="p">Intro — secondary color.</Typography>
-      <Typography preset="large" as="p">Teaser — secondary color.</Typography>
-      <Typography preset="huge" as="h3">Entry Title — serif heading.</Typography>
-      <Typography preset="xlarge" as="h3">Entry Title Compact.</Typography>
-      <Typography preset="xlarge" italic as="h3">Note Title — italic, secondary.</Typography>
+      <Typography preset="jobTitle" as="p">Intro — secondary color.</Typography>
+      <Typography preset="body" as="p">Teaser — secondary color.</Typography>
+      <Typography preset="sectionHeading" as="h3">Entry Title — serif heading.</Typography>
+      <Typography preset="jobTitle" as="h3">Entry Title Compact.</Typography>
+      <Typography preset="jobTitle" italic as="h3">Note Title — italic, secondary.</Typography>
       <Typography preset="regular" uppercase as="span">GROUP LABEL</Typography>
       <Typography preset="small" uppercase as="span">META LABEL</Typography>
       <Typography preset="small" as="p">Caption — serif, secondary.</Typography>
       <Typography preset="small" as="span">Control Label — mono, secondary.</Typography>
-      <Typography preset="large" italic as="p">Colophon — serif, italic, secondary.</Typography>
+      <Typography preset="body" italic as="p">Colophon — serif, italic, secondary.</Typography>
       <Typography preset="regular" fontVariant="mono" as="span">Mono Label Utility Role</Typography>
-      <Typography preset="medium" as="span">Link Label Utility Role (serif)</Typography>
+      <Typography preset="body" as="span">Link Label Utility Role (serif)</Typography>
     </div>
   ),
 }

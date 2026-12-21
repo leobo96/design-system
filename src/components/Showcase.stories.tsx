@@ -32,7 +32,7 @@ export const AllComponents: Story = {
   render: () => (
     <div className="mx-auto max-w-size-page-width p-40 font-serif">
       <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
-        <Typography preset="huge" as="span">Marginalia Design System — Component Library</Typography>
+        <Typography preset="sectionHeading" as="span">Marginalia Design System — Component Library</Typography>
       </h1>
       <p className="mb-48 text-size-xl text-text-secondary">
         One theme for all; a project adds only its own extensions. Shared Tailwind v4 theme,
@@ -54,16 +54,16 @@ export const AllComponents: Story = {
             <Typography preset="xlarge" as="p">intro — secondary color</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="large" as="p">teaser — secondary color</Typography>
+            <Typography preset="body" as="p">teaser — secondary color</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="huge" as="span">entryTitle</Typography>
+            <Typography preset="sectionHeading" as="span">entryTitle</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="xlarge" as="span">entryTitleCompact</Typography>
+            <Typography preset="jobTitle" as="span">entryTitleCompact</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="xlarge" italic as="span">noteTitle</Typography>
+            <Typography preset="jobTitle" italic as="span">noteTitle</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="regular" uppercase as="span">groupLabel</Typography>
@@ -78,7 +78,7 @@ export const AllComponents: Story = {
             <Typography preset="small" as="span">controlLabel</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="large" italic as="p">colophon</Typography>
+            <Typography preset="body" italic as="p">colophon</Typography>
           </div>
         </div>
       </Section>
