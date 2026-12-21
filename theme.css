@@ -1,6 +1,6 @@
 /* Marginalia theme (core). Extracted from leobo96.github.io at 68bb7ff, see SOURCE.md.
-   Tailwind v4: p-8 is 8px, text-text-primary is the ink colour. Dark is a full
-   remap under [data-theme="dark"]. Site-only tokens live in SITE-ONLY.md. */
+  Tailwind v4: p-8 is 8px, text-text-primary is the ink colour. Dark is a full
+  remap under [data-theme="dark"]. Site-only tokens live in SITE-ONLY.md. */
 @layer theme, base, utilities;
 @import "./fonts.css";
 
@@ -97,10 +97,6 @@
   --size-0: 0px;
   --size-44: 44px;
 
-  /* Component-specific sizes used by wiki layout (sidebar, TOC, page frame). */
-
-  /* Measure of running text */
-
   /* Radius */
   --radius-1: 1px;
   --radius-2: 2px;
@@ -124,11 +120,28 @@
 
   --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
 
-  /* Grid tracks and areas */
-
   /* Motion */
   --transition-duration-hover: 150ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Typography presets: only the 7 Typography component presets survive.
+     All other named role tokens were consolidated into these presets.
+     Consumers render `<Typography preset="role">` instead of referencing
+     `--text-<role>` tokens directly. */
+  --text-tiny: 12px;
+  --text-tiny--leading: 1.2;
+  --text-small: 13px;
+  --text-small--leading: 1.3;
+  --text-regular: 14px;
+  --text-regular--leading: 1.35;
+  --text-body: clamp(18px, 4vw, 19px);
+  --text-body--leading: 1.5;
+  --text-jobTitle: clamp(21px, 2.6vw, 26px);
+  --text-jobTitle--leading: 1.1;
+  --text-sectionHeading: clamp(27px, 4vw, 30px);
+  --text-sectionHeading--leading: 1.1;
+  --text-name: clamp(44px, 6vw, 64px);
+  --text-name--leading: 1.0;
 }
 
 /* --- Tokens: dark (full remap, accents desaturated ~20%) ---------- */
@@ -138,7 +151,7 @@
   --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
   --color-surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
   --color-surface-dark: oklch(0.255 0.011 319.5); /* dark slab raised toward Carbone */
-  
+
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
   --color-text-on-dark: oklch(0.854 0.017 79.3);
@@ -150,12 +163,8 @@
   /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
   --color-vivid-once: oklch(0.68 0.131 351);
 
-
   --color-border-subtle: oklch(0.854 0.017 79.3 / 0.24);
   --color-focus-ring: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
-  
-  /* Toggle plate hairline lightens so its edge survives on Carbone;
-     the turquoise knob is inherited from light. */
 }
 
 /* --- Layout variable that follows the viewport ---------------------------- */
@@ -164,185 +173,3 @@
     --spacing-section-y: 48px;
   }
 }
-
-@theme static {
-  /* Semantic typography roles: each defines size, line-height, tracking, weight,
-     and colour. The font-family comes from @utility font-variant-* or the
-     element's class (font-serif, font-mono). */
-
-  /* Section titles (h2): largest heading, Newsreader serif, 30px */
-
-  /* Page headings (h1): Newsreader serif, clamped 30px (mobile) */
-  --text-sectionHeading: clamp(27px, 4vw, 30px);
-  --text-sectionHeading--leading: 1.1;
-  --text-sectionHeading-phone: 27px;
-  --text-sectionHeading-phone--leading: 1.1;
-
-  /* Running body text: clamped 18px (4vw), 19px (default) */
-  --text-body: clamp(18px, 4vw, 19px);
-  --text-body--leading: 1.5;
-
-  /* Introductory text: secondary colour, 19px */
-  --text-intro: 19px;
-  --text-intro--leading: 1.5;
-
-  /* Teaser / pull-quote text: secondary colour, 17px */
-  --text-teaser: 17px;
-  --text-teaser--leading: 1.5;
-
-  /* Entry titles: serif heading, 24px */
-  --text-entryTitle: 24px;
-  --text-entryTitle--leading: 1.25;
-
-  /* Compact entry titles: 20px, secondary, italic */
-  --text-entryTitleCompact: 20px;
-  --text-entryTitleCompact--leading: 1.25;
-
-  /* Note titles: italic, secondary, 20px */
-  --text-noteTitle: 20px;
-  --text-noteTitle--leading: 1.25;
-
-  /* Stack titles: 24px, semibold */
-  --text-sectionTitle: 24px;
-  --text-sectionTitle--leading: 1.25;
-
-  /* Meta labels: 13px, uppercase, normal spacing */
-  --text-metaLabel: 13px;
-  --text-metaLabel--leading: 1.3;
-
-  /* Caption / footnote text: 16px */
-  --text-caption: 16px;
-  --text-caption--leading: 1.45;
-  --text-caption-phone: 15px;
-  --text-caption-phone--leading: 1.45;
-
-  /* Control labels: tiny, secondary, no transform */
-  --text-controlLabel: 13px;
-  --text-controlLabel--leading: 1.3;
-
-  /* Colophon / small print: italic, secondary, 17px */
-  --text-colophon: 17px;
-  --text-colophon--leading: 1.4;
-
-  /* Link labels: 16px, primary */
-  --text-linkLabel: 16px;
-  --text-linkLabel--leading: 1.5;
-
-  /* General labels: 14px, primary */
-  --text-label: 14px;
-  --text-label--leading: 1.35;
-
-  /* Muted labels: 14px, secondary */
-  --text-labelMuted: 14px;
-  --text-labelMuted--leading: 1.35;
-
-  /* Meta captions: 13px, primary */
-  --text-metaCaption: 13px;
-  --text-metaCaption--leading: 1.3;
-
-  /* Small meta / secondary text: 13px, secondary */
-  --text-smallMeta: 13px;
-  --text-smallMeta--leading: 1.3;
-
-  /* Micro captions: 12px (rare, for very small text) */
-  --text-microCaption: 12px;
-  --text-microCaption--leading: 1.2;
-  --text-name: clamp(44px, 6vw, 64px);
-  --text-name--leading: 1.0;
-  --text-jobTitle: clamp(21px, 2.6vw, 26px);
-  --text-jobTitle--leading: 1.1;
-  --text-promoLine: 20px;
-  --text-promoLine--leading: 1.55;
-  --text-sectionName: 14px;
-  --text-sectionName--leading: 1.65;
-  --text-inventoryTitle: 20px;
-  --text-inventoryTitle--leading: 1.3;
-  --text-inventoryTool: 13px;
-  --text-inventoryTool--leading: 1.35;
-  --text-bookTitle: 20px;
-  --text-bookTitle--leading: 1.3;
-  --text-bookMeta: 13px;
-  --text-bookMeta--leading: 1.5;
-  --text-navHeading: 13px;
-  --text-navHeading--leading: 1.5;
-  --text-navBadge: 28px;
-  --text-navBadge--leading: 1.1;
-  --text-navNote: 16px;
-  --text-navNote--leading: 1.3;
-  --text-clockLabel: 13px;
-  --text-clockLabel--leading: 1.0;
-  --text-clockTime: 13px;
-  --text-clockTime--leading: 1.0;
-  --text-signatureBadge: 24px;
-  --text-signatureBadge--leading: 1.1;
-  --text-signatureNote: 16px;
-  --text-signatureNote--leading: 1.3;
-  --text-navText: 14px;
-  --text-navText--leading: 1.5;
-  --text-footerText: 14px;
-  --text-footerText--leading: 1.5;
-  --text-footerNav: 14px;
-  --text-footerNav--leading: 1.2;
-  --text-footerSignatureBadge: 24px;
-  --text-footerSignatureBadge--leading: 1.0;
-  --text-footerSignatureNote: 16px;
-  --text-footerSignatureNote--leading: 1.3;
-  --text-footerColophon: 17px;
-  --text-footerColophon--leading: 1.45;
-  --text-figureCaption: 13px;
-  --text-figureCaption--leading: 1.45;
-  --text-metaBlock: 13px;
-  --text-metaBlock--leading: 1.3;
-  --text-teaserBlock: 17px;
-  --text-teaserBlock--leading: 1.55;
-  --text-figureLinkBlock: 13px;
-  --text-figureLinkBlock--leading: 1.5;
-  --text-entryTitleBlock: 24px;
-  --text-entryTitleBlock--leading: 1.25;
-  --text-entryTitleCompact: 20px;
-  --text-entryTitleCompact--leading: 1.25;
-  --text-groupLabel: 14px;
-  --text-groupLabel--leading: 1.2;
-  --text-extIcon: 15px;
-  --text-extIcon--leading: 1.0;
-  --text-signatureNoteBlock: 16px;
-  --text-signatureNoteBlock--leading: 1.3;
-  --text-promoLineBlock: 19px;
-  --text-promoLineBlock--leading: 1.55;
-  --text-bookTitleBlock: 13px;
-  --text-bookTitleBlock--leading: 1.3;
-  --text-sectionGroupBlock: 13px;
-  --text-sectionGroupBlock--leading: 1.3;
-  --text-sectionLineBlock: 14px;
-  --text-sectionLineBlock--leading: 1.4;
-  --text-inventoryToggleBlock: 13px;
-  --text-inventoryToggleBlock--leading: 1.3;
-  --text-inventoryItemBlock: 13px;
-  --text-inventoryItemBlock--leading: 1.35;
-  --text-toggle: 13px;
-  --text-toggle--leading: 1.0;
-  --text-navBadgeLink: 28px;
-  --text-navBadgeLink--leading: 1.1;
-  --text-navToggle: 13px;
-  --text-navToggle--leading: 1.0;
-  --text-navChevron: 20px;
-  --text-navChevron--leading: 0.7;
-  --text-navCue: 13px;
-  --text-navCue--leading: 1.0;
-  --text-barNavText: 13px;
-  --text-barNavText--leading: 1.2;
-  --text-skipLink: 13px;
-  --text-skipLink--leading: 1.2;
-  --text-tiny--leading: 1.2;
-  --text-tiny: 12px;
-
-  /* Size-bucket typography tokens: one size per role bucket */
-  --text-tiny: 12px;
-  --text-tiny--leading: 1.2;
-  --text-small: 13px;
-  --text-small--leading: 1.3;
-  --text-regular: 14px;
-  --text-regular--leading: 1.35;
-
-}
-

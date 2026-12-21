@@ -6,11 +6,6 @@
 //   tiny     12px   leading 1.2
 //   small    13px   leading 1.3
 //   regular  14px   leading 1.35
-//   medium   16px   leading 1.45
-//   large    17px   leading 1.5
-//   xlarge   20px   leading 1.3
-//   huge     24px   leading 1.25
-//   gigantic 28px   leading 1.1
 //
 // Fluid / clamped sizes:
 //   body         clamp(18px, 4vw, 19px)   leading 1.5

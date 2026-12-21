@@ -51,7 +51,7 @@ export const AllComponents: Story = {
             <Typography preset="body" as="p">body — Newsreader serif, 19px</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="xlarge" as="p">intro — secondary color</Typography>
+            <Typography preset="body" as="p">intro — secondary color</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
             <Typography preset="body" as="p">teaser — secondary color</Typography>

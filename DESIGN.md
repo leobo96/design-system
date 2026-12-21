@@ -93,136 +93,20 @@ size:
 scales:
   text:
   text-role:
-    sectionHeading: "clamp(27px, 4vw, 30px)"
-    sectionHeading--leading: "1.1"
-    sectionHeading-phone: "27px"
-    sectionHeading-phone--leading: "1.1"
-    body: "clamp(18px, 4vw, 19px)"
-    body--leading: "1.5"
-    intro: "19px"
-    intro--leading: "1.5"
-    teaser: "17px"
-    teaser--leading: "1.5"
-    entryTitle: "24px"
-    entryTitle--leading: "1.25"
-    entryTitleCompact: "20px"
-    entryTitleCompact--leading: "1.25"
-    noteTitle: "20px"
-    noteTitle--leading: "1.25"
-    sectionTitle: "24px"
-    sectionTitle--leading: "1.25"
-    metaLabel: "13px"
-    metaLabel--leading: "1.3"
-    caption: "16px"
-    caption--leading: "1.45"
-    caption-phone: "15px"
-    caption-phone--leading: "1.45"
-    controlLabel: "13px"
-    controlLabel--leading: "1.3"
-    colophon: "17px"
-    colophon--leading: "1.4"
-    linkLabel: "16px"
-    linkLabel--leading: "1.5"
-    label: "14px"
-    label--leading: "1.35"
-    labelMuted: "14px"
-    labelMuted--leading: "1.35"
-    metaCaption: "13px"
-    metaCaption--leading: "1.3"
-    smallMeta: "13px"
-    smallMeta--leading: "1.3"
-    microCaption: "12px"
-    microCaption--leading: "1.2"
-    name: "clamp(44px, 6vw, 64px)"
-    name--leading: "1.0"
-    jobTitle: "clamp(21px, 2.6vw, 26px)"
-    jobTitle--leading: "1.1"
-    promoLine: "20px"
-    promoLine--leading: "1.55"
-    sectionName: "14px"
-    sectionName--leading: "1.65"
-    inventoryTitle: "20px"
-    inventoryTitle--leading: "1.3"
-    inventoryTool: "13px"
-    inventoryTool--leading: "1.35"
-    bookTitle: "20px"
-    bookTitle--leading: "1.3"
-    bookMeta: "13px"
-    bookMeta--leading: "1.5"
-    navHeading: "13px"
-    navHeading--leading: "1.5"
-    navBadge: "28px"
-    navBadge--leading: "1.1"
-    navNote: "16px"
-    navNote--leading: "1.3"
-    clockLabel: "13px"
-    clockLabel--leading: "1.0"
-    clockTime: "13px"
-    clockTime--leading: "1.0"
-    signatureBadge: "24px"
-    signatureBadge--leading: "1.1"
-    signatureNote: "16px"
-    signatureNote--leading: "1.3"
-    navText: "14px"
-    navText--leading: "1.5"
-    footerText: "14px"
-    footerText--leading: "1.5"
-    footerNav: "14px"
-    footerNav--leading: "1.2"
-    footerSignatureBadge: "24px"
-    footerSignatureBadge--leading: "1.0"
-    footerSignatureNote: "16px"
-    footerSignatureNote--leading: "1.3"
-    footerColophon: "17px"
-    footerColophon--leading: "1.45"
-    figureCaption: "13px"
-    figureCaption--leading: "1.45"
-    metaBlock: "13px"
-    metaBlock--leading: "1.3"
-    teaserBlock: "17px"
-    teaserBlock--leading: "1.55"
-    figureLinkBlock: "13px"
-    figureLinkBlock--leading: "1.5"
-    entryTitleBlock: "24px"
-    entryTitleBlock--leading: "1.25"
-    groupLabel: "14px"
-    groupLabel--leading: "1.2"
-    extIcon: "15px"
-    extIcon--leading: "1.0"
-    signatureNoteBlock: "16px"
-    signatureNoteBlock--leading: "1.3"
-    promoLineBlock: "19px"
-    promoLineBlock--leading: "1.55"
-    bookTitleBlock: "13px"
-    bookTitleBlock--leading: "1.3"
-    sectionGroupBlock: "13px"
-    sectionGroupBlock--leading: "1.3"
-    sectionLineBlock: "14px"
-    sectionLineBlock--leading: "1.4"
-    inventoryToggleBlock: "13px"
-    inventoryToggleBlock--leading: "1.3"
-    inventoryItemBlock: "13px"
-    inventoryItemBlock--leading: "1.35"
-    toggle: "13px"
-    toggle--leading: "1.0"
-    navBadgeLink: "28px"
-    navBadgeLink--leading: "1.1"
-    navToggle: "13px"
-    navToggle--leading: "1.0"
-    navChevron: "20px"
-    navChevron--leading: "0.7"
-    navCue: "13px"
-    navCue--leading: "1.0"
-    barNavText: "13px"
-    barNavText--leading: "1.2"
-    skipLink: "13px"
-    skipLink--leading: "1.2"
-    tiny--leading: "1.2"
     tiny: "12px"
+    tiny--leading: "1.2"
     small: "13px"
     small--leading: "1.3"
     regular: "14px"
     regular--leading: "1.35"
+    body: "clamp(18px, 4vw, 19px)"
+    body--leading: "1.5"
+    jobTitle: "clamp(21px, 2.6vw, 26px)"
+    jobTitle--leading: "1.1"
+    sectionHeading: "clamp(27px, 4vw, 30px)"
+    sectionHeading--leading: "1.1"
+    name: "clamp(44px, 6vw, 64px)"
+    name--leading: "1.0"
   leading:
   tracking:
     0: "0em"
@@ -458,136 +342,20 @@ role to markup and never passes raw sizes.
 <!-- design:scales -->
 | Group | Token | Value |
 |---|---|---|
-| text-role | `sectionHeading` | `clamp(27px, 4vw, 30px)` |
-| text-role | `sectionHeading--leading` | `1.1` |
-| text-role | `sectionHeading-phone` | `27px` |
-| text-role | `sectionHeading-phone--leading` | `1.1` |
-| text-role | `body` | `clamp(18px, 4vw, 19px)` |
-| text-role | `body--leading` | `1.5` |
-| text-role | `intro` | `19px` |
-| text-role | `intro--leading` | `1.5` |
-| text-role | `teaser` | `17px` |
-| text-role | `teaser--leading` | `1.5` |
-| text-role | `entryTitle` | `24px` |
-| text-role | `entryTitle--leading` | `1.25` |
-| text-role | `entryTitleCompact` | `20px` |
-| text-role | `entryTitleCompact--leading` | `1.25` |
-| text-role | `noteTitle` | `20px` |
-| text-role | `noteTitle--leading` | `1.25` |
-| text-role | `sectionTitle` | `24px` |
-| text-role | `sectionTitle--leading` | `1.25` |
-| text-role | `metaLabel` | `13px` |
-| text-role | `metaLabel--leading` | `1.3` |
-| text-role | `caption` | `16px` |
-| text-role | `caption--leading` | `1.45` |
-| text-role | `caption-phone` | `15px` |
-| text-role | `caption-phone--leading` | `1.45` |
-| text-role | `controlLabel` | `13px` |
-| text-role | `controlLabel--leading` | `1.3` |
-| text-role | `colophon` | `17px` |
-| text-role | `colophon--leading` | `1.4` |
-| text-role | `linkLabel` | `16px` |
-| text-role | `linkLabel--leading` | `1.5` |
-| text-role | `label` | `14px` |
-| text-role | `label--leading` | `1.35` |
-| text-role | `labelMuted` | `14px` |
-| text-role | `labelMuted--leading` | `1.35` |
-| text-role | `metaCaption` | `13px` |
-| text-role | `metaCaption--leading` | `1.3` |
-| text-role | `smallMeta` | `13px` |
-| text-role | `smallMeta--leading` | `1.3` |
-| text-role | `microCaption` | `12px` |
-| text-role | `microCaption--leading` | `1.2` |
-| text-role | `name` | `clamp(44px, 6vw, 64px)` |
-| text-role | `name--leading` | `1.0` |
-| text-role | `jobTitle` | `clamp(21px, 2.6vw, 26px)` |
-| text-role | `jobTitle--leading` | `1.1` |
-| text-role | `promoLine` | `20px` |
-| text-role | `promoLine--leading` | `1.55` |
-| text-role | `sectionName` | `14px` |
-| text-role | `sectionName--leading` | `1.65` |
-| text-role | `inventoryTitle` | `20px` |
-| text-role | `inventoryTitle--leading` | `1.3` |
-| text-role | `inventoryTool` | `13px` |
-| text-role | `inventoryTool--leading` | `1.35` |
-| text-role | `bookTitle` | `20px` |
-| text-role | `bookTitle--leading` | `1.3` |
-| text-role | `bookMeta` | `13px` |
-| text-role | `bookMeta--leading` | `1.5` |
-| text-role | `navHeading` | `13px` |
-| text-role | `navHeading--leading` | `1.5` |
-| text-role | `navBadge` | `28px` |
-| text-role | `navBadge--leading` | `1.1` |
-| text-role | `navNote` | `16px` |
-| text-role | `navNote--leading` | `1.3` |
-| text-role | `clockLabel` | `13px` |
-| text-role | `clockLabel--leading` | `1.0` |
-| text-role | `clockTime` | `13px` |
-| text-role | `clockTime--leading` | `1.0` |
-| text-role | `signatureBadge` | `24px` |
-| text-role | `signatureBadge--leading` | `1.1` |
-| text-role | `signatureNote` | `16px` |
-| text-role | `signatureNote--leading` | `1.3` |
-| text-role | `navText` | `14px` |
-| text-role | `navText--leading` | `1.5` |
-| text-role | `footerText` | `14px` |
-| text-role | `footerText--leading` | `1.5` |
-| text-role | `footerNav` | `14px` |
-| text-role | `footerNav--leading` | `1.2` |
-| text-role | `footerSignatureBadge` | `24px` |
-| text-role | `footerSignatureBadge--leading` | `1.0` |
-| text-role | `footerSignatureNote` | `16px` |
-| text-role | `footerSignatureNote--leading` | `1.3` |
-| text-role | `footerColophon` | `17px` |
-| text-role | `footerColophon--leading` | `1.45` |
-| text-role | `figureCaption` | `13px` |
-| text-role | `figureCaption--leading` | `1.45` |
-| text-role | `metaBlock` | `13px` |
-| text-role | `metaBlock--leading` | `1.3` |
-| text-role | `teaserBlock` | `17px` |
-| text-role | `teaserBlock--leading` | `1.55` |
-| text-role | `figureLinkBlock` | `13px` |
-| text-role | `figureLinkBlock--leading` | `1.5` |
-| text-role | `entryTitleBlock` | `24px` |
-| text-role | `entryTitleBlock--leading` | `1.25` |
-| text-role | `groupLabel` | `14px` |
-| text-role | `groupLabel--leading` | `1.2` |
-| text-role | `extIcon` | `15px` |
-| text-role | `extIcon--leading` | `1.0` |
-| text-role | `signatureNoteBlock` | `16px` |
-| text-role | `signatureNoteBlock--leading` | `1.3` |
-| text-role | `promoLineBlock` | `19px` |
-| text-role | `promoLineBlock--leading` | `1.55` |
-| text-role | `bookTitleBlock` | `13px` |
-| text-role | `bookTitleBlock--leading` | `1.3` |
-| text-role | `sectionGroupBlock` | `13px` |
-| text-role | `sectionGroupBlock--leading` | `1.3` |
-| text-role | `sectionLineBlock` | `14px` |
-| text-role | `sectionLineBlock--leading` | `1.4` |
-| text-role | `inventoryToggleBlock` | `13px` |
-| text-role | `inventoryToggleBlock--leading` | `1.3` |
-| text-role | `inventoryItemBlock` | `13px` |
-| text-role | `inventoryItemBlock--leading` | `1.35` |
-| text-role | `toggle` | `13px` |
-| text-role | `toggle--leading` | `1.0` |
-| text-role | `navBadgeLink` | `28px` |
-| text-role | `navBadgeLink--leading` | `1.1` |
-| text-role | `navToggle` | `13px` |
-| text-role | `navToggle--leading` | `1.0` |
-| text-role | `navChevron` | `20px` |
-| text-role | `navChevron--leading` | `0.7` |
-| text-role | `navCue` | `13px` |
-| text-role | `navCue--leading` | `1.0` |
-| text-role | `barNavText` | `13px` |
-| text-role | `barNavText--leading` | `1.2` |
-| text-role | `skipLink` | `13px` |
-| text-role | `skipLink--leading` | `1.2` |
-| text-role | `tiny--leading` | `1.2` |
 | text-role | `tiny` | `12px` |
+| text-role | `tiny--leading` | `1.2` |
 | text-role | `small` | `13px` |
 | text-role | `small--leading` | `1.3` |
 | text-role | `regular` | `14px` |
 | text-role | `regular--leading` | `1.35` |
+| text-role | `body` | `clamp(18px, 4vw, 19px)` |
+| text-role | `body--leading` | `1.5` |
+| text-role | `jobTitle` | `clamp(21px, 2.6vw, 26px)` |
+| text-role | `jobTitle--leading` | `1.1` |
+| text-role | `sectionHeading` | `clamp(27px, 4vw, 30px)` |
+| text-role | `sectionHeading--leading` | `1.1` |
+| text-role | `name` | `clamp(44px, 6vw, 64px)` |
+| text-role | `name--leading` | `1.0` |
 | tracking | `0` | `0em` |
 | tracking | `20` | `0.02em` |
 | tracking | `30` | `0.03em` |
