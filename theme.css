@@ -112,15 +112,6 @@
   --spacing-section-y: 72px;
 
   /* Leading: line height in hundredths (100 = 1.0). */
-  --leading-70: 0.7;
-  --leading-110: 1.1;
-  --leading-120: 1.2;
-  --leading-125: 1.25;
-  --leading-130: 1.3;
-  --leading-135: 1.35;
-  --leading-140: 1.4;
-  --leading-150: 1.5;
-  --leading-155: 1.55;
 
   /* Tracking: letter-spacing in em units (negative for tightening). */
   --tracking-0: 0em;
@@ -181,54 +172,87 @@
 
   /* Page headings (h1): Newsreader serif, clamped 30px (mobile) */
   --text-sectionHeading: clamp(27px, 4vw, 30px);
+  --text-sectionHeading--leading: 1.1;
   --text-sectionHeading-phone: 27px;
+  --text-sectionHeading-phone--leading: 1.1;
 
   /* Running body text: clamped 18px (4vw), 19px (default) */
   --text-body: clamp(18px, 4vw, 19px);
+  --text-body--leading: 1.5;
 
   /* Introductory text: secondary colour, 19px */
   --text-intro: 19px;
+  --text-intro--leading: 1.5;
 
   /* Teaser / pull-quote text: secondary colour, 17px */
   --text-teaser: 17px;
+  --text-teaser--leading: 1.5;
 
   /* Entry titles: serif heading, 24px */
   --text-entryTitle: 24px;
+  --text-entryTitle--leading: 1.25;
 
   /* Compact entry titles: 20px, secondary, italic */
   --text-entryTitleCompact: 20px;
+  --text-entryTitleCompact--leading: 1.25;
 
   /* Note titles: italic, secondary, 20px */
   --text-noteTitle: 20px;
+  --text-noteTitle--leading: 1.25;
 
   /* Group/Stack labels: 14px, uppercase, tight tracking */
+  --text-stackLabel: 14px;
+  --text-stackLabel--leading: 1.2;
+
+  /* Stack titles: 24px, semibold */
+  --text-stackTitle: 24px;
+  --text-stackTitle--leading: 1.25;
 
   /* Meta labels: 13px, uppercase, normal spacing */
   --text-metaLabel: 13px;
+  --text-metaLabel--leading: 1.3;
 
   /* Caption / footnote text: 16px */
   --text-caption: 16px;
+  --text-caption--leading: 1.45;
   --text-caption-phone: 15px;
+  --text-caption-phone--leading: 1.45;
 
   /* Control labels: tiny, secondary, no transform */
   --text-controlLabel: 13px;
+  --text-controlLabel--leading: 1.3;
 
   /* Colophon / small print: italic, secondary, 17px */
   --text-colophon: 17px;
+  --text-colophon--leading: 1.4;
 
   /* Link labels: 16px, primary */
+  --text-linkLabel: 16px;
+  --text-linkLabel--leading: 1.5;
 
   /* General labels: 14px, primary */
+  --text-label: 14px;
+  --text-label--leading: 1.35;
 
   /* Muted labels: 14px, secondary */
+  --text-labelMuted: 14px;
+  --text-labelMuted--leading: 1.35;
 
   /* Meta captions: 13px, primary */
+  --text-metaCaption: 13px;
+  --text-metaCaption--leading: 1.3;
 
   /* Small meta / secondary text: 13px, secondary */
+  --text-smallMeta: 13px;
+  --text-smallMeta--leading: 1.3;
 
   /* Chip labels: 13px, uppercase, tracking-80 */
+  --text-chipLabel: 13px;
+  --text-chipLabel--leading: 1.2;
 
   /* Micro captions: 12px (rare, for very small text) */
+  --text-microCaption: 12px;
+  --text-microCaption--leading: 1.2;
 }
 
 /* --- Deprecated tokens ---------------------------------------------------- */

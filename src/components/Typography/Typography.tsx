@@ -82,15 +82,15 @@ const typography = tv({
       // (font-family comes from the fontVariant prop). Used when a component
       // needs a plain text size/colour and the semantic presets carry too
       // much baggage.
-      microCaption: "text-12 text-text-primary",
-      metaCaption: "text-13 text-text-primary",
-      smallMeta: "text-13 text-text-secondary",
-      label: "text-14 text-text-primary",
-      labelMuted: "text-14 text-text-secondary",
-      linkLabel: "text-16 text-text-primary",
-      stackLabel: "text-14 uppercase text-text-secondary",
-      chipLabel: "text-13 uppercase text-text-secondary",
-      stackTitle: "text-24 font-semibold text-text-primary",
+      microCaption: "text-microCaption text-text-primary",
+      metaCaption: "text-metaCaption text-text-primary",
+      smallMeta: "text-smallMeta text-text-secondary",
+      label: "text-label text-text-primary",
+      labelMuted: "text-labelMuted text-text-secondary",
+      linkLabel: "text-linkLabel text-text-primary",
+      stackLabel: "text-stackLabel uppercase text-text-secondary",
+      chipLabel: "text-chipLabel uppercase text-text-secondary",
+      stackTitle: "text-stackTitle font-semibold text-text-primary",
 
       // Block roles: the type context of a wrapper whose child carries the role proper.
       // They keep the wrapper's own line box (strut), so a wrapper never takes the
