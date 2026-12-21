@@ -72,7 +72,7 @@ export function ThemeToggle({
             </span>
           </span>
           <span aria-hidden="true">
-            <Typography preset="controlLabel" as="span">
+            <Typography preset="small" as="span">
               {dark ? "Dark" : "Light"}
             </Typography>
           </span>

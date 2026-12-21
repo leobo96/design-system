@@ -33,8 +33,8 @@ export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
 
   return (
     <span className={cx(milanTime({ place }))} aria-label={time ? `Milan, ${time}` : undefined}>
-      <Typography preset="clockLabel" fontVariant="mono" as="span">Milan&nbsp;</Typography>
-      <Typography preset="clockTime" fontVariant="mono" as="span">{time ?? "--:--"}</Typography>
+      <Typography preset="small" fontVariant="mono" as="span">Milan&nbsp;</Typography>
+      <Typography preset="small" fontVariant="mono" as="span">{time ?? "--:--"}</Typography>
     </span>
   );
 }

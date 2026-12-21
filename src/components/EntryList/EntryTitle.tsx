@@ -14,12 +14,10 @@ export function EntryTitle({
   linked,
 }: EntryTitleProps) {
   const title = (
-    <Typography preset={compact ? "entryTitleCompact" : "entryTitle"} as="span">
+    <Typography preset={compact ? "xlarge" : "huge"} as="span">
       {entry.title}
       {entry.logo === "asterisk" ? (
-        <Typography preset="accentMark" as="span" aria-hidden="true">
-          *
-        </Typography>
+        <span className="text-vivid-once" aria-hidden="true">*</span>
       ) : null}
       {linked ? <Icon id="external" /> : null}
     </Typography>

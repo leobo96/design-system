@@ -142,13 +142,13 @@ export function Navigation({
                 href="#home"
                 onClick={() => onNavigate("home")}
               >
-                <Typography preset="railMark" as="span">
+                <Typography preset="gigantic" as="span">
                   {signature.mark}
                 </Typography>
                 <span className="mt-8 rail-479:mt-4">
                   <SignatureRule />
                 </span>
-                <Typography preset="railNote" as="span">
+                <Typography preset="large" italic as="span">
                   {signature.note}
                 </Typography>
               </a>
@@ -168,7 +168,7 @@ export function Navigation({
                 >
                   <span className={RAIL_TOGGLE_INNER}>
                     <span aria-hidden="true">
-                      <Typography preset="controlLabel" as="span">
+                      <Typography preset="small" as="span">
                         {railExpanded ? "Collapse" : "Expand"}
                       </Typography>
                     </span>
@@ -199,7 +199,7 @@ export function Navigation({
                       }
                       onClick={() => onNavigate(item.id)}
                     >
-                      <Typography preset="navItem" as="span">
+                      <Typography preset="regular" as="span">
                         {item.label}
                       </Typography>
                     </a>
@@ -214,7 +214,8 @@ export function Navigation({
                   <div className={RAIL_LABEL_LOOK}>
                     <div className={RAIL_LABEL_PAD}>
                       <Typography
-                        preset="railHeading"
+                        preset="small"
+                        uppercase
                         as="span"
                         aria-hidden="true"
                       >
@@ -306,7 +307,7 @@ export function Navigation({
                     }
                     onClick={() => onNavigate(item.id)}
                   >
-                    <Typography preset="navItem" as="span">
+                    <Typography preset="regular" as="span">
                       {item.label}
                     </Typography>
                   </a>

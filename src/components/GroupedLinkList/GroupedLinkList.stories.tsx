@@ -49,7 +49,7 @@ export const WithOverrides: Story = {
       {
         href: '/plugins/guard/',
         label: 'Guard Plugin',
-        titlePreset: 'labelMuted',
+        titlePreset: 'regular',
         descriptionClassName: 'text-text-secondary',
       },
     ],

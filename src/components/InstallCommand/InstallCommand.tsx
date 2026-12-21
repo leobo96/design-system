@@ -24,11 +24,11 @@ export function InstallCommand({
   const [copied, setCopied] = useState(false)
   return (
     <div className="flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12">
-      <Typography preset="controlLabel" as="span" aria-hidden="true">
+      <Typography preset="small" as="span" aria-hidden="true">
         $
       </Typography>
       <span className="whitespace-nowrap">
-        <Typography preset="label" fontVariant="mono" as="code" aria-hidden="true">
+        <Typography preset="regular" fontVariant="mono" as="code" aria-hidden="true">
           {command}
         </Typography>
       </span>

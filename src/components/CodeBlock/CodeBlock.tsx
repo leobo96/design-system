@@ -14,7 +14,7 @@ export type CodeBlockProps = {
 export function CodeBlock({ children, copy }: CodeBlockProps) {
   return (
     <div className="overflow-x-auto p-12 border border-border-subtle bg-surface-card text-text-primary">
-      <Typography preset="smallCaption" fontVariant="mono" as="pre">
+      <Typography preset="small" fontVariant="mono" as="pre">
         {children}
       </Typography>
     </div>

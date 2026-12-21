@@ -20,7 +20,7 @@ const meta: Meta<typeof OnThisPage> = {
         <Story />
         {headings.map((h) => (
           <h2 key={h.id} id={h.id} className="mt-64">
-            <Typography preset="groupLabel" fontVariant="mono" as="span">{h.title}</Typography>
+            <Typography preset="regular" uppercase fontVariant="mono" as="span">{h.title}</Typography>
           </h2>
         ))}
       </>

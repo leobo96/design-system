@@ -26,7 +26,7 @@ export function EntryList({
     <Section id={id} heading={heading} rhythm={rhythm}>
       {intro ? (
         <p className="mb-16 max-w-measure">
-          <Typography preset="intro" as="span">
+          <Typography preset="xlarge" as="span">
             {intro}
           </Typography>
         </p>
@@ -35,7 +35,7 @@ export function EntryList({
         groups.map((g) => (
           <div key={g.group} className="mt-28 first-of-type:mt-8">
             <h3 className="mb-2">
-              <Typography preset="groupLabel" as="span">
+              <Typography preset="regular" uppercase as="span">
                 {g.group}
               </Typography>
             </h3>

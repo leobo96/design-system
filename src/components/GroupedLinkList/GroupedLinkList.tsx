@@ -7,6 +7,7 @@
 import type { ReactNode } from "react";
 import { LinkList } from "../LinkList/LinkList";
 import { IndexSection } from "../IndexSection/IndexSection";
+import { Typography, type Role } from "../Typography/Typography";
 
 export type GroupedLinkListItem = {
   href: string;
@@ -14,7 +15,7 @@ export type GroupedLinkListItem = {
   description?: ReactNode | string;
   meta?: ReactNode | string;
   /** Typography role for the title. */
-  titlePreset?: "label" | "labelMuted";
+  titlePreset?: Role;
   /** Extra classes on the title span. */
   titleClassName?: string;
   /** Extra classes on the description span. */
@@ -38,7 +39,7 @@ export function GroupedLinkList({
   groups?: GroupedLinkListGroup[];
   items?: GroupedLinkListItem[];
   variant?: "default" | "card" | "tight";
-  titlePreset?: "label" | "labelMuted";
+  titlePreset?: Role;
   titleClassName?: string;
   descriptionClassName?: string;
 }) {

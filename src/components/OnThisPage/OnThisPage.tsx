@@ -74,14 +74,14 @@ export function OnThisPage({
     return (
       <details className="border border-border-subtle px-12">
         <summary className="flex min-h-44 cursor-pointer items-center">
-          <Typography preset="groupLabel" fontVariant="mono" as="span">{label}</Typography>
+          <Typography preset="regular" uppercase fontVariant="mono" as="span">{label}</Typography>
         </summary>
         {list}
       </details>
     );
   return (
     <nav aria-label={label} className="flex flex-col gap-8">
-      <Typography preset="groupLabel" fontVariant="mono" as="p">{label}</Typography>
+      <Typography preset="regular" uppercase fontVariant="mono" as="p">{label}</Typography>
       {list}
     </nav>
   );

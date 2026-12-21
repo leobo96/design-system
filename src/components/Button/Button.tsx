@@ -13,7 +13,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "classNa
 export function Button({ children, ...props }: ButtonProps) {
   return (
     <button type="button" {...props} className={button()}>
-      <Typography preset="metaCaption" fontVariant="mono" as="span">{children}</Typography>
+      <Typography preset="small" fontVariant="mono" as="span">{children}</Typography>
     </button>
   );
 }

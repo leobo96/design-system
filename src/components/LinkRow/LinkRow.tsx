@@ -47,7 +47,7 @@ export function LinkRow({
         <span className={cx("flex-1", descriptionClassName)}>{description}</span>
       ) : null}
       {meta ? (
-        <Typography preset="smallCaption" fontVariant="mono" as="span">{meta}</Typography>
+        <Typography preset="small" fontVariant="mono" as="span">{meta}</Typography>
       ) : null}
     </a>
   );

@@ -57,7 +57,7 @@ export function EntryItem({
           </ExternalLink>
         </div>
         <figcaption className="mt-8">
-          <Typography preset="figureCaption" as="figcaption">
+          <Typography preset="medium" as="figcaption">
             {entry.image.caption}
           </Typography>
         </figcaption>
@@ -95,7 +95,7 @@ export function EntryItem({
                 {entry.meta.split(" · ").map((segment, i) => (
                   <span key={segment}>
                     {i > 0 ? " · " : null}
-                    <Typography preset="metaLabel" as="span">
+                    <Typography preset="small" uppercase as="span">
                       {segment}
                     </Typography>
                   </span>
@@ -103,7 +103,7 @@ export function EntryItem({
               </p>
             ) : null}
             <p className="max-w-measure">
-              <Typography preset={compact ? "teaser" : "intro"} as="span">
+              <Typography preset={compact ? "large" : "xlarge"} as="span">
                 <Segments segments={teaserSegments} />
               </Typography>
             </p>

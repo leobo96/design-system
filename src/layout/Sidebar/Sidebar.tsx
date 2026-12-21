@@ -34,7 +34,7 @@ export function Sidebar({
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
           <summary className="flex min-h-44 cursor-pointer items-center">
-            <Typography preset="groupLabel" fontVariant="mono" as="span">
+            <Typography preset="regular" uppercase fontVariant="mono" as="span">
               {g.title}
             </Typography>
           </summary>
@@ -48,7 +48,7 @@ export function Sidebar({
                     aria-current={on ? "page" : undefined}
                     className={link({ current: on })}
                   >
-                    <Typography preset={on ? "navItem" : "navItem"} fontVariant={i.mono ? "mono" : "inherit"} as="span">
+                    <Typography preset="regular" fontVariant={i.mono ? "mono" : "inherit"} as="span">
                       {i.label}
                     </Typography>
                   </a>

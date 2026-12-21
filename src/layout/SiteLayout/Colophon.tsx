@@ -31,14 +31,14 @@ export function Colophon({
                 className="mb-12 flex flex-col items-start rail:hidden print:flex"
                 aria-hidden="true"
               >
-                <Typography preset="footerSignatureMark" as="span">
+                <Typography preset="huge" as="span">
                   {signature.mark}
                 </Typography>
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
                 <span className="mt-4">
-                  <Typography preset="footerSignatureNote" as="span">
+                  <Typography preset="medium" italic as="span">
                     {signature.note}
                   </Typography>
                 </span>
@@ -54,17 +54,17 @@ export function Colophon({
                     href={link.href}
                     className="inline-flex min-h-size-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                   >
-                    <Typography preset="elsewhereLink" as="span">
+                    <Typography preset="small" as="span">
                       {link.label}
                     </Typography>
-                    <Typography preset="extIcon" as="span" aria-hidden="true">
+                    <Typography preset="medium" fontVariant="mono" as="span" aria-hidden="true">
                       ↗
                     </Typography>
                   </ExternalLink>
                 ))}
               </nav>
               <p className="max-rail:mt-8">
-                <Typography preset="footerText" as="span">{footerColophon}</Typography>
+                <Typography preset="regular" as="span">{footerColophon}</Typography>
                 <MilanTime place="footer" />
               </p>
             </div>

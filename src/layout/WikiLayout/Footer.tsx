@@ -18,16 +18,16 @@ export function Footer({ lang, t, Ast, siteName, sourceUrl }: FooterProps) {
   const s = t(lang)
   return (
     <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24">
-      <Typography preset="smallCaption" fontVariant="mono" as="span">
+      <Typography preset="small" fontVariant="mono" as="span">
         {siteName}<Ast /> — {s.by}
       </Typography>
-      <Typography preset="linkLabel" fontVariant="mono" as="span">
+      <Typography preset="medium" fontVariant="mono" as="span">
         <a href={sourceUrl} target="_blank" rel="noreferrer">
           source
         </a>{' '}
         · MIT
       </Typography>
-      <Typography preset="smallCaption" fontVariant="mono" as="span">{s.container}</Typography>
+      <Typography preset="small" fontVariant="mono" as="span">{s.container}</Typography>
     </footer>
   )
 }

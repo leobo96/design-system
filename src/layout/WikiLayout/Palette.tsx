@@ -119,10 +119,10 @@ export function Palette({
                 href={href(h)}
                 className={`flex min-h-44 items-baseline justify-between gap-16 px-8 py-8 no-underline ${i === active ? 'bg-surface-card' : ''}`}
               >
-                <Typography preset="linkLabel" fontVariant="mono" as="span">
+                <Typography preset="medium" fontVariant="mono" as="span">
                   {h.type === 'plugin' ? h.title : h.name}
                 </Typography>
-                <Typography preset="smallCaption" fontVariant="mono" as="span">
+                <Typography preset="small" fontVariant="mono" as="span">
                   {h.type}
                   {h.plugin && h.type === 'skill' ? ` · ${h.plugin}` : ''}
                 </Typography>
@@ -132,10 +132,10 @@ export function Palette({
         </ul>
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
-            <Typography preset="smallCaption" fontVariant="mono" as="p">
+            <Typography preset="small" fontVariant="mono" as="p">
               {s.paletteEmpty}: "{q}"
             </Typography>
-            <Typography preset="smallCaption" fontVariant="mono" as="p">
+            <Typography preset="small" fontVariant="mono" as="p">
               {s.paletteSuggest}
             </Typography>
             <div className="flex flex-wrap gap-8">
@@ -146,7 +146,7 @@ export function Palette({
                   className="min-h-44 rounded-2 border border-border-subtle px-12"
                   onClick={() => setQ(x)}
                 >
-                  <Typography preset="metaCaption" fontVariant="mono" as="span">
+                  <Typography preset="small" fontVariant="mono" as="span">
                     {x}
                   </Typography>
                 </button>
@@ -154,7 +154,7 @@ export function Palette({
             </div>
           </div>
         ) : null}
-        <Typography preset="smallCaption" fontVariant="mono" as="p">
+        <Typography preset="small" fontVariant="mono" as="p">
           {s.paletteHelp}
         </Typography>
       </div>
