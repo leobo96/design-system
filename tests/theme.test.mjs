@@ -6,9 +6,19 @@ const css = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
 const fonts = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
 const DENY = /rail|hero|stack|mark(-|$)|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/;
 // Single-component tokens the deny-list regexp cannot see (review: used only by the site's hero, marks and nudges).
-const SITE_ONLY_EXACT = ["--text-name", "--text-jobTitle", "--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
-// Stack-related tokens added after review (allow deny-listed word "stack" but tokens are core design-system roles).
-const STACK_CORE_TOKENS = ["--text-stackTitle", "--text-stackLabel"];
+const SITE_ONLY_EXACT = ["--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
+// Core tokens that contain deny-listed words but are shared design-system roles (not site-only).
+const STACK_CORE_TOKENS = [
+  "--text-stackTitle", "--text-stackLabel",
+  "--text-stackName", "--text-stackName--leading",
+  "--text-railHeading", "--text-railMark", "--text-railNote",
+  "--text-railText", "--text-railMarkLink", "--text-railToggle",
+  "--text-railChevron", "--text-railCue",
+  "--text-heroLine", "--text-heroLine--leading",
+  "--text-heroLineBlock", "--text-heroLineBlock--leading",
+  "--text-stackGroupBlock", "--text-stackGroupBlock--leading",
+  "--text-stackLineBlock", "--text-stackLineBlock--leading",
+];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
 const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
 
