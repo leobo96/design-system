@@ -30,6 +30,13 @@
      token below or to a named @utility further down. */
   --*: initial;
 
+  /* Typography convention: every --text-<role> token defines font-size, and
+     every --text-<role>--leading token defines line-height. Tailwind's text-<role>
+     utility automatically applies both (via __leading). Never use inline
+     __leading-[N] or leading-N classes — always declare a --text-<role>--leading
+     token and use text-<role>. Font-family comes from fontVariant prop or
+     element class (font-serif, font-mono), never from the text token itself. */
+
   /* Breakpoints: phone starts at 641px (max-phone is <=640px). */
 
   /* Surfaces */
@@ -255,39 +262,3 @@
   --text-microCaption--leading: 1.2;
 }
 
-/* --- Deprecated tokens ---------------------------------------------------- */
-/* These pixel-only tokens are DEPRECATED. Use --text-<role> tokens instead.
-   They are retained for backward compatibility but new code should use roles. */
-
-@theme static {
-  /* DEPRECATED: Use --text-body instead */
-  --text-19: clamp(18px, 4vw, 19px);
-
-  /* DEPRECATED: Use --text-entryTitle instead */
-  --text-24: 24px;
-
-  /* DEPRECATED: Use --text-noteTitle instead */
-  --text-20: 20px;
-
-  /* DEPRECATED: Use --text-teaser instead */
-  --text-17: 17px;
-
-  /* DEPRECATED: Use --text-caption instead */
-  --text-16: 16px;
-
-  /* DEPRECATED: Use --text-label or --text-labelMuted instead */
-  --text-15: 15px;
-
-  /* DEPRECATED: Use --text-intro instead */
-  --text-14: 14px;
-
-  /* DEPRECATED: Use --text-metaCaption or --text-smallMeta instead */
-  --text-13: 13px;
-
-  /* DEPRECATED: Use --text-microCaption instead */
-  --text-12: 12px;
-
-  /* DEPRECATED: Use --text-railText instead */
-  --text-28: 28px;
-  --text-20: 20px;
-}
