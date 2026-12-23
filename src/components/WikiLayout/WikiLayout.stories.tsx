@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { WikiLayout } from './WikiLayout'
+import { WikiLayout } from '../../layout/WikiLayout/WikiLayout'
 
 const meta: Meta<typeof WikiLayout> = {
   title: 'Showcase/WikiLayout',
