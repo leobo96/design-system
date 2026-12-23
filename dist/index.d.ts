@@ -39,6 +39,8 @@ export { Palette, type PaletteProps } from "./layout/WikiLayout/Palette";
 export { useSearchIndex, type SearchIndexEntry } from "./layout/WikiLayout/useSearchIndex";
 export { Footer, type FooterProps } from "./layout/WikiLayout/Footer";
 export { useTheme, type Theme } from "./layout/WikiLayout/useTheme";
+export { Rail, type RailProps } from "./layout/Rail/Rail";
+export { useRail, RAIL_STORAGE_KEY } from "./layout/Rail/useRail";
 export { SiteLayout, type SiteLayoutProps, } from "./layout/SiteLayout/SiteLayout";
 export { Navigation, type SiteHeaderProps, } from "./layout/SiteLayout/Navigation";
 export { Colophon, type ColophonProps } from "./layout/SiteLayout/Colophon";

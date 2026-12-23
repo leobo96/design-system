@@ -23,6 +23,10 @@ Marginalia: the shared Tailwind v4 theme and `DESIGN.md` for Leonardo Bonaventur
 
 Read `DESIGN.md` for tokens, rules and contrast. A project's own `DESIGN.md` lists only its extensions and links here.
 
+## Rail
+
+`Rail` and `SiteLayout` also need `@import "@leobo96/design-system/rail.css";` after `theme.css`.
+
 ## Commands
 
 - `design-check-arbitrary <srcDir> [--skip <file> ...]`: exit 1 on any Tailwind arbitrary value (`text-[13px]`) in a class string.
@@ -38,4 +42,4 @@ Read `DESIGN.md` for tokens, rules and contrast. A project's own `DESIGN.md` lis
 
 ## The boundary
 
-The core holds no site layout: nothing whose name matches `rail`, `hero`, `stack`, `mark-`, `tile`, `cinema`, `plannix`, `page-margin`, `page-gap`, `page-max` or `content-max`. A test fails and names the offender. Single-component tokens that were left out are listed in `SITE-ONLY.md`.
+`theme.css` holds no layout; the rail and its page frame are in `rail.css`. The core holds no site layout: nothing whose name matches `rail`, `hero`, `stack`, `mark-`, `tile`, `cinema`, `plannix`, `page-margin`, `page-gap`, `page-max` or `content-max`. A test fails and names the offender. Single-component tokens that were left out are listed in `SITE-ONLY.md`.

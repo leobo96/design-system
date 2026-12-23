@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { DocsPageLayout } from './DocsPageLayout'
+import { DocsPageLayout } from '../../layout/DocsPageLayout/DocsPageLayout'
 
 const meta: Meta<typeof DocsPageLayout> = {
   title: 'Showcase/DocsPageLayout',

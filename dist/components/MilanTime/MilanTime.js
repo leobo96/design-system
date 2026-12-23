@@ -1,12 +1,11 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from "react";
 import { cx, tv } from "tailwind-variants/lite";
-import { Typography } from "../Typography/Typography.js";
 const milanTime = tv({
     variants: {
         place: {
-            rail: "block",
-            footer: "",
+            rail: "block font-mono text-small text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-short:whitespace-nowrap",
+            footer: "font-mono text-small",
         },
     },
 });
@@ -27,6 +26,6 @@ export function MilanTime({ place }) {
         const id = window.setInterval(() => setTime(format()), 30_000);
         return () => window.clearInterval(id);
     }, []);
-    return (_jsxs("span", { className: cx(milanTime({ place })), "aria-label": time ? `Milan, ${time}` : undefined, children: [_jsx(Typography, { preset: "small", fontVariant: "mono", as: "span", children: "Milan\u00A0" }), _jsx(Typography, { preset: "small", fontVariant: "mono", as: "span", children: time ?? "--:--" })] }));
+    return (_jsxs("span", { className: cx(milanTime({ place })), "aria-label": time ? `Milan, ${time}` : undefined, children: [_jsx("span", { children: "Milan\u00A0" }), _jsx("span", { className: "font-semibold", children: time ?? "--:--" })] }));
 }
 //# sourceMappingURL=MilanTime.js.map

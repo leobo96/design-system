@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite'
-import '../theme.css'
+import './global.css'
 
 const preview: Preview = {
   parameters: {

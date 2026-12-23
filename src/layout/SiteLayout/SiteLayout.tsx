@@ -54,8 +54,8 @@ export function SiteLayout({
   handleNavigate,
 }: SiteLayoutProps) {
   const PAGE_GRID =
-    "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
-  const PAGE_GRID_TRANSITION = "transition-grid-columns duration-rail ease-out";
+    "mx-auto grid max-w-(--size-page-max) grid-cols-page justify-center gap-(--spacing-page-gap) px-28 max-rail:block max-rail:max-w-(--size-page-bar-max) max-phone:max-w-(--size-page-phone-max) max-phone:px-20 rail-compact:px-24 print:block";
+  const PAGE_GRID_TRANSITION = "transition-grid-columns duration-280 ease-out";
 
   const navigationProps: SiteHeaderProps = {
     activeId,
@@ -90,7 +90,7 @@ export function SiteLayout({
       {/* layout-look-exception: skip-link */}
       <a
         className={cx(
-          "absolute h-size-1 w-size-1 overflow-hidden clip-hidden print:hidden! focus:relative focus:mt-8 focus:ml-page-margin focus:flex focus:h-auto focus:min-h-size-44 focus:w-size-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-size-content-inset focus:max-phone:w-size-content-inset-phone",
+          "sr-only print:hidden! focus:not-sr-only focus:mx-auto focus:block focus:min-h-44 focus:px-8 focus:py-12 focus:font-mono focus:text-small",
         )}
         href="#main"
       >
@@ -102,7 +102,7 @@ export function SiteLayout({
         <main
           id="main"
           tabIndex={-1}
-          className="col-start-1 min-w-size-0 pb-16 max-rail:mx-auto max-rail:max-w-size-content-max"
+          className="col-start-1 min-w-0 pb-16 max-rail:mx-auto max-rail:max-w-(--size-content-max)"
         >
           {children}
         </main>

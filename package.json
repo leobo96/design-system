@@ -11,6 +11,7 @@
   "license": "MIT",
   "files": [
     "theme.css",
+    "rail.css",
     "fonts.css",
     "DESIGN.md",
     "src",
@@ -57,6 +58,7 @@
   "exports": {
     "./theme.css": "./theme.css",
     "./fonts.css": "./fonts.css",
+    "./rail.css": "./rail.css",
     "./DESIGN.md": "./DESIGN.md",
     "./package.json": "./package.json",
     "./src/components/Typography": "./dist/components/Typography/Typography.js",
@@ -107,6 +109,8 @@
     "./src/layout/WikiLayout/Footer": "./dist/layout/WikiLayout/Footer.js",
     "./src/layout/WikiLayout/useTheme": "./dist/layout/WikiLayout/useTheme.js",
     "./src/layout/WikiLayout/useSearchIndex": "./dist/layout/WikiLayout/useSearchIndex.js",
+    "./src/layout/Rail/Rail": "./dist/layout/Rail/Rail.js",
+    "./src/layout/Rail/useRail": "./dist/layout/Rail/useRail.js",
     "./src/layout/SiteLayout": "./dist/layout/SiteLayout/SiteLayout.js",
     "./src/layout/SiteLayout/Navigation": "./dist/layout/SiteLayout/Navigation.js",
     "./src/layout/SiteLayout/Colophon": "./dist/layout/SiteLayout/Colophon.js",

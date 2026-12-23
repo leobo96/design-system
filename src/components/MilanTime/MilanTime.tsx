@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { cx, tv, type VariantProps } from "tailwind-variants/lite";
-import { Typography } from "../Typography/Typography";
 
 const milanTime = tv({
   variants: {
     place: {
-      rail: "block",
-      footer: "",
+      rail: "block font-mono text-small text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-short:whitespace-nowrap",
+      footer: "font-mono text-small",
     },
   },
 });
@@ -33,8 +32,8 @@ export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
 
   return (
     <span className={cx(milanTime({ place }))} aria-label={time ? `Milan, ${time}` : undefined}>
-      <Typography preset="small" fontVariant="mono" as="span">Milan&nbsp;</Typography>
-      <Typography preset="small" fontVariant="mono" as="span">{time ?? "--:--"}</Typography>
+      <span>Milan&nbsp;</span>
+      <span className="font-semibold">{time ?? "--:--"}</span>
     </span>
   );
 }

@@ -43,6 +43,8 @@ export { Palette } from "./layout/WikiLayout/Palette.js";
 export { useSearchIndex } from "./layout/WikiLayout/useSearchIndex.js";
 export { Footer } from "./layout/WikiLayout/Footer.js";
 export { useTheme } from "./layout/WikiLayout/useTheme.js";
+export { Rail } from "./layout/Rail/Rail.js";
+export { useRail, RAIL_STORAGE_KEY } from "./layout/Rail/useRail.js";
 // Site layout: abstract document shell + navigation + colophon.
 // Sites inject their own content (nav items, signature, theme state) via props.
 export { SiteLayout, } from "./layout/SiteLayout/SiteLayout.js";

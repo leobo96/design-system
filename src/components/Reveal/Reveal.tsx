@@ -12,6 +12,10 @@ export type RevealProps = {
   /** Target motion state (defaults to `"visible"`). */
   animate?: string;
   children: ReactNode;
+  /** Layout classes, anchor id and a11y hiding, passed to the element. */
+  className?: string;
+  id?: string;
+  "aria-hidden"?: boolean | "true";
 };
 
 /**
@@ -25,11 +29,13 @@ export function Reveal({
   initial = "hidden",
   animate = "visible",
   children,
+  ...rest
 }: RevealProps) {
   const reduced = motionReduced();
   const Tag = (motion as any)[as];
   return (
     <Tag
+      {...rest}
       variants={variants}
       initial={reduced ? "visible" : initial}
       animate={animate}

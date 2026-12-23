@@ -8,7 +8,6 @@ import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "../../components/ExternalLink/ExternalLink";
 import { MilanTime } from "../../components/MilanTime/MilanTime";
 import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
-import { Typography } from "../../components/Typography/Typography";
 
 export type ColophonProps = {
   signature: { mark: string; note: string };
@@ -23,24 +22,22 @@ export function Colophon({
 }: ColophonProps) {
   return (
     <footer className="relative z-footer">
-      <div className="border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent">
-        <div className="py-16 max-rail:pt-28 max-rail:pb-32">
-          <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block">
-            <div className="col-start-1 min-w-size-0">
+      <div className="border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent">
+        <div className="py-16 font-mono text-regular text-text-secondary max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark">
+          <div className="mx-auto grid max-w-(--size-page-max) grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-(--size-page-bar-max) max-phone:max-w-(--size-page-phone-max) max-phone:px-20 rail-compact:px-24 print:block">
+            <div className="col-start-1 min-w-0">
               <p
                 className="mb-12 flex flex-col items-start rail:hidden print:flex"
                 aria-hidden="true"
               >
-                <Typography preset="sectionHeading" as="span">
+                <span className="font-serif text-sectionHeading font-semibold">
                   {signature.mark}
-                </Typography>
+                </span>
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
-                <span className="mt-4">
-                  <Typography preset="body" italic as="span">
-                    {signature.note}
-                  </Typography>
+                <span className="mt-4 font-serif text-regular italic">
+                  {signature.note}
                 </span>
               </p>
               <nav
@@ -52,19 +49,17 @@ export function Colophon({
                 {aboutLinks.map((link) => (
                   <ExternalLink
                     href={link.href}
-                    className="inline-flex min-h-size-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
+                    className="inline-flex min-h-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                   >
-                    <Typography preset="small" as="span">
-                      {link.label}
-                    </Typography>
-                    <Typography preset="body" fontVariant="mono" as="span" aria-hidden="true">
+                    <span>{link.label}</span>
+                    <span className="ml-4" aria-hidden="true">
                       ↗
-                    </Typography>
+                    </span>
                   </ExternalLink>
                 ))}
               </nav>
               <p className="max-rail:mt-8">
-                <Typography preset="regular" as="span">{footerColophon}</Typography>
+                <span className="font-serif italic">{footerColophon}</span>{" "}
                 <MilanTime place="footer" />
               </p>
             </div>

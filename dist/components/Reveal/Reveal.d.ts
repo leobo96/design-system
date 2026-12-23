@@ -9,11 +9,15 @@ export type RevealProps = {
     /** Target motion state (defaults to `"visible"`). */
     animate?: string;
     children: ReactNode;
+    /** Layout classes, anchor id and a11y hiding, passed to the element. */
+    className?: string;
+    id?: string;
+    "aria-hidden"?: boolean | "true";
 };
 /**
  * Generic motion wrapper: renders a `motion` element whose entrance is owned
  * by design-system. Honours `prefers-reduced-motion` and print (renders
  * static, no enter animation). Sites never import `motion` directly.
  */
-export declare function Reveal({ as, variants, initial, animate, children, }: RevealProps): import("react").JSX.Element;
+export declare function Reveal({ as, variants, initial, animate, children, ...rest }: RevealProps): import("react").JSX.Element;
 //# sourceMappingURL=Reveal.d.ts.map

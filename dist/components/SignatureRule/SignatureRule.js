@@ -2,7 +2,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { tv } from "tailwind-variants/lite";
 const rule = tv({
     slots: {
-        box: "grid h-size-3 w-size-28 flex-none",
+        box: "grid h-3 w-28 flex-none",
         line: "origin-left animate-rule-draw rounded-2 bg-vivid-once motion-reduce:animate-none print:animate-none",
     },
     variants: {
