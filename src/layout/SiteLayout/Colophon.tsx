@@ -22,7 +22,7 @@ const FOOTER_LOOK =
 const FOOTER_BODY = "py-16 max-rail:pt-28 max-rail:pb-32";
 
 const PAGE_GRID =
-  "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
+  "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-(--spacing-page-gap) px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
 
 export function Colophon({
   signature,

@@ -54,8 +54,8 @@ export function SiteLayout({
   handleNavigate,
 }: SiteLayoutProps) {
   const PAGE_GRID =
-    "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
-  const PAGE_GRID_TRANSITION = "transition-grid-columns duration-rail ease-out";
+    "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-(--spacing-page-gap) px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
+  const PAGE_GRID_TRANSITION = "transition-grid-columns duration-280 ease-out";
 
   const navigationProps: SiteHeaderProps = {
     activeId,
