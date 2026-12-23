@@ -12,7 +12,7 @@ export const RAIL_STORAGE_KEY = "leo-rail";
  */
 export function useRail(): { railExpanded: boolean; toggleRail: () => void } {
   const [railExpanded, setRailExpanded] = useState(true);
-  const hydratedRef = useRef(false);
+  const syncedRef = useRef(false);
 
   useEffect(() => {
     let stored: string | null = null;
@@ -24,11 +24,15 @@ export function useRail(): { railExpanded: boolean; toggleRail: () => void } {
     if (stored === "collapsed") {
       setRailExpanded(false);
     }
-    hydratedRef.current = true;
   }, []);
 
   useEffect(() => {
-    if (!hydratedRef.current) return;
+    // First run: the boot script already applied the stored state, and
+    // writing the initial "expanded" here would overwrite it.
+    if (!syncedRef.current) {
+      syncedRef.current = true;
+      return;
+    }
     document.documentElement.setAttribute(
       "data-rail",
       railExpanded ? "expanded" : "collapsed",

@@ -21,15 +21,16 @@
   --breakpoint-rail: 1025px;
 
   /* theme.css resets the font namespace, weights included. */
+  /* What SiteLayout and its children use beyond the core theme. */
+  --color-focus-ring-on-dark: var(--color-accent-on-dark);
+  --grid-template-columns-halves: 1fr 1fr;
+  --tracking-neg-50: -0.05em;
+  --tracking-neg-110: -0.11em;
+  --animation-delay-step-1: 40ms;
+
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-
-  /* Off-scale steps the rail toggle and signature rule need. */
-  --spacing-3: 3px;
-  --spacing-14: 14px;
-  --spacing-18: 18px;
-  --spacing-36: 36px;
 
   --color-scrollbar-thumb: color-mix(
     in oklch,
@@ -75,15 +76,6 @@
   --transition-property-rail-box: width, left;
   --transition-property-grid-columns: grid-template-columns;
 
-  --animate-rule-draw: rail-rule-draw 500ms var(--ease-out) 120ms both;
-  @keyframes rail-rule-draw {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
 }
 
 @media (min-width: 1025px) and (max-width: 1100px) {
@@ -93,4 +85,11 @@
 }
 html[data-rail="collapsed"] {
   --size-rail-width: var(--size-rail-width-collapsed);
+}
+
+@utility z-footer {
+  z-index: 60;
+}
+@utility animation-delay-* {
+  animation-delay: --value(--animation-delay-*);
 }

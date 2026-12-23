@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 // Typography roles for the site and the wiki. Every role maps to a single
-// `--text-<role>` token which carries font-size; `--text-<role>--leading`
+// `--text-<role>` token which carries font-size; `--text-<role>--line-height`
 // carries line-height. Tailwind's `text-<role>` utility applies both.
 //
 // Size buckets (all roles within a bucket share one leading value):

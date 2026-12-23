@@ -7,7 +7,6 @@ import { ExternalLink } from "../../components/ExternalLink/ExternalLink";
 import { MilanTime } from "../../components/MilanTime/MilanTime";
 import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
 import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
-import { Typography } from "../../components/Typography/Typography";
 import { Rail } from "../Rail/Rail";
 import type { Theme } from "./types";
 
@@ -88,7 +87,7 @@ export function Navigation({
             href="#home"
             onClick={() => onNavigate("home")}
           >
-            <span className="leading-(--text-sectionHeading--leading)">
+            <span className="leading-(--text-sectionHeading--line-height)">
               {signature.mark}
             </span>
             <span className="mt-8 rail-479:mt-4">
@@ -179,9 +178,7 @@ export function Navigation({
                     }
                     onClick={() => onNavigate(item.id)}
                   >
-                    <Typography preset="small" fontVariant="mono" as="span">
-                      {item.label}
-                    </Typography>
+                    <span>{item.label}</span>
                   </a>
                 ))}
             </nav>
