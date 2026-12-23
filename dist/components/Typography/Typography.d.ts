@@ -12,6 +12,19 @@ declare const typography: import("tailwind-variants/config").TVReturnType<{
     uppercase: {
         true: string;
     };
+    tone: {
+        primary: string;
+        secondary: string;
+        accent: string;
+        inherit: string;
+    };
+    weight: {
+        normal: string;
+        semibold: string;
+    };
+    spaced: {
+        true: string;
+    };
     role: {
         tiny: string;
         small: string;
@@ -31,6 +44,12 @@ export type TypographyProps<T extends ElementType = "p"> = {
     italic?: boolean;
     /** Render text in uppercase. Orthogonal to role and fontVariant. */
     uppercase?: boolean;
+    /** Ink. Default "primary"; "inherit" takes the wrapper's colour. */
+    tone?: "primary" | "secondary" | "accent" | "inherit";
+    /** Set only to override the element's own weight (headings are bold by default). */
+    weight?: "normal" | "semibold";
+    /** Wide tracking, for uppercase mono labels. */
+    spaced?: boolean;
     /** Render on a dark surface in light theme: overrides the role's colour to `text-text-on-dark`. */
     light?: boolean;
     /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */
@@ -42,6 +61,6 @@ export type TypographyProps<T extends ElementType = "p"> = {
  * uppercase; colour from the role's text-* utility. It takes no className and
  * no layout: wrap it in an element that carries the layout.
  */
-export declare function Typography<T extends ElementType = "p">({ preset, fontVariant, italic, uppercase, light, as, ...props }: TypographyProps<T>): import("react").JSX.Element;
+export declare function Typography<T extends ElementType = "p">({ preset, fontVariant, italic, uppercase, light, tone, weight, spaced, as, ...props }: TypographyProps<T>): import("react").JSX.Element;
 export {};
 //# sourceMappingURL=Typography.d.ts.map

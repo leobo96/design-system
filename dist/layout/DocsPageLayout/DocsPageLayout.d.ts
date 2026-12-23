@@ -28,5 +28,5 @@ export type DocsPageLayoutProps = {
     headings: Heading[];
     children: ReactNode;
 };
-export declare function DocsPageLayout({ lang, t, basePath, prevNext, sidebar, href, crumbs, type, guide, where, title, mono, updated, edit, editBase, tracked, headings, children, }: DocsPageLayoutProps): import("react").JSX.Element;
+export declare function DocsPageLayout({ lang, t, basePath, prevNext, sidebar, href, crumbs, type, guide, title, mono, updated, edit, editBase, tracked, headings, children, }: DocsPageLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=DocsPageLayout.d.ts.map

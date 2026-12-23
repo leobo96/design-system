@@ -33,8 +33,8 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-16">
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
-          <summary className="flex min-h-44 cursor-pointer items-center">
-            <Typography preset="regular" uppercase fontVariant="mono" as="span">
+          <summary className="min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary">
+            <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">
               {g.title}
             </Typography>
           </summary>

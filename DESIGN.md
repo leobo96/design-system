@@ -277,15 +277,21 @@ system mono family carries labels and annotation. Type roles are `--text-<role>`
 tokens in `theme.css` (size, line height, tracking, weight); a project maps a
 role to markup and never passes raw sizes.
 
-| Role | Font | Size | Weight | Note |
-|---|---|---|---|---|
-| `sectionHeading` | Serif | 30px (27px on phones) | 600 | Heading of a section |
-| `entryTitle` | Serif | 24px | 600 | Row title |
-| `noteTitle` | Serif | 20px | 400 | Notes in true italic |
-| `body` | Serif | 19px (18px on phones) | 400 | Line height 1.65 |
-| `intro`, `teaser` | Serif | 19px, 17px | 400 | Lead and index teasers |
-| `groupLabel`, `metaLabel` | Mono | 13px | 400 | Secondary ink, uppercase, wide tracking |
-| `caption` | Serif | 16px | 400 | Line height 1.4 |
+| Role | Size | Use |
+|---|---|---|
+| `tiny` | 12px | Smallest annotation; not for mono on desktop |
+| `small` | 13px | Mono labels, captions, meta |
+| `regular` | 14px | Mono identifiers, secondary rows |
+| `body` | 18-19px | Prose, lead, card and row titles |
+| `jobTitle` | 21-26px | Entry titles |
+| `sectionHeading` | 27-30px | Page and section headings |
+| `name` | 44-64px | The one display line |
+
+A role sets size and line height only. The rest is orthogonal props of
+`Typography`: `fontVariant` (serif, mono), `tone` (primary by default,
+secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
+`spaced` (wide tracking for uppercase mono labels) and `italic`. A label is
+`small` + mono + uppercase + spaced + secondary.
 
 - Headings use `text-wrap: balance`, prose `text-wrap: pretty`.
 - `font-synthesis: none`: no faux bold or italic.

@@ -44,13 +44,13 @@ export function Header({
 
   return (
     <>
-      <header className="h-[56px] sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
+      <header className="h-[56px] sticky top-0 z-40 flex items-center gap-24 max-phone:gap-8 border-b border-border-subtle bg-surface-page px-16">
         <a
           href={`${basePath()}/${lang}`}
           aria-label={`${siteName} — wiki home`}
           className="no-underline"
         >
-          <Typography preset="sectionHeading" fontVariant="serif" as="span">
+          <Typography preset="jobTitle" weight="semibold" fontVariant="serif" as="span">
             {siteName}<Ast />
           </Typography>
         </a>
@@ -68,20 +68,18 @@ export function Header({
             </a>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-12">
+        <div className="ml-auto flex items-center gap-12 max-phone:gap-4">
           <button
             type="button"
             onClick={() => document.dispatchEvent(new Event(OPEN_EVENT))}
-            className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12"
+            className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle bg-transparent px-12"
           >
             <Typography preset="small" fontVariant="mono" as="span">
               <span>{s.searchButton} </span>
-              <Typography preset="small" fontVariant="mono" as="kbd">{s.searchHint}</Typography>
+              <span className="max-phone:hidden"><Typography preset="small" fontVariant="mono" tone="secondary" as="kbd">{s.searchHint}</Typography></span>
             </Typography>
           </button>
-          <span className="hidden phone:inline">
-            <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
-          </span>
+          <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
           <a
             href={otherHref}
             hrefLang={otherLang}
@@ -93,14 +91,14 @@ export function Header({
           </a>
         </div>
       </header>
-      <div className="flex items-center gap-8 border-b border-border-subtle bg-surface-page px-16 phone:hidden">
-        <nav aria-label={s.primaryNav} className="flex min-w-0 items-center gap-4 overflow-x-auto">
+      <div className="flex flex-wrap items-center gap-x-8 border-b border-border-subtle bg-surface-page px-8 phone:hidden">
+        <nav aria-label={s.primaryNav} className="flex w-full min-w-0 flex-wrap items-center justify-between">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className={navLink(current(key))}
+              className={`${navLink(current(key))} max-phone:min-w-44 max-phone:justify-center max-phone:px-0`}
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}
@@ -108,7 +106,6 @@ export function Header({
             </a>
           ))}
         </nav>
-        <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
       </div>
     </>
   )

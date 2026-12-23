@@ -55,7 +55,6 @@ export function DocsPageLayout({
   crumbs,
   type,
   guide,
-  where,
   title,
   mono,
   updated,
@@ -84,12 +83,12 @@ export function DocsPageLayout({
           <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col gap-24 py-24">
+      <div className="flex min-w-0 flex-1 flex-col gap-24 max-phone:gap-12 py-24">
         <div className="flex items-center justify-between gap-16 wide:hidden">
           <button
             type="button"
             onClick={() => drawer.current?.showModal()}
-            className="min-h-44 rounded-2 border border-border-subtle px-12"
+            className="min-h-44 rounded-2 border border-border-subtle bg-transparent px-12"
           >
             <Typography preset="small" fontVariant="mono" as="span">
               {s.sections}
@@ -107,7 +106,7 @@ export function DocsPageLayout({
           <button
             type="button"
             onClick={() => drawer.current?.close()}
-            className="mb-16 min-h-44 rounded-2 border border-border-subtle px-12"
+            className="mb-16 min-h-44 rounded-2 border border-border-subtle bg-transparent px-12"
           >
             <Typography preset="small" fontVariant="mono" as="span">
               {s.closeSections}
@@ -117,11 +116,10 @@ export function DocsPageLayout({
         </dialog>
         <Breadcrumb label={s.breadcrumb} crumbs={resolvedCrumbs} />
         <header className="flex flex-col gap-12">
-          <p className="where">{where.map(([k, v]) => `${k}: ${v}`).join(' · ')}</p>
           <span className={`flex items-center gap-8`}>
             <Chip variant={guide ? 'guide' : 'default'}>{type}</Chip>
           </span>
-          <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
+          <Typography preset="sectionHeading" weight="semibold" as="h1" id="page-title" tabIndex={-1}>
             {title}
           </Typography>
         </header>

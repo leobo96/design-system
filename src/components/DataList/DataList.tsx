@@ -13,7 +13,7 @@ const dataList = tv({
   base: "flex flex-col",
   variants: {
     variant: {
-      default: "gap-8",
+      default: "gap-12",
       compact: "gap-4",
     },
   },
@@ -36,10 +36,10 @@ export function DataList({
     <ul className={dataList({ variant })}>
       {items.map((item, i) => (
         <li key={i} className="flex flex-col">
-          <Typography preset="small" as="span">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
             {item.label}
           </Typography>
-          <Typography preset="regular" as="span">
+          <Typography preset="body" as="span">
             {item.value}
           </Typography>
         </li>

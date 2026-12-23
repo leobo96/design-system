@@ -73,15 +73,15 @@ export function OnThisPage({
   if (variant === "dropdown")
     return (
       <details className="border border-border-subtle px-12">
-        <summary className="flex min-h-44 cursor-pointer items-center">
-          <Typography preset="regular" uppercase fontVariant="mono" as="span">{label}</Typography>
+        <summary className="min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary">
+          <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">{label}</Typography>
         </summary>
         {list}
       </details>
     );
   return (
     <nav aria-label={label} className="flex flex-col gap-8">
-      <Typography preset="regular" uppercase fontVariant="mono" as="p">{label}</Typography>
+      <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="p">{label}</Typography>
       {list}
     </nav>
   );
