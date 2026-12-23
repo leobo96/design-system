@@ -14,7 +14,7 @@ type IndexSectionProps = {
 export function IndexSection({ title, id, children }: IndexSectionProps) {
   return (
     <section className="flex flex-col gap-8">
-      <h2 id={id} className="m-0 scroll-mt-header font-normal uppercase tracking-120 text-text-secondary">
+      <h2 id={id} className="m-0 scroll-mt-header text-regular font-normal uppercase tracking-120 text-text-secondary">
         <Typography preset="regular" fontVariant="mono" tone="inherit" as="span">
           {title}
         </Typography>

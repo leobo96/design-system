@@ -33,7 +33,7 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-16">
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
-          <summary className="flex min-h-44 cursor-pointer items-center tracking-120 text-text-secondary">
+          <summary className="flex min-h-44 cursor-pointer items-center text-small tracking-120 text-text-secondary">
             <Typography preset="small" uppercase fontVariant="mono" tone="inherit" as="span">
               {g.title}
             </Typography>

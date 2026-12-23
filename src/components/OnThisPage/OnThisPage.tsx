@@ -75,7 +75,7 @@ export function OnThisPage({
   if (variant === "dropdown")
     return (
       <details className="border border-border-subtle px-12">
-        <summary className="flex min-h-44 cursor-pointer items-center tracking-120">
+        <summary className="flex min-h-44 cursor-pointer items-center text-small tracking-120">
           <Typography preset="small" uppercase fontVariant="mono" tone="secondary" as="span">{label}</Typography>
         </summary>
         {list}
@@ -83,7 +83,7 @@ export function OnThisPage({
     );
   return (
     <nav aria-label={label} className="flex flex-col gap-8">
-      <div className="tracking-120">
+      <div className="text-small tracking-120">
         <Typography preset="small" uppercase fontVariant="mono" tone="secondary" as="p">{label}</Typography>
       </div>
       {list}

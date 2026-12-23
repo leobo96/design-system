@@ -47,7 +47,7 @@ export function OnThisPage({ label, headings, variant, }) {
                     setActive(h.id);
                 }, className: link({ current: active === h.id }), children: _jsx(Typography, { preset: "regular", fontVariant: "inherit", tone: "inherit", as: "span", children: h.title }) }) }, h.id))) }));
     if (variant === "dropdown")
-        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "flex min-h-44 cursor-pointer items-center tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "span", children: label }) }), list] }));
-    return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx("div", { className: "tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "p", children: label }) }), list] }));
+        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "flex min-h-44 cursor-pointer items-center text-small tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "span", children: label }) }), list] }));
+    return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx("div", { className: "text-small tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "p", children: label }) }), list] }));
 }
 //# sourceMappingURL=OnThisPage.js.map
