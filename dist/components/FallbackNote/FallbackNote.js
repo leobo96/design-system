@@ -5,6 +5,6 @@ import { Typography } from "../Typography/Typography.js";
  * Used for translated-content fallbacks and similar notes.
  */
 export function FallbackNote({ text }) {
-    return (_jsx("div", { className: "border-l-2 border-accent-text-small px-12 py-8", children: _jsx(Typography, { preset: "small", children: text }) }));
+    return (_jsx("div", { className: "border-l-2 border-accent-text-small px-12 py-8", children: _jsx(Typography, { preset: "small", fontVariant: "mono", tone: "secondary", children: text }) }));
 }
 //# sourceMappingURL=FallbackNote.js.map

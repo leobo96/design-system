@@ -85,7 +85,13 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  /* Weights: the --font-* reset above drops Tailwind's own. */
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
   /* Spacing & layout */
+  --size-sidebar-width: 256px;
   --spacing-0: 0px;
   --spacing-1: 1px;
   --spacing-2: 2px;

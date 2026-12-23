@@ -1,7 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
 import { LinkList } from "../LinkList/LinkList.js";
 import { IndexSection } from "../IndexSection/IndexSection.js";
-export function GroupedLinkList({ groups, items, variant = "default", titlePreset, titleClassName = "phone:w-sidebar-width", descriptionClassName = "text-text-secondary", }) {
+export function GroupedLinkList({ groups, items, variant = "default", titlePreset, titleClassName = "phone:w-(--size-sidebar-width)", descriptionClassName = "text-text-secondary", }) {
     const apply = (item) => ({
         ...item,
         titlePreset: item.titlePreset ?? titlePreset,

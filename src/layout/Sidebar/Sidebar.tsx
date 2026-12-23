@@ -8,8 +8,8 @@ const link = tv({
   base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
   variants: {
     current: {
-      true: "border-accent-text-small",
-      false: "border-border-subtle",
+      true: "border-accent-text-small font-semibold text-accent-text-small",
+      false: "border-border-subtle text-text-primary",
     },
   },
 });
@@ -33,8 +33,8 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-16">
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
-          <summary className="flex min-h-44 cursor-pointer items-center">
-            <Typography preset="regular" uppercase fontVariant="mono" as="span">
+          <summary className="flex min-h-44 cursor-pointer items-center tracking-120 text-text-secondary">
+            <Typography preset="small" uppercase fontVariant="mono" tone="inherit" as="span">
               {g.title}
             </Typography>
           </summary>
@@ -48,7 +48,7 @@ export function Sidebar({
                     aria-current={on ? "page" : undefined}
                     className={link({ current: on })}
                   >
-                    <Typography preset="regular" fontVariant={i.mono ? "mono" : "inherit"} as="span">
+                    <Typography preset="regular" fontVariant={i.mono ? "mono" : "inherit"} tone="inherit" as="span">
                       {i.label}
                     </Typography>
                   </a>

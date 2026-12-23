@@ -9,7 +9,7 @@ import { Button } from "../Button/Button.js";
  */
 export function InstallCommand({ command, copiedLabel = "copied", copyLabel = "copy", }) {
     const [copied, setCopied] = useState(false);
-    return (_jsxs("div", { className: "flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12", children: [_jsx(Typography, { preset: "small", as: "span", "aria-hidden": "true", children: "$" }), _jsx("span", { className: "whitespace-nowrap", children: _jsx(Typography, { preset: "regular", fontVariant: "mono", as: "code", "aria-hidden": "true", children: command }) }), _jsx("div", { className: "ml-auto shrink-0", children: _jsx(Button, { "aria-live": "polite", onClick: async () => {
+    return (_jsxs("div", { className: "flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12", children: [_jsx(Typography, { preset: "small", fontVariant: "mono", tone: "secondary", as: "span", "aria-hidden": "true", children: "$" }), _jsx("span", { className: "whitespace-nowrap", children: _jsx(Typography, { preset: "regular", fontVariant: "mono", as: "code", children: command }) }), _jsx("div", { className: "ml-auto shrink-0", children: _jsx(Button, { "aria-live": "polite", onClick: async () => {
                         try {
                             await navigator.clipboard.writeText(command);
                             setCopied(true);

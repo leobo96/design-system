@@ -36,10 +36,10 @@ export function DataList({
     <ul className={dataList({ variant })}>
       {items.map((item, i) => (
         <li key={i}>
-          <Typography preset="small" as="span">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
             {item.label}
           </Typography>
-          <Typography preset="jobTitle" as="span">
+          <Typography preset="body" tone="secondary" as="span">
             {item.value}
           </Typography>
         </li>

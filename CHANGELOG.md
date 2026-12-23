@@ -1,4 +1,11 @@
 # Changelog
+## Unreleased (wiki components)
+
+- `Typography` takes `tone` (`primary` by default, `secondary`, `inherit`), so links and chips keep their own colour.
+- Wiki components get back their pre-refactor colour, font and case: Chip, Breadcrumb, Sidebar, OnThisPage, PrevNext, Header, Footer, PageFoot, Palette, DataList, FallbackNote, IndexSection, LinkList.
+- `InstallCommand` no longer hides the command from screen readers.
+- `LinkList` title column width works again (`--size-sidebar-width`, now in `theme.css` with the font weights).
+
 ## Unreleased
 
 - Fixed: line heights use `--text-<role>--line-height`, so they now apply; `useRail` no longer writes "expanded" over a stored collapse on load; the toggle sizes and rule animation are in `theme.css`.

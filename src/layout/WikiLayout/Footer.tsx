@@ -17,17 +17,17 @@ export type FooterProps = {
 export function Footer({ lang, t, Ast, siteName, sourceUrl }: FooterProps) {
   const s = t(lang)
   return (
-    <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24">
-      <Typography preset="small" fontVariant="mono" as="span">
+    <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24 text-text-secondary">
+      <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
         {siteName}<Ast /> — {s.by}
       </Typography>
-      <Typography preset="body" fontVariant="mono" as="span">
-        <a href={sourceUrl} target="_blank" rel="noreferrer">
+      <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
+        <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-accent-text-small">
           source
         </a>{' '}
         · MIT
       </Typography>
-      <Typography preset="small" fontVariant="mono" as="span">{s.container}</Typography>
+      <Typography preset="small" fontVariant="mono" tone="inherit" as="span">{s.container}</Typography>
     </footer>
   )
 }

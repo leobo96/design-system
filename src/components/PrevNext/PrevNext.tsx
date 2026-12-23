@@ -27,11 +27,11 @@ export function PrevNext({
       className="flex flex-wrap justify-between gap-16 border-t border-border-subtle pt-24"
     >
       {prev ? (
-        <a href={prev.href} rel="prev" className="flex min-h-44 flex-col no-underline">
-          <Typography preset="small" as="span">
+        <a href={prev.href} rel="prev" className="flex min-h-44 flex-col text-accent-text-small no-underline">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
             ← {previousText}
           </Typography>
-          <Typography preset={prev.mono ? "body" : "regular"} fontVariant={prev.mono ? "mono" : "inherit"} as="span">
+          <Typography preset="regular" fontVariant={prev.mono ? "mono" : "inherit"} tone="inherit" as="span">
             {prev.label}
           </Typography>
         </a>
@@ -42,12 +42,12 @@ export function PrevNext({
         <a
           href={next.href}
           rel="next"
-          className="flex min-h-44 flex-col items-end text-right no-underline"
+          className="flex min-h-44 flex-col items-end text-right text-accent-text-small no-underline"
         >
-          <Typography preset="small" as="span">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
             {nextText} →
           </Typography>
-          <Typography preset={next.mono ? "body" : "regular"} fontVariant={next.mono ? "mono" : "inherit"} as="span">
+          <Typography preset="regular" fontVariant={next.mono ? "mono" : "inherit"} tone="inherit" as="span">
             {next.label}
           </Typography>
         </a>

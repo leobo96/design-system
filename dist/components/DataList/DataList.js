@@ -17,6 +17,6 @@ const dataList = tv({
  * Use `variant="compact"` for tighter spacing.
  */
 export function DataList({ items, variant = "default", }) {
-    return (_jsx("ul", { className: dataList({ variant }), children: items.map((item, i) => (_jsxs("li", { children: [_jsx(Typography, { preset: "small", as: "span", children: item.label }), _jsx(Typography, { preset: "jobTitle", as: "span", children: item.value })] }, i))) }));
+    return (_jsx("ul", { className: dataList({ variant }), children: items.map((item, i) => (_jsxs("li", { children: [_jsx(Typography, { preset: "small", fontVariant: "mono", tone: "secondary", as: "span", children: item.label }), _jsx(Typography, { preset: "body", tone: "secondary", as: "span", children: item.value })] }, i))) }));
 }
 //# sourceMappingURL=DataList.js.map

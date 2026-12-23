@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../../components/Typography/Typography.js";
 const link = tv({
-    base: "flex min-h-44 items-center border-l-2 px-12 text-16 no-underline",
+    base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
     variants: {
         current: {
             true: "border-accent-text-small text-accent-text-small",
@@ -45,9 +45,9 @@ export function OnThisPage({ label, headings, variant, }) {
     const list = (_jsx("ul", { className: "flex flex-col", children: headings.map((h) => (_jsx("li", { children: _jsx("a", { href: `#${h.id}`, "aria-current": active === h.id ? "location" : undefined, onClick: () => {
                     lockUntil.current = Date.now() + 1000;
                     setActive(h.id);
-                }, className: link({ current: active === h.id }), children: h.title }) }, h.id))) }));
+                }, className: link({ current: active === h.id }), children: _jsx(Typography, { preset: "regular", fontVariant: "inherit", tone: "inherit", as: "span", children: h.title }) }) }, h.id))) }));
     if (variant === "dropdown")
-        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "flex min-h-44 cursor-pointer items-center", children: _jsx(Typography, { preset: "regular", uppercase: true, fontVariant: "mono", as: "span", children: label }) }), list] }));
-    return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx(Typography, { preset: "regular", uppercase: true, fontVariant: "mono", as: "p", children: label }), list] }));
+        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "flex min-h-44 cursor-pointer items-center tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "span", children: label }) }), list] }));
+    return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx("div", { className: "tracking-120", children: _jsx(Typography, { preset: "small", uppercase: true, fontVariant: "mono", tone: "secondary", as: "p", children: label }) }), list] }));
 }
 //# sourceMappingURL=OnThisPage.js.map

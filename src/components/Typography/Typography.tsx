@@ -16,10 +16,10 @@
 // Font family is orthogonal: fontVariant prop (serif / mono / inherit).
 // Style modifiers are orthogonal: italic prop, uppercase prop.
 // The only override is `light`: text on a dark surface in light theme.
-// Color is carried by the role's text-* utility (text-text-primary,
-// text-text-secondary, etc.); layout classes stay on the wrapper.
+// Color comes from the tone prop (inherit leaves it to the wrapper);
+// layout classes stay on the wrapper.
 
-import { cx, tv, type VariantProps } from "tailwind-variants/lite";
+import { tv, type VariantProps } from "tailwind-variants/lite";
 import type { ComponentPropsWithRef, ElementType } from "react";
 
 const LABEL_CURRENT =
@@ -46,15 +46,21 @@ const typography = tv({
     },
     role: {
       // Size buckets
-      tiny: "text-tiny text-text-primary",
-      small: "text-small text-text-primary",
-      regular: "text-regular text-text-primary",
+      tiny: "text-tiny",
+      small: "text-small",
+      regular: "text-regular",
 
       // Fluid / clamped sizes
-      body: "text-body text-text-primary",
-      jobTitle: "text-jobTitle text-text-primary",
-      sectionHeading: "text-sectionHeading text-text-primary",
-      name: "text-name text-text-primary",
+      body: "text-body",
+      jobTitle: "text-jobTitle",
+      sectionHeading: "text-sectionHeading",
+      name: "text-name",
+    },
+    tone: {
+      primary: "text-text-primary",
+      secondary: "text-text-secondary",
+      inherit: "",
+      onDark: "text-text-on-dark",
     },
   },
   compoundVariants: [
@@ -65,9 +71,6 @@ const typography = tv({
 
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
 
-/** The role's classes, used internally by the Typography component. Not exported: consumers render `<Typography preset="role">` instead of applying role classes to a plain element. */
-const typeRole = (role: Role) => typography({ role });
-
 export type TypographyProps<T extends ElementType = "p"> = {
   preset: Role;
   /** Font family: serif (default), mono, or inherit. */
@@ -76,7 +79,9 @@ export type TypographyProps<T extends ElementType = "p"> = {
   italic?: boolean;
   /** Render text in uppercase. Orthogonal to role and fontVariant. */
   uppercase?: boolean;
-  /** Render on a dark surface in light theme: overrides the role's colour to `text-text-on-dark`. */
+  /** Text colour: primary (default), secondary, or inherit from the wrapper (links, chips). */
+  tone?: "primary" | "secondary" | "inherit";
+  /** Render on a dark surface in light theme: overrides `tone` with `text-text-on-dark`. */
   light?: boolean;
   /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */
   as?: T;
@@ -94,6 +99,7 @@ export function Typography<T extends ElementType = "p">({
   italic = false,
   uppercase = false,
   light = false,
+  tone = "primary",
   as,
   ...props
 }: TypographyProps<T>) {
@@ -101,10 +107,13 @@ export function Typography<T extends ElementType = "p">({
   return (
     <Tag
       {...props}
-      className={cx(
-        typography({ fontVariant, italic, uppercase, role: preset }),
-        light && "text-text-on-dark",
-      )}
+      className={typography({
+        fontVariant,
+        italic,
+        uppercase,
+        role: preset,
+        tone: light ? "onDark" : tone,
+      })}
     />
   );
 }

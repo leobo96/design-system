@@ -20,7 +20,6 @@
   --breakpoint-phone: 641px;
   --breakpoint-rail: 1025px;
 
-  /* theme.css resets the font namespace, weights included. */
   /* What SiteLayout and its children use beyond the core theme. */
   --color-focus-ring-on-dark: var(--color-accent-on-dark);
   --grid-template-columns-halves: 1fr 1fr;
@@ -28,9 +27,6 @@
   --tracking-neg-110: -0.11em;
   --animation-delay-step-1: 40ms;
 
-  --font-weight-normal: 400;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
 
   --color-scrollbar-thumb: color-mix(
     in oklch,

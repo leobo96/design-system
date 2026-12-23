@@ -93,7 +93,7 @@ export function Palette({
           aria-label={s.paletteLabel}
           placeholder={s.palettePlaceholder}
           value={q}
-          className="min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary"
+          className="min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-regular text-text-primary"
           onChange={(e) => {
             setQ(e.target.value)
             setActive(0)
@@ -119,10 +119,10 @@ export function Palette({
                 href={href(h)}
                 className={`flex min-h-44 items-baseline justify-between gap-16 px-8 py-8 no-underline ${i === active ? 'bg-surface-card' : ''}`}
               >
-                <Typography preset="body" fontVariant="mono" as="span">
+                <Typography preset="regular" fontVariant="mono" as="span">
                   {h.type === 'plugin' ? h.title : h.name}
                 </Typography>
-                <Typography preset="small" fontVariant="mono" as="span">
+                <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
                   {h.type}
                   {h.plugin && h.type === 'skill' ? ` · ${h.plugin}` : ''}
                 </Typography>
@@ -132,10 +132,10 @@ export function Palette({
         </ul>
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
-            <Typography preset="small" fontVariant="mono" as="p">
+            <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
               {s.paletteEmpty}: "{q}"
             </Typography>
-            <Typography preset="small" fontVariant="mono" as="p">
+            <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
               {s.paletteSuggest}
             </Typography>
             <div className="flex flex-wrap gap-8">
@@ -154,7 +154,7 @@ export function Palette({
             </div>
           </div>
         ) : null}
-        <Typography preset="small" fontVariant="mono" as="p">
+        <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
           {s.paletteHelp}
         </Typography>
       </div>

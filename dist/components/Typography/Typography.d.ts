@@ -21,6 +21,12 @@ declare const typography: import("tailwind-variants/config").TVReturnType<{
         sectionHeading: string;
         name: string;
     };
+    tone: {
+        primary: string;
+        secondary: string;
+        inherit: string;
+        onDark: string;
+    };
 }, undefined, undefined, undefined, undefined, undefined>;
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
 export type TypographyProps<T extends ElementType = "p"> = {
@@ -31,7 +37,9 @@ export type TypographyProps<T extends ElementType = "p"> = {
     italic?: boolean;
     /** Render text in uppercase. Orthogonal to role and fontVariant. */
     uppercase?: boolean;
-    /** Render on a dark surface in light theme: overrides the role's colour to `text-text-on-dark`. */
+    /** Text colour: primary (default), secondary, or inherit from the wrapper (links, chips). */
+    tone?: "primary" | "secondary" | "inherit";
+    /** Render on a dark surface in light theme: overrides `tone` with `text-text-on-dark`. */
     light?: boolean;
     /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */
     as?: T;
@@ -42,6 +50,6 @@ export type TypographyProps<T extends ElementType = "p"> = {
  * uppercase; colour from the role's text-* utility. It takes no className and
  * no layout: wrap it in an element that carries the layout.
  */
-export declare function Typography<T extends ElementType = "p">({ preset, fontVariant, italic, uppercase, light, as, ...props }: TypographyProps<T>): import("react").JSX.Element;
+export declare function Typography<T extends ElementType = "p">({ preset, fontVariant, italic, uppercase, light, tone, as, ...props }: TypographyProps<T>): import("react").JSX.Element;
 export {};
 //# sourceMappingURL=Typography.d.ts.map

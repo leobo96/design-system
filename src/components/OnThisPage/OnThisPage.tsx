@@ -5,7 +5,7 @@ import { Typography } from "../../components/Typography/Typography";
 export type Heading = { id: string; title: string };
 
 const link = tv({
-  base: "flex min-h-44 items-center border-l-2 px-12 text-16 no-underline",
+  base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
   variants: {
     current: {
       true: "border-accent-text-small text-accent-text-small",
@@ -64,7 +64,9 @@ export function OnThisPage({
             }}
             className={link({ current: active === h.id })}
           >
-            {h.title}
+            <Typography preset="regular" fontVariant="inherit" tone="inherit" as="span">
+              {h.title}
+            </Typography>
           </a>
         </li>
       ))}
@@ -73,15 +75,17 @@ export function OnThisPage({
   if (variant === "dropdown")
     return (
       <details className="border border-border-subtle px-12">
-        <summary className="flex min-h-44 cursor-pointer items-center">
-          <Typography preset="regular" uppercase fontVariant="mono" as="span">{label}</Typography>
+        <summary className="flex min-h-44 cursor-pointer items-center tracking-120">
+          <Typography preset="small" uppercase fontVariant="mono" tone="secondary" as="span">{label}</Typography>
         </summary>
         {list}
       </details>
     );
   return (
     <nav aria-label={label} className="flex flex-col gap-8">
-      <Typography preset="regular" uppercase fontVariant="mono" as="p">{label}</Typography>
+      <div className="tracking-120">
+        <Typography preset="small" uppercase fontVariant="mono" tone="secondary" as="p">{label}</Typography>
+      </div>
       {list}
     </nav>
   );

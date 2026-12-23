@@ -32,12 +32,12 @@ const linkAnchor = tv({
     },
 });
 const linkTitle = tv({
-    base: "shrink-0",
+    base: "shrink-0 break-words",
     variants: {
         variant: {
-            default: "font-mono phone:w-sidebar-width",
-            card: "font-mono phone:w-sidebar-width",
-            tight: "",
+            default: "font-mono phone:w-(--size-sidebar-width)",
+            card: "font-mono phone:w-(--size-sidebar-width)",
+            tight: "font-mono",
         },
     },
 });
@@ -69,6 +69,6 @@ const linkMeta = tv({
  * or `tight` (gap-2).
  */
 export function LinkList({ items, variant = "default", }) {
-    return (_jsx("ul", { className: linkList({ variant }), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: item.titlePreset ? (_jsx(Typography, { preset: item.titlePreset, as: "span", children: item.label })) : (item.label) }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: linkMeta({ variant }), children: _jsx(Typography, { preset: item.metaPreset ?? "small", fontVariant: "mono", as: "span", children: item.meta }) })) : null] }) }, item.href))) }));
+    return (_jsx("ul", { className: linkList({ variant }), children: items.map((item) => (_jsx("li", { className: linkItem({ variant }), children: _jsxs("a", { href: item.href, className: cx(linkAnchor({ variant }), item.aClassName), children: [_jsx("span", { className: cx(linkTitle({ variant }), item.titleClassName), children: _jsx(Typography, { preset: item.titlePreset ?? "regular", fontVariant: item.titlePreset ? "serif" : "mono", tone: "inherit", as: "span", children: item.label }) }), item.description ? (_jsx("span", { className: cx(linkDescription({ variant }), item.descriptionClassName), children: item.description })) : null, item.meta ? (_jsx("span", { className: linkMeta({ variant }), children: _jsx(Typography, { preset: item.metaPreset ?? "small", fontVariant: "mono", tone: "inherit", as: "span", children: item.meta }) })) : null] }) }, item.href))) }));
 }
 //# sourceMappingURL=LinkList.js.map

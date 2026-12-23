@@ -56,12 +56,12 @@ const linkAnchor = tv({
 });
 
 const linkTitle = tv({
-  base: "shrink-0",
+  base: "shrink-0 break-words",
   variants: {
     variant: {
-      default: "font-mono phone:w-sidebar-width",
-      card: "font-mono phone:w-sidebar-width",
-      tight: "",
+      default: "font-mono phone:w-(--size-sidebar-width)",
+      card: "font-mono phone:w-(--size-sidebar-width)",
+      tight: "font-mono",
     },
   },
 });
@@ -111,13 +111,14 @@ export function LinkList({
             className={cx(linkAnchor({ variant }), item.aClassName)}
           >
             <span className={cx(linkTitle({ variant }), item.titleClassName)}>
-              {item.titlePreset ? (
-                <Typography preset={item.titlePreset} as="span">
-                  {item.label}
-                </Typography>
-              ) : (
-                item.label
-              )}
+              <Typography
+                preset={item.titlePreset ?? "regular"}
+                fontVariant={item.titlePreset ? "serif" : "mono"}
+                tone="inherit"
+                as="span"
+              >
+                {item.label}
+              </Typography>
             </span>
             {item.description ? (
               <span
@@ -131,7 +132,7 @@ export function LinkList({
             ) : null}
             {item.meta ? (
               <span className={linkMeta({ variant })}>
-                <Typography preset={item.metaPreset ?? "small"} fontVariant="mono" as="span">
+                <Typography preset={item.metaPreset ?? "small"} fontVariant="mono" tone="inherit" as="span">
                   {item.meta}
                 </Typography>
               </span>

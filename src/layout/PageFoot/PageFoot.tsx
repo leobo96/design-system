@@ -4,6 +4,7 @@
 import { ExternalLink } from '../../components/ExternalLink/ExternalLink'
 import { Icon } from '../../components/Icon/Icon'
 import { PageFooter } from '../../components/PageFooter/PageFooter'
+import { Typography } from '../../components/Typography/Typography'
 
 export type PageFootProps<T extends string = string> = {
   lang: T
@@ -17,11 +18,15 @@ export function PageFoot<T extends string = string>({ lang, t, updated, editHref
   const s = t(lang)
   return (
     <PageFooter>
-      <span>{tracked ? (updated ? `${s.lastUpdated}: ${updated}` : s.notTracked) : null}</span>
+      <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
+        {tracked ? (updated ? `${s.lastUpdated}: ${updated}` : s.notTracked) : null}
+      </Typography>
       {editHref ? (
         <span className="inline-flex min-h-44 items-center">
-          <ExternalLink href={editHref}>
-            {s.editPage} ↗ <Icon id="external" />
+          <ExternalLink href={editHref} className="text-accent-text-small">
+            <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
+              {s.editPage} ↗ <Icon id="external" />
+            </Typography>
           </ExternalLink>
         </span>
       ) : null}

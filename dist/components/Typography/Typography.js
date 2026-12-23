@@ -17,9 +17,9 @@ import { jsx as _jsx } from "react/jsx-runtime";
 // Font family is orthogonal: fontVariant prop (serif / mono / inherit).
 // Style modifiers are orthogonal: italic prop, uppercase prop.
 // The only override is `light`: text on a dark surface in light theme.
-// Color is carried by the role's text-* utility (text-text-primary,
-// text-text-secondary, etc.); layout classes stay on the wrapper.
-import { cx, tv } from "tailwind-variants/lite";
+// Color comes from the tone prop (inherit leaves it to the wrapper);
+// layout classes stay on the wrapper.
+import { tv } from "tailwind-variants/lite";
 const LABEL_CURRENT = "text-text-primary child-span:underline child-span:decoration-accent-primary child-span:underline-thickness-current child-span:underline-offset-current";
 const LABEL_HOVER = "text-text-secondary hover:text-accent-text-small hover:child-span:underline hover:child-span:decoration-accent-primary hover:child-span:underline-thickness-hairline hover:child-span:underline-offset-link";
 const RAIL_LINK_TEXT = "rail-640:whitespace-nowrap rail-compact:whitespace-nowrap";
@@ -38,14 +38,20 @@ const typography = tv({
         },
         role: {
             // Size buckets
-            tiny: "text-tiny text-text-primary",
-            small: "text-small text-text-primary",
-            regular: "text-regular text-text-primary",
+            tiny: "text-tiny",
+            small: "text-small",
+            regular: "text-regular",
             // Fluid / clamped sizes
-            body: "text-body text-text-primary",
-            jobTitle: "text-jobTitle text-text-primary",
-            sectionHeading: "text-sectionHeading text-text-primary",
-            name: "text-name text-text-primary",
+            body: "text-body",
+            jobTitle: "text-jobTitle",
+            sectionHeading: "text-sectionHeading",
+            name: "text-name",
+        },
+        tone: {
+            primary: "text-text-primary",
+            secondary: "text-text-secondary",
+            inherit: "",
+            onDark: "text-text-on-dark",
         },
     },
     compoundVariants: [
@@ -53,16 +59,20 @@ const typography = tv({
         { uppercase: true, class: "uppercase" },
     ],
 });
-/** The role's classes, used internally by the Typography component. Not exported: consumers render `<Typography preset="role">` instead of applying role classes to a plain element. */
-const typeRole = (role) => typography({ role });
 /**
  * Every textual element without a box of its own renders here: the role carries
  * size and line-height. Font-family comes from fontVariant; style from italic/
  * uppercase; colour from the role's text-* utility. It takes no className and
  * no layout: wrap it in an element that carries the layout.
  */
-export function Typography({ preset, fontVariant = "serif", italic = false, uppercase = false, light = false, as, ...props }) {
+export function Typography({ preset, fontVariant = "serif", italic = false, uppercase = false, light = false, tone = "primary", as, ...props }) {
     const Tag = as ?? "p";
-    return (_jsx(Tag, { ...props, className: cx(typography({ fontVariant, italic, uppercase, role: preset }), light && "text-text-on-dark") }));
+    return (_jsx(Tag, { ...props, className: typography({
+            fontVariant,
+            italic,
+            uppercase,
+            role: preset,
+            tone: light ? "onDark" : tone,
+        }) }));
 }
 //# sourceMappingURL=Typography.js.map
