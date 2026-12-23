@@ -1,6 +1,8 @@
 # Changelog
 ## Unreleased
 
+- `InstallCommand` no longer hides the command from screen readers.
+
 - Fixed: `theme.css` has its base layer again (page background, body type, links, lists, focus, print). It was dropped by 54bacc1.
 - Fixed: restored the `phone` breakpoint, the font weights, `clip-hidden`/`clip-none` and `max-w-measure`, which components use.
 - Fixed: the focused skip link sits above the header; the current header and sidebar links are marked; on phones the theme toggle stays in view; search inputs are 19px.
