@@ -30,11 +30,11 @@ type Story = StoryObj<typeof Typography>
 
 export const AllComponents: Story = {
   render: () => (
-    <div className="mx-auto max-w-1000 p-40 font-serif">
-      <h1 className="mb-32 text-size-3xl font-semibold tracking-tighter">
-        Marginalia Design System — Component Library
+    <div className="mx-auto max-w-size-page-width p-40 font-serif">
+      <h1 className="mb-32 font-semibold">
+        <Typography preset="sectionHeading" as="span">Marginalia Design System — Component Library</Typography>
       </h1>
-      <p className="mb-48 text-size-xl text-text-secondary">
+      <p className="mb-48 text-text-secondary">
         One theme for all; a project adds only its own extensions. Shared Tailwind v4 theme,
         DESIGN.md and React component library consumed by <em>leobo96.github.io</em> and the
         <em>96-toolkit</em> wiki.
@@ -51,34 +51,34 @@ export const AllComponents: Story = {
             <Typography preset="body" as="p">body — Newsreader serif, 19px</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="intro" as="p">intro — secondary color</Typography>
+            <Typography preset="body" as="p">intro — secondary color</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="teaser" as="p">teaser — secondary color</Typography>
+            <Typography preset="body" as="p">teaser — secondary color</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="entryTitle" as="span">entryTitle</Typography>
+            <Typography preset="sectionHeading" as="span">entryTitle</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="entryTitleCompact" as="span">entryTitleCompact</Typography>
+            <Typography preset="jobTitle" as="span">entryTitleCompact</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="noteTitle" as="span">noteTitle</Typography>
+            <Typography preset="jobTitle" italic as="span">noteTitle</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="groupLabel" as="span">groupLabel</Typography>
+            <Typography preset="regular" uppercase as="span">groupLabel</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="metaLabel" as="span">metaLabel</Typography>
+            <Typography preset="small" uppercase as="span">metaLabel</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="caption" as="p">caption</Typography>
+            <Typography preset="small" as="p">caption</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="controlLabel" as="span">controlLabel</Typography>
+            <Typography preset="small" as="span">controlLabel</Typography>
           </div>
           <div className="p-16 border border-border-subtle rounded-2">
-            <Typography preset="colophon" as="p">colophon</Typography>
+            <Typography preset="body" italic as="p">colophon</Typography>
           </div>
         </div>
       </Section>
@@ -86,7 +86,7 @@ export const AllComponents: Story = {
       {/* Layout */}
       <Section id="layout" heading="Layout & Structure">
         <span className="block mb-16">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Section
           </Typography>
         </span>
@@ -94,7 +94,7 @@ export const AllComponents: Story = {
           <p>This is a shared Section component with a hairline rule, padded body, and heading anchor.</p>
         </Section>
         <span className="block mt-32 mb-16">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             SectionGroup
           </Typography>
         </span>
@@ -102,7 +102,7 @@ export const AllComponents: Story = {
           <Typography preset="body" as="p">This is a SectionGroup with a labeled heading and children.</Typography>
         </SectionGroup>
         <span className="block mb-16">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             PageFooter
           </Typography>
         </span>
@@ -118,7 +118,7 @@ export const AllComponents: Story = {
       {/* Components */}
       <Section id="components" heading="UI Components">
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             ExternalLink &amp; Icon
           </Typography>
         </span>
@@ -129,7 +129,7 @@ export const AllComponents: Story = {
         </div>
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Button &amp; Chip
           </Typography>
         </span>
@@ -140,7 +140,7 @@ export const AllComponents: Story = {
         </div>
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             CodeBlock &amp; SignatureRule
           </Typography>
         </span>
@@ -148,21 +148,21 @@ export const AllComponents: Story = {
         <SignatureRule />
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             MilanTime
           </Typography>
         </span>
         <MilanTime place="rail" />
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             SkipLink
           </Typography>
         </span>
         <SkipLink to="main">Skip to main content</SkipLink>
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             InstallCommand &amp; FallbackNote
           </Typography>
         </span>
@@ -172,7 +172,7 @@ export const AllComponents: Story = {
         </div>
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             ThemeToggle
           </Typography>
         </span>
@@ -187,7 +187,7 @@ export const AllComponents: Story = {
       {/* Lists */}
       <Section id="lists" heading="List Components">
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             LinkList (default)
           </Typography>
         </span>
@@ -200,7 +200,7 @@ export const AllComponents: Story = {
         />
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             LinkList (card variant)
           </Typography>
         </span>
@@ -213,7 +213,7 @@ export const AllComponents: Story = {
         />
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             LinkList (tight variant)
           </Typography>
         </span>
@@ -226,7 +226,7 @@ export const AllComponents: Story = {
         />
 
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             DataList
           </Typography>
         </span>
@@ -243,7 +243,7 @@ export const AllComponents: Story = {
       {/* LinkRow */}
       <Section id="linkrow" heading="LinkRow">
         <span className="block mb-32">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Default
           </Typography>
         </span>
@@ -254,7 +254,7 @@ export const AllComponents: Story = {
           meta="QA · 3 skills"
         />
         <span className="block mb-24">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Card style
           </Typography>
         </span>
@@ -263,12 +263,11 @@ export const AllComponents: Story = {
           title="Guard Plugin"
           description="Guard hooks and lint rules"
           meta="QA · 5 skills"
-          titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
+          titlePreset="labelMuted"
           descriptionClassName="text-text-secondary"
-          metaClassName="font-mono text-13 text-text-secondary"
         />
         <span className="block mb-24">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Without Description
           </Typography>
         </span>
@@ -278,7 +277,7 @@ export const AllComponents: Story = {
           meta="QA · 5 skills"
         />
         <span className="block mb-24">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Without Meta
           </Typography>
         </span>
@@ -288,7 +287,7 @@ export const AllComponents: Story = {
           meta="QA · 5 skills"
         />
         <span className="block mb-24">
-          <Typography preset="groupLabel" as="span">
+          <Typography preset="regular" uppercase as="span">
             Without Phone Layout
           </Typography>
         </span>

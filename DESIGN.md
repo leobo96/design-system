@@ -22,9 +22,10 @@ colors:
     state-error: "oklch(0.5 0.2 30)"            # red
     state-success: "oklch(0.5 0.15 140)"        # green
     border-subtle: "oklch(0.174 0.013 300.3 / 0.16)"   # hairlines read
+    focus-ring: "oklch(0.578 0.125 246.6)"             # Blu Mediterraneo #2F7FBF
     border-on-dark: "oklch(0.854 0.017 79.3 / 0.24)"
-    toggle-track: "oklch(0.554 0.018 67.4)"        # #7A7168, neutral
-    toggle-track-on: "oklch(0.43 0.014 67)"        # neutral warm grey, one step darker
+    toggle-track: "var(--color-text-secondary)"        # Bruno scuro #52463F
+    toggle-track-on: "var(--color-accent-primary)"  # Blu Mediterraneo #2F7FBF
     toggle-knob-on: "oklch(0.675 0.102 208.5)"     # Turchese Vivo #35A8B8
   dark:
     surface-page: "oklch(0.287 0.011 319.5)"       # Carbone #2D292E
@@ -40,8 +41,9 @@ colors:
     state-error: "oklch(0.6 0.2 30)"              # brighter red on dark
     state-success: "oklch(0.6 0.15 140)"          # brighter green on dark
     border-subtle: "oklch(0.854 0.017 79.3 / 0.24)"
-    toggle-track: "oklch(0.52 0.012 72)"           # neutral, edge survives on Carbone
-    toggle-track-on: "oklch(0.52 0.012 72)"        # track stays neutral when on
+    focus-ring: "oklch(0.675 0.102 208.5)"           # Turchese Vivo #35A8B8
+    toggle-track: "var(--color-text-secondary)"           # Bruno scuro, dark
+    toggle-track-on: "var(--color-accent-primary)"    # Turchese Vivo, dark
     # Inherited unchanged from light (not redeclared in dark CSS):
     # accent-on-dark, border-on-dark, toggle-knob-on, focus-ring-on-dark.
 typography:
@@ -54,6 +56,7 @@ typography:
 spacing:
   section-y: 72px
   space-0: 0px
+  space-1: 1px
   space-2: 2px
   space-4: 4px
   space-8: 8px
@@ -85,147 +88,59 @@ size:
   size-44: 44px
   size-48: 48px
   size-56: 56px
+  size-sidebar-width: 256px
+  size-toc-width: 192px
+  size-page-width: 1152px
 scales:
   text:
-    12: "12px"
-    13: "13px"
-    14: "14px"
-    15: "15px"
-    16: "16px"
-    17: "17px"
-    19: "19px"
-    20: "20px"
-    24: "24px"
-    28: "28px"
   text-role:
-    underline-offset-link: "var(--spacing-4)"
-    underline-offset-current: "var(--spacing-4)"
-    sectionHeading: "30px"
-    sectionHeading--line-height: "1.2"
-    sectionHeading--letter-spacing: "-0.01em"
-    sectionHeading--font-weight: "600"
+    tiny: "12px"
+    tiny--leading: "1.2"
+    small: "13px"
+    small--leading: "1.3"
+    regular: "14px"
+    regular--leading: "1.35"
     body: "clamp(18px, 4vw, 19px)"
-    body--line-height: "1.65"
-    body--font-weight: "400"
-    intro: "19px"
-    intro--line-height: "1.65"
-    intro--font-weight: "400"
-    teaser: "17px"
-    teaser--line-height: "1.55"
-    teaser--font-weight: "400"
-    entryTitle: "24px"
-    entryTitle--line-height: "1.25"
-    entryTitle--font-weight: "600"
-    entryTitleCompact: "20px"
-    entryTitleCompact--line-height: "1.25"
-    entryTitleCompact--font-weight: "600"
-    noteTitle: "20px"
-    noteTitle--line-height: "1.25"
-    noteTitle--font-weight: "400"
-    groupLabel: "13px"
-    groupLabel--line-height: "1.65"
-    groupLabel--letter-spacing: "0.12em"
-    groupLabel--font-weight: "400"
-    metaLabel: "13px"
-    metaLabel--line-height: "1.65"
-    metaLabel--letter-spacing: "0.03em"
-    metaLabel--font-weight: "400"
-    caption: "16px"
-    caption--line-height: "1.4"
-    caption--font-weight: "400"
-    controlLabel: "13px"
-    controlLabel--line-height: "1"
-    controlLabel--letter-spacing: "0.04em"
-    controlLabel--font-weight: "400"
-    colophon: "17px"
-    colophon--line-height: "1.5"
-    colophon--font-weight: "400"
-    sectionHeading-phone: "27px"
-    caption-phone: "15px"
+    body--leading: "1.5"
+    jobTitle: "clamp(21px, 2.6vw, 26px)"
+    jobTitle--leading: "1.1"
+    sectionHeading: "clamp(27px, 4vw, 30px)"
+    sectionHeading--leading: "1.1"
+    name: "clamp(44px, 6vw, 64px)"
+    name--leading: "1.0"
   leading:
-    70: "0.7"
-    110: "1.1"
-    120: "1.2"
-    125: "1.25"
-    130: "1.3"
-    135: "1.35"
-    140: "1.4"
-    145: "1.45"
-    150: "1.5"
-    155: "1.55"
   tracking:
     0: "0em"
-    10: "0.01em"
     20: "0.02em"
     30: "0.03em"
     40: "0.04em"
     80: "0.08em"
     120: "0.12em"
     140: "0.14em"
-    neg-5: "-0.005em"
-    neg-50: "-0.05em"
-    neg-110: "-0.11em"
   font-weight:
-    normal: "400"
-    semibold: "600"
   radius:
     1: "1px"
     2: "2px"
     4: "4px"
-    7: "7px"
-    9: "9px"
-    button: "8px"
-    pill: "999px"
   container:
-    measure: "36em"
-    measure-narrow: "34em"
   aspect:
   shadow:
-    knob-edge: "inset 0 0 0 1.5px var(--color-toggle-knob-edge)"
+    knob-edge: "inset 0 0 0 1.5px var(--color-text-primary)"
   z-index:
   opacity:
   scale:
-    lift: "1.05"
-    zoom: "1.04"
   outline-offset:
-    focus: "2px"
   underline-offset:
-    link: "var(--spacing-4)"
-    current: "var(--spacing-4)"
   underline-thickness:
-    hairline: "1px"
-    current: "2px"
   vertical-align:
-    icon: "0.12em"
-    knob: "-1px"
   duration:
     hover: "150ms"
-    ledger: "180ms"
   transition-property:
-    link: "color, background-color, border-color, text-decoration-color"
-    border-color: "border-color"
-    border-top-color: "border-top-color"
-    text-color: "color"
-    grid-columns: "grid-template-columns"
-    fade-move: "opacity, transform"
-    move-color: "transform, color"
-    knob: "translate, background-color, box-shadow"
   animation-delay:
-    step-1: "40ms"
-    step-2: "80ms"
-    step-3: "120ms"
-    step-4: "160ms"
   grid-columns:
-    fill: "minmax(0, 1fr)"
-    halves: "1fr 1fr"
-    thirds: "repeat(3, minmax(0, 1fr))"
   grid-areas:
   mixed-colours:
-    border-hover: "color-mix(in oklch, var(--color-text-secondary) 42%, transparent)"
     border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
-    text-on-dark-muted: "color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)"
-    text-on-dark-soft: "color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)"
-    text-footer-note: "color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))"
 breakpoints:
   width: [1024, 640, 430, 340]
 rules:
@@ -305,9 +220,8 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `state-error` | `oklch(0.5 0.2 30)`<br>red | `oklch(0.6 0.2 30)`<br>brighter red on dark |
 | `state-success` | `oklch(0.5 0.15 140)`<br>green | `oklch(0.6 0.15 140)`<br>brighter green on dark |
 | `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
+| `focus-ring` | `oklch(0.578 0.125 246.6)`<br>Blu Mediterraneo #2F7FBF | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 |
 | `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
-| `toggle-track` | `oklch(0.554 0.018 67.4)`<br>#7A7168, neutral | `oklch(0.52 0.012 72)`<br>neutral, edge survives on Carbone |
-| `toggle-track-on` | `oklch(0.43 0.014 67)`<br>neutral warm grey, one step darker | `oklch(0.52 0.012 72)`<br>track stays neutral when on |
 | `toggle-knob-on` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
 <!-- /design:palette -->
 
@@ -378,6 +292,7 @@ role to markup and never passes raw sizes.
 |---|---|
 | `section-y` | 72px |
 | `space-0` | 0px |
+| `space-1` | 1px |
 | `space-2` | 2px |
 | `space-4` | 4px |
 | `space-8` | 8px |
@@ -417,6 +332,9 @@ role to markup and never passes raw sizes.
 | `size-44` | 44px |
 | `size-48` | 48px |
 | `size-56` | 56px |
+| `size-sidebar-width` | 256px |
+| `size-toc-width` | 192px |
+| `size-page-width` | 1152px |
 <!-- /design:size -->
 
 *Generated.* Width, height and track sizes: `w-size-44`, `min-h-size-44`. A spacing class never reads a size token.
@@ -426,124 +344,33 @@ role to markup and never passes raw sizes.
 <!-- design:scales -->
 | Group | Token | Value |
 |---|---|---|
-| text | `12` | `12px` |
-| text | `13` | `13px` |
-| text | `14` | `14px` |
-| text | `15` | `15px` |
-| text | `16` | `16px` |
-| text | `17` | `17px` |
-| text | `19` | `19px` |
-| text | `20` | `20px` |
-| text | `24` | `24px` |
-| text | `28` | `28px` |
-| text-role | `underline-offset-link` | `var(--spacing-4)` |
-| text-role | `underline-offset-current` | `var(--spacing-4)` |
-| text-role | `sectionHeading` | `30px` |
-| text-role | `sectionHeading--line-height` | `1.2` |
-| text-role | `sectionHeading--letter-spacing` | `-0.01em` |
-| text-role | `sectionHeading--font-weight` | `600` |
+| text-role | `tiny` | `12px` |
+| text-role | `tiny--leading` | `1.2` |
+| text-role | `small` | `13px` |
+| text-role | `small--leading` | `1.3` |
+| text-role | `regular` | `14px` |
+| text-role | `regular--leading` | `1.35` |
 | text-role | `body` | `clamp(18px, 4vw, 19px)` |
-| text-role | `body--line-height` | `1.65` |
-| text-role | `body--font-weight` | `400` |
-| text-role | `intro` | `19px` |
-| text-role | `intro--line-height` | `1.65` |
-| text-role | `intro--font-weight` | `400` |
-| text-role | `teaser` | `17px` |
-| text-role | `teaser--line-height` | `1.55` |
-| text-role | `teaser--font-weight` | `400` |
-| text-role | `entryTitle` | `24px` |
-| text-role | `entryTitle--line-height` | `1.25` |
-| text-role | `entryTitle--font-weight` | `600` |
-| text-role | `entryTitleCompact` | `20px` |
-| text-role | `entryTitleCompact--line-height` | `1.25` |
-| text-role | `entryTitleCompact--font-weight` | `600` |
-| text-role | `noteTitle` | `20px` |
-| text-role | `noteTitle--line-height` | `1.25` |
-| text-role | `noteTitle--font-weight` | `400` |
-| text-role | `groupLabel` | `13px` |
-| text-role | `groupLabel--line-height` | `1.65` |
-| text-role | `groupLabel--letter-spacing` | `0.12em` |
-| text-role | `groupLabel--font-weight` | `400` |
-| text-role | `metaLabel` | `13px` |
-| text-role | `metaLabel--line-height` | `1.65` |
-| text-role | `metaLabel--letter-spacing` | `0.03em` |
-| text-role | `metaLabel--font-weight` | `400` |
-| text-role | `caption` | `16px` |
-| text-role | `caption--line-height` | `1.4` |
-| text-role | `caption--font-weight` | `400` |
-| text-role | `controlLabel` | `13px` |
-| text-role | `controlLabel--line-height` | `1` |
-| text-role | `controlLabel--letter-spacing` | `0.04em` |
-| text-role | `controlLabel--font-weight` | `400` |
-| text-role | `colophon` | `17px` |
-| text-role | `colophon--line-height` | `1.5` |
-| text-role | `colophon--font-weight` | `400` |
-| text-role | `sectionHeading-phone` | `27px` |
-| text-role | `caption-phone` | `15px` |
-| leading | `70` | `0.7` |
-| leading | `110` | `1.1` |
-| leading | `120` | `1.2` |
-| leading | `125` | `1.25` |
-| leading | `130` | `1.3` |
-| leading | `135` | `1.35` |
-| leading | `140` | `1.4` |
-| leading | `145` | `1.45` |
-| leading | `150` | `1.5` |
-| leading | `155` | `1.55` |
+| text-role | `body--leading` | `1.5` |
+| text-role | `jobTitle` | `clamp(21px, 2.6vw, 26px)` |
+| text-role | `jobTitle--leading` | `1.1` |
+| text-role | `sectionHeading` | `clamp(27px, 4vw, 30px)` |
+| text-role | `sectionHeading--leading` | `1.1` |
+| text-role | `name` | `clamp(44px, 6vw, 64px)` |
+| text-role | `name--leading` | `1.0` |
 | tracking | `0` | `0em` |
-| tracking | `10` | `0.01em` |
 | tracking | `20` | `0.02em` |
 | tracking | `30` | `0.03em` |
 | tracking | `40` | `0.04em` |
 | tracking | `80` | `0.08em` |
 | tracking | `120` | `0.12em` |
 | tracking | `140` | `0.14em` |
-| tracking | `neg-5` | `-0.005em` |
-| tracking | `neg-50` | `-0.05em` |
-| tracking | `neg-110` | `-0.11em` |
-| font-weight | `normal` | `400` |
-| font-weight | `semibold` | `600` |
 | radius | `1` | `1px` |
 | radius | `2` | `2px` |
 | radius | `4` | `4px` |
-| radius | `7` | `7px` |
-| radius | `9` | `9px` |
-| radius | `button` | `8px` |
-| radius | `pill` | `999px` |
-| container | `measure` | `36em` |
-| container | `measure-narrow` | `34em` |
-| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-toggle-knob-edge)` |
-| scale | `lift` | `1.05` |
-| scale | `zoom` | `1.04` |
-| outline-offset | `focus` | `2px` |
-| underline-offset | `link` | `var(--spacing-4)` |
-| underline-offset | `current` | `var(--spacing-4)` |
-| underline-thickness | `hairline` | `1px` |
-| underline-thickness | `current` | `2px` |
-| vertical-align | `icon` | `0.12em` |
-| vertical-align | `knob` | `-1px` |
+| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-text-primary)` |
 | duration | `hover` | `150ms` |
-| duration | `ledger` | `180ms` |
-| transition-property | `link` | `color, background-color, border-color, text-decoration-color` |
-| transition-property | `border-color` | `border-color` |
-| transition-property | `border-top-color` | `border-top-color` |
-| transition-property | `text-color` | `color` |
-| transition-property | `grid-columns` | `grid-template-columns` |
-| transition-property | `fade-move` | `opacity, transform` |
-| transition-property | `move-color` | `transform, color` |
-| transition-property | `knob` | `translate, background-color, box-shadow` |
-| animation-delay | `step-1` | `40ms` |
-| animation-delay | `step-2` | `80ms` |
-| animation-delay | `step-3` | `120ms` |
-| animation-delay | `step-4` | `160ms` |
-| grid-columns | `fill` | `minmax(0, 1fr)` |
-| grid-columns | `halves` | `1fr 1fr` |
-| grid-columns | `thirds` | `repeat(3, minmax(0, 1fr))` |
-| mixed-colours | `border-hover` | `color-mix(in oklch, var(--color-text-secondary) 42%, transparent)` |
 | mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
-| mixed-colours | `text-on-dark-muted` | `color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)` |
-| mixed-colours | `text-on-dark-soft` | `color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)` |
-| mixed-colours | `text-footer-note` | `color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))` |
 <!-- /design:scales -->
 
 *Generated.*

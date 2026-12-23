@@ -4,26 +4,8 @@ import { cx, tv, type VariantProps } from "tailwind-variants/lite";
 const milanTime = tv({
   variants: {
     place: {
-      rail: "block",
-      footer: "",
-    },
-  },
-});
-
-const clockLabel = tv({
-  variants: {
-    place: {
-      rail: "font-mono text-13 text-text-secondary",
-      footer: "font-mono text-13 text-text-secondary",
-    },
-  },
-});
-
-const clockTime = tv({
-  variants: {
-    place: {
-      rail: "font-mono text-text-primary",
-      footer: "font-mono text-text-primary",
+      rail: "block font-mono text-small text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-short:whitespace-nowrap",
+      footer: "font-mono text-small",
     },
   },
 });
@@ -50,8 +32,8 @@ export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
 
   return (
     <span className={cx(milanTime({ place }))} aria-label={time ? `Milan, ${time}` : undefined}>
-      <span className={clockLabel({ place })}>Milan&nbsp;</span>
-      <span className={clockTime({ place })}>{time ?? "--:--"}</span>
+      <span>Milan&nbsp;</span>
+      <span className="font-semibold">{time ?? "--:--"}</span>
     </span>
   );
 }

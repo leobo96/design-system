@@ -9,9 +9,7 @@ export type PageFooterProps = {
 
 export function PageFooter({ children }: PageFooterProps) {
   return (
-    <footer
-      className="flex flex-wrap justify-between gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24 font-mono text-13 text-text-secondary"
-    >
+    <footer className="flex flex-wrap justify-between gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24">
       {children}
     </footer>
   );

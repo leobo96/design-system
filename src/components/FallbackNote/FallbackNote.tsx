@@ -12,7 +12,7 @@ export type FallbackNoteProps = {
 export function FallbackNote({ text }: FallbackNoteProps) {
   return (
     <div className="border-l-2 border-accent-text-small px-12 py-8">
-      <Typography preset="controlLabel">{text}</Typography>
+      <Typography preset="small">{text}</Typography>
     </div>
   )
 }

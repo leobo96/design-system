@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
+import { Typography } from "../../components/Typography/Typography";
 
 export type Heading = { id: string; title: string };
 
@@ -12,8 +13,6 @@ const link = tv({
     },
   },
 });
-
-const TITLE = "font-mono text-13 uppercase tracking-120 text-text-secondary";
 
 /**
  * In-page table of contents with native hash links. The active item follows
@@ -74,13 +73,15 @@ export function OnThisPage({
   if (variant === "dropdown")
     return (
       <details className="border border-border-subtle px-12">
-        <summary className={`flex min-h-44 cursor-pointer items-center ${TITLE}`}>{label}</summary>
+        <summary className="flex min-h-44 cursor-pointer items-center">
+          <Typography preset="regular" uppercase fontVariant="mono" as="span">{label}</Typography>
+        </summary>
         {list}
       </details>
     );
   return (
     <nav aria-label={label} className="flex flex-col gap-8">
-      <p className={TITLE}>{label}</p>
+      <Typography preset="regular" uppercase fontVariant="mono" as="p">{label}</Typography>
       {list}
     </nav>
   );

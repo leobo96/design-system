@@ -8,32 +8,25 @@ const meta: Meta<typeof Typography> = {
   argTypes: {
     preset: {
       options: [
-        'sectionHeading', 'body', 'intro', 'teaser', 'entryTitle',
-        'entryTitleCompact', 'noteTitle', 'groupLabel', 'metaLabel',
-        'caption', 'controlLabel', 'colophon',
-        'name', 'jobTitle', 'jobTitleSegment', 'heroLine', 'stackName',
-        'inlineLink', 'inventoryTitle', 'inventoryTool', 'bookTitle',
-        'bookMeta', 'extIcon', 'extIconEntry', 'navItem', 'elsewhereLink',
-        'railHeading', 'clockLabel', 'clockTime', 'signatureMark',
-        'signatureNote', 'railMark', 'railNote',
-        'flow', 'secondaryFlow', 'sectionHeadingBlock',
-        'signatureNoteBlock', 'jobTitleBlock', 'heroLineBlock',
-        'bookTitleBlock', 'bookMetaBlock', 'stackGroupBlock', 'linkBlock',
-        'stackNameStaticBlock', 'stackNameLinkBlock', 'stackLineBlock',
-        'inventoryTitleBlock', 'inventoryToggleBlock', 'inventoryLabelBlock',
-        'inventoryItemBlock', 'toggle', 'toggleLabelRail', 'toggleLabelBar',
-        'railText', 'railMarkLink', 'railToggle', 'railChevron',
-        'railNavLink', 'railNavLinkCurrent', 'railElsewhereLink', 'railCue',
-        'barNavText', 'barLink', 'barLinkCurrent', 'skipLink',
-        'footerText', 'footerSignatureMark', 'footerSignatureNote',
-        'footerNav', 'footerLink', 'footerColophon',
-        'clockRail', 'clockFooter', 'accentMark', 'linkPlain',
-        'figureCaption', 'metaBlock', 'teaserBlock', 'figureLinkBlock',
-        'entryTitleBlock', 'entryTitleLinkedBlock',
-        'entryTitleCompactBlock', 'entryTitleCompactLinkedBlock',
-        'entryLink', 'segmentLink',
+        // Size buckets
+        'tiny', 'small', 'regular',
+        // Fluid / clamped sizes
+        'body', 'jobTitle', 'sectionHeading', 'name',
       ],
       control: { type: 'select' },
+    },
+    fontVariant: {
+      options: ['serif', 'mono', 'inherit'],
+      control: { type: 'select' },
+    },
+    italic: {
+      control: { type: 'boolean' },
+    },
+    uppercase: {
+      control: { type: 'boolean' },
+    },
+    light: {
+      control: { type: 'boolean' },
     },
     as: {
       options: ['p', 'h1', 'h2', 'h3', 'h4', 'span', 'a', 'li', 'nav'],
@@ -45,69 +38,51 @@ const meta: Meta<typeof Typography> = {
 export default meta
 type Story = StoryObj<typeof Typography>
 
-export const SectionHeading: Story = {
-  args: { preset: 'sectionHeading', as: 'h2', children: 'Section Heading (24px serif)' },
+export const Tiny: Story = {
+  args: { preset: 'tiny', as: 'span', children: 'Tiny (12px)' },
 }
+
+export const Small: Story = {
+  args: { preset: 'small', as: 'span', children: 'Small (13px)' },
+}
+
+export const Regular: Story = {
+  args: { preset: 'regular', as: 'span', children: 'Regular (14px)' },
+};
 
 export const Body: Story = {
-  args: { preset: 'body', as: 'p', children: 'Body text in Newsreader serif, 19px' },
+  args: { preset: 'body', as: 'p', children: 'Body — clamped 18–19px serif' },
 }
 
-export const Intro: Story = {
-  args: { preset: 'intro', as: 'p', children: 'Intro text in secondary color' },
+export const JobTitle: Story = {
+  args: { preset: 'jobTitle', as: 'span', children: 'Job title — clamped 21–26px' },
 }
 
-export const Teaser: Story = {
-  args: { preset: 'teaser', as: 'p', children: 'Teaser text in secondary color' },
+export const SectionHeadingStory: Story = {
+  args: { preset: 'sectionHeading', as: 'h2', children: 'Section heading — clamped 27–30px' },
 }
 
-export const EntryTitle: Story = {
-  args: { preset: 'entryTitle', as: 'h3', children: 'Entry Title (serif)' },
-}
-
-export const EntryTitleCompact: Story = {
-  args: { preset: 'entryTitleCompact', as: 'h3', children: 'Entry Title Compact' },
-}
-
-export const NoteTitle: Story = {
-  args: { preset: 'noteTitle', as: 'h3', children: 'Note Title (italic, secondary)' },
-}
-
-export const GroupLabel: Story = {
-  args: { preset: 'groupLabel', as: 'span', children: 'GROUP LABEL (mono, uppercase)' },
-}
-
-export const MetaLabel: Story = {
-  args: { preset: 'metaLabel', as: 'span', children: 'META LABEL (mono, uppercase)' },
-}
-
-export const Caption: Story = {
-  args: { preset: 'caption', as: 'p', children: 'Caption text (serif, secondary)' },
-}
-
-export const ControlLabel: Story = {
-  args: { preset: 'controlLabel', as: 'span', children: 'Control Label (mono, secondary)' },
-}
-
-export const Colophon: Story = {
-  args: { preset: 'colophon', as: 'p', children: 'Colophon text (serif, italic, secondary)' },
+export const Name: Story = {
+  args: { preset: 'name', as: 'h1', children: 'Name — clamped 44–64px' },
 }
 
 export const AllRoles: Story = {
   render: () => (
     <div style={{ maxWidth: 600, padding: 20 }}>
       <Typography preset="sectionHeading" as="h1">Typography Roles</Typography>
-      <Typography preset="body" as="p">This is the standard body role — Newsreader serif, 19px, leading 1.65.</Typography>
-      <Typography preset="intro" as="p">Intro role — secondary color for introductory text.</Typography>
-      <Typography preset="teaser" as="p">Teaser role — secondary color for teaser text.</Typography>
-      <Typography preset="entryTitle" as="h3">Entry Title role — serif heading.</Typography>
-      <Typography preset="entryTitleCompact" as="h3">Entry Title Compact role.</Typography>
-      <Typography preset="noteTitle" as="h3">Note Title role — italic, secondary.</Typography>
-      <Typography preset="groupLabel" as="span">GROUP LABEL</Typography>
-      <Typography preset="metaLabel" as="span">META LABEL</Typography>
-      <Typography preset="caption" as="p">Caption role — serif, secondary.</Typography>
-      <Typography preset="controlLabel" as="span">Control Label — mono, secondary.</Typography>
-      <Typography preset="colophon" as="p">Colophon role — serif, italic, secondary.</Typography>
+      <Typography preset="body" as="p">Body — clamped serif text.</Typography>
+      <Typography preset="jobTitle" as="p">Intro — secondary color.</Typography>
+      <Typography preset="body" as="p">Teaser — secondary color.</Typography>
+      <Typography preset="sectionHeading" as="h3">Entry Title — serif heading.</Typography>
+      <Typography preset="jobTitle" as="h3">Entry Title Compact.</Typography>
+      <Typography preset="jobTitle" italic as="h3">Note Title — italic, secondary.</Typography>
+      <Typography preset="regular" uppercase as="span">GROUP LABEL</Typography>
+      <Typography preset="small" uppercase as="span">META LABEL</Typography>
+      <Typography preset="small" as="p">Caption — serif, secondary.</Typography>
+      <Typography preset="small" as="span">Control Label — mono, secondary.</Typography>
+      <Typography preset="body" italic as="p">Colophon — serif, italic, secondary.</Typography>
+      <Typography preset="regular" fontVariant="mono" as="span">Mono Label Utility Role</Typography>
+      <Typography preset="body" as="span">Link Label Utility Role (serif)</Typography>
     </div>
   ),
 }

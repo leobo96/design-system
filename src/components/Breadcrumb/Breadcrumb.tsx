@@ -1,3 +1,5 @@
+import { Typography } from "../Typography/Typography";
+
 export type Crumb = { title: string; href?: string };
 
 /**
@@ -7,20 +9,26 @@ export type Crumb = { title: string; href?: string };
  */
 export function Breadcrumb({ label, crumbs }: { label: string; crumbs: Crumb[] }) {
   return (
-    <nav aria-label={label} className="font-mono text-13 text-text-secondary">
+    <nav aria-label={label}>
       <ol className="flex flex-wrap items-center gap-x-8">
         {crumbs.map((c, i) => (
           <li key={`${c.title}-${i}`} className="flex items-center gap-8">
             {c.href ? (
               <a href={c.href} className="inline-flex min-h-44 items-center">
-                {c.title}
+                <Typography preset="small" fontVariant="mono" as="span">
+                  {c.title}
+                </Typography>
               </a>
             ) : (
-              <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>
+              <Typography preset="small" fontVariant="mono" as="span" aria-current={i === crumbs.length - 1 ? "page" : undefined}>
                 {c.title}
-              </span>
+              </Typography>
             )}
-            {i < crumbs.length - 1 ? <span aria-hidden="true">/</span> : null}
+            {i < crumbs.length - 1 ? (
+              <Typography preset="small" fontVariant="mono" as="span" aria-hidden="true">
+                /
+              </Typography>
+            ) : null}
           </li>
         ))}
       </ol>

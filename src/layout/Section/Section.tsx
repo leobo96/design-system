@@ -62,7 +62,7 @@ export function Section({
   const { anchor, rule, body } = section({ rhythm });
   const headingNode = (
     <div className="mb-28 section-heading">
-      <Typography as="h2" preset="sectionHeadingBlock" id={`${id}-heading`}>
+      <Typography as="h2" preset="sectionHeading" id={`${id}-heading`}>
         <Typography preset="sectionHeading" as="span">
           {heading}
         </Typography>

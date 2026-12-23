@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { OnThisPage } from './OnThisPage'
+import { Typography } from '../../components/Typography/Typography'
 
 const headings = [
   { id: 'intro', title: 'Intro' },
@@ -18,7 +19,9 @@ const meta: Meta<typeof OnThisPage> = {
       <>
         <Story />
         {headings.map((h) => (
-          <h2 key={h.id} id={h.id} className="mt-64 font-mono text-14">{h.title}</h2>
+          <h2 key={h.id} id={h.id} className="mt-64">
+            <Typography preset="regular" uppercase fontVariant="mono" as="span">{h.title}</Typography>
+          </h2>
         ))}
       </>
     ),

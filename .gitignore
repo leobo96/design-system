@@ -3,4 +3,3 @@ node_modules/
 *.tgz
 debug-storybook.log
 .ds-test-*/
-dist/

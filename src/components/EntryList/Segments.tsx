@@ -25,16 +25,12 @@ export function Segments({
             )}
           >
             <ExternalLink href={segment.href}>
-              <Typography preset="inlineLink" as="span">
-                {segment.text}
-              </Typography>
+              {segment.text}
               <Icon id="external" />
             </ExternalLink>
           </div>
         ) : (
-          <Typography key={segment.text} preset="inlineLink" as="span">
-            {segment.text}
-          </Typography>
+          <span key={segment.text}>{segment.text}</span>
         ),
       )}
     </>

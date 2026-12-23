@@ -21,7 +21,7 @@ export function SectionGroup({
   return (
     <div className="mt-28 first-of-type:mt-8">
       <h3 className={cx("mb-2", headingClassName)}>
-        <Typography preset="groupLabel" as="span">
+        <Typography preset="regular" uppercase as="span">
           {label}
         </Typography>
       </h3>

@@ -97,6 +97,8 @@
     "./src/components/EntryList/EntryItem": "./dist/components/EntryList/EntryItem.js",
     "./src/components/EntryList/EntryTitle": "./dist/components/EntryList/EntryTitle.js",
     "./src/components/EntryList/Segments": "./dist/components/EntryList/Segments.js",
+    "./src/components/Prose": "./dist/components/Prose/Prose.js",
+    "./src/components/Prose/Prose": "./dist/components/Prose/Prose.js",
     "./src/layout/Layout": "./dist/layout/Layout/Layout.js",
     "./src/layout/DocsPageLayout/DocsPageLayout": "./dist/layout/DocsPageLayout/DocsPageLayout.js",
     "./src/layout/PageFoot/PageFoot": "./dist/layout/PageFoot/PageFoot.js",

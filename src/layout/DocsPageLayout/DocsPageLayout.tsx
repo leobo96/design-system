@@ -78,9 +78,9 @@ export function DocsPageLayout({
   const { prev, next } = prevNext(sidebar.groups, href)
   const editHref = editBase && edit ? `${editBase}${edit}` : undefined
   return (
-    <div className="mx-auto flex w-full max-w-page gap-32 px-16">
-      <aside className="hidden w-sidebar shrink-0 wide:block">
-        <div className="sticky top-header max-h-screen overflow-y-auto py-24">
+    <div className="mx-auto flex w-full max-w-[1152px] gap-32 px-16">
+      <aside className="hidden w-[256px] shrink-0 wide:block">
+        <div className="sticky top-[56px] max-h-screen overflow-y-auto py-24">
           <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
       </aside>
@@ -89,15 +89,17 @@ export function DocsPageLayout({
           <button
             type="button"
             onClick={() => drawer.current?.showModal()}
-            className="min-h-44 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary"
+            className="min-h-44 rounded-2 border border-border-subtle px-12"
           >
-            {s.sections}
+            <Typography preset="small" fontVariant="mono" as="span">
+              {s.sections}
+            </Typography>
           </button>
         </div>
         <dialog
           ref={drawer}
           aria-label={s.sections}
-          className="m-0 h-screen max-h-screen w-sidebar max-w-full overflow-y-auto bg-surface-page p-16 text-text-primary backdrop:bg-surface-dark/60"
+          className="m-0 h-screen max-h-screen w-[256px] max-w-full overflow-y-auto bg-surface-page p-16 text-text-primary backdrop:bg-surface-dark/60"
           onClick={(e) => {
             if (e.target === drawer.current) drawer.current?.close()
           }}
@@ -105,9 +107,11 @@ export function DocsPageLayout({
           <button
             type="button"
             onClick={() => drawer.current?.close()}
-            className="mb-16 min-h-44 rounded-2 border border-border-subtle px-12 font-mono text-13"
+            className="mb-16 min-h-44 rounded-2 border border-border-subtle px-12"
           >
-            {s.closeSections}
+            <Typography preset="small" fontVariant="mono" as="span">
+              {s.closeSections}
+            </Typography>
           </button>
           <Sidebar label={s.sections} groups={groups} current={current} />
         </dialog>
@@ -129,8 +133,8 @@ export function DocsPageLayout({
         <PrevNext label={`${s.previous} / ${s.next}`} previousText={s.previous} nextText={s.next} prev={link(prev)} next={link(next)} />
       </div>
       {headings.length > 1 ? (
-        <div className="hidden w-toc shrink-0 wide:block">
-          <div className="sticky top-header py-24">
+        <div className="hidden w-[192px] shrink-0 wide:block">
+          <div className="sticky top-[56px] py-24">
             <OnThisPage label={s.onThisPage} headings={headings} variant="rail" />
           </div>
         </div>

@@ -14,6 +14,8 @@ type LinkRowProps = {
   /** Typography role for the title. Replaces titleClassName for type; layout
      classes still belong on titlePreset. */
   titlePreset?: Role;
+  /** Extra classes on the description span. */
+  descriptionClassName?: string;
   /** Phone layout: row on small viewports. Default true. */
   phone?: boolean;
 };
@@ -24,6 +26,7 @@ export function LinkRow({
   description,
   meta,
   titlePreset,
+  descriptionClassName,
   phone = true,
 }: LinkRowProps) {
   return (
@@ -41,10 +44,10 @@ export function LinkRow({
         )}
       </span>
       {description ? (
-        <span className="flex-1">{description}</span>
+        <span className={cx("flex-1", descriptionClassName)}>{description}</span>
       ) : null}
       {meta ? (
-        <span className="shrink-0 font-mono text-13 text-text-secondary">{meta}</span>
+        <Typography preset="small" fontVariant="mono" as="span">{meta}</Typography>
       ) : null}
     </a>
   );

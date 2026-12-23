@@ -5,28 +5,21 @@
 // meta) unless a caller overrides them. Hrefs are passed fully formed by call
 // sites, so this component owns presentation only, not URL construction.
 import type { ReactNode } from "react";
-import { type Role } from "../Typography/Typography";
 import { LinkList } from "../LinkList/LinkList";
 import { IndexSection } from "../IndexSection/IndexSection";
+import { Typography, type Role } from "../Typography/Typography";
 
 export type GroupedLinkListItem = {
   href: string;
   label: ReactNode | string;
   description?: ReactNode | string;
   meta?: ReactNode | string;
-  /** Extra classes on the <li>. */
-  className?: string;
-  /** Extra classes on the <a>. */
-  aClassName?: string;
-  /** Typography role for the title. Replaces titleClassName for type; layout
-     classes still belong on titleClassName. */
+  /** Typography role for the title. */
   titlePreset?: Role;
-  /** Extra classes on the title span (layout only — typography goes via titlePreset). */
+  /** Extra classes on the title span. */
   titleClassName?: string;
   /** Extra classes on the description span. */
   descriptionClassName?: string;
-  /** Extra classes on the meta span. */
-  metaClassName?: string;
 };
 
 export type GroupedLinkListGroup = {
@@ -40,9 +33,8 @@ export function GroupedLinkList({
   items,
   variant = "default",
   titlePreset,
-  titleClassName = "phone:w-sidebar",
+  titleClassName = "phone:w-sidebar-width",
   descriptionClassName = "text-text-secondary",
-  metaClassName = "font-mono text-13 text-text-secondary",
 }: {
   groups?: GroupedLinkListGroup[];
   items?: GroupedLinkListItem[];
@@ -50,14 +42,12 @@ export function GroupedLinkList({
   titlePreset?: Role;
   titleClassName?: string;
   descriptionClassName?: string;
-  metaClassName?: string;
 }) {
   const apply = (item: GroupedLinkListItem) => ({
     ...item,
     titlePreset: item.titlePreset ?? titlePreset,
     titleClassName: item.titleClassName ?? titleClassName,
     descriptionClassName: item.descriptionClassName ?? descriptionClassName,
-    metaClassName: item.metaClassName ?? metaClassName,
   });
   const renderItems = (list: GroupedLinkListItem[]) => (
     <LinkList items={list.map(apply)} variant={variant} />

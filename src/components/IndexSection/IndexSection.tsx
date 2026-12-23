@@ -2,6 +2,7 @@
 // Consumers wrap their list items in <ul> or <ol> as children.
 
 import type { ReactNode } from "react";
+import { Typography } from "../Typography/Typography";
 
 type IndexSectionProps = {
   title: string;
@@ -13,9 +14,9 @@ type IndexSectionProps = {
 export function IndexSection({ title, id, children }: IndexSectionProps) {
   return (
     <section className="flex flex-col gap-8">
-      <h2 id={id} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">
+      <Typography preset="regular" fontVariant="mono" as="h2" id={id}>
         {title}
-      </h2>
+      </Typography>
       {children}
     </section>
   );

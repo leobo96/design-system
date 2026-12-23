@@ -1,15 +1,15 @@
 import { tv } from "tailwind-variants/lite";
+import { Typography } from "../../components/Typography/Typography";
 
 export type SidebarItem = { label: string; href: string; mono?: boolean };
 export type SidebarGroup = { id: string; title: string; items: SidebarItem[] };
 
 const link = tv({
-  base: "flex min-h-44 items-center border-l-2 px-12 text-16 no-underline",
+  base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
   variants: {
-    mono: { true: "font-mono text-14" },
     current: {
-      true: "border-accent-text-small font-semibold text-accent-text-small",
-      false: "border-border-subtle text-text-primary",
+      true: "border-accent-text-small",
+      false: "border-border-subtle",
     },
   },
 });
@@ -33,8 +33,10 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-16">
       {groups.map((g) => (
         <details key={g.id} open={g.items.some((i) => i.href === current) || g.items.length < 2}>
-          <summary className="flex min-h-44 cursor-pointer items-center font-mono text-13 uppercase tracking-120 text-text-secondary">
-            {g.title}
+          <summary className="flex min-h-44 cursor-pointer items-center">
+            <Typography preset="regular" uppercase fontVariant="mono" as="span">
+              {g.title}
+            </Typography>
           </summary>
           <ul className="flex flex-col">
             {g.items.map((i) => {
@@ -44,9 +46,11 @@ export function Sidebar({
                   <a
                     href={i.href}
                     aria-current={on ? "page" : undefined}
-                    className={link({ mono: i.mono, current: on })}
+                    className={link({ current: on })}
                   >
-                    {i.label}
+                    <Typography preset="regular" fontVariant={i.mono ? "mono" : "inherit"} as="span">
+                      {i.label}
+                    </Typography>
                   </a>
                 </li>
               );

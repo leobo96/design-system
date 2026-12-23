@@ -4,7 +4,6 @@
 // @leobo96/design-system/rail.css after theme.css.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "tailwind-variants/lite";
-import { Typography } from "../../components/Typography/Typography";
 
 export type RailProps = {
   expanded: boolean;
@@ -20,19 +19,18 @@ export type RailProps = {
 };
 
 const RAIL_TOGGLE_WRAP =
-  "hidden js:inline-grid print:hidden! h-size-44 min-w-size-44 flex-none rail-collapsed:min-w-size-56";
+  "hidden js:inline-grid print:hidden! h-44 min-w-44 flex-none rail-collapsed:min-w-56";
 const RAIL_TOGGLE_LOOK =
-  "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-text-color duration-ledger ease-out rail-collapsed:border-t rail-collapsed:border-l-0";
+  "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-colors duration-hover ease-out rail-collapsed:border-t rail-collapsed:border-l-0 font-mono text-small tracking-20 whitespace-nowrap text-text-secondary hover:text-accent-text-small";
 const RAIL_TOGGLE_INNER =
   "flex h-full items-center justify-center rail-collapsed:justify-start gap-4 py-0 pr-2 pl-12 rail-collapsed:p-0";
 const RAIL_BOX_LAYOUT =
-  "fixed top-0 left-rail-left z-40 grid h-size-rail-height w-size-rail-width max-rail:hidden print:hidden!";
-const RAIL_BOX_LOOK = "translate-x-0 rail-collapsed:-translate-x-full";
-const RAIL_BOX_TRANSITION = "transition-transform duration-280 ease-out";
+  "fixed top-0 left-rail-left z-40 grid h-(--size-rail-height) w-(--size-rail-width) max-rail:hidden print:hidden!";
+const RAIL_BOX_TRANSITION = "transition-rail-box duration-280 ease-out";
 const RAIL_SCROLLER =
-  "overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
+  "font-mono text-regular leading-(--text-regular--leading) rail-compact:text-small overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
 const RAIL_ROW =
-  "flex min-h-full flex-col justify-between gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
+  "box-border flex min-h-full flex-col justify-between gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
 const RAIL_HEAD =
   "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
 const RAIL_BODY =
@@ -44,9 +42,9 @@ const RAIL_FOOT_LOOK =
 const RAIL_FOOT_ROW =
   "relative flex flex-col gap-8 pt-16 rail-collapsed:items-start rail-479:pt-4 rail-640:pt-8 rail-640:pb-0 rail-850:gap-12 rail-850:pt-12 rail-short:flex-row rail-short:items-center rail-short:gap-8 rail-short:pt-8 rail-short:pb-2 rail-short:rail-collapsed:flex-col rail-short:rail-collapsed:items-start rail-short:rail-collapsed:gap-8";
 const RAIL_CUE_PLACE =
-  "absolute right-0 bottom-full z-3 mb-2 min-h-size-44 min-w-size-44";
+  "absolute right-0 bottom-full z-3 mb-2 min-h-44 min-w-44";
 const RAIL_CUE_LOOK =
-  "cursor-pointer border-0 bg-transparent bg-linear-to-t from-surface-page from-(length:--size-cue-plate) to-transparent to-(length:--size-cue-plate) transition-text-color duration-ledger ease-out";
+  "font-mono text-small uppercase tracking-140 whitespace-nowrap text-text-secondary hover:text-accent-text-small cursor-pointer border-0 bg-transparent bg-linear-to-t from-surface-page from-(length:--size-cue-plate) to-transparent to-(length:--size-cue-plate) transition-colors duration-hover ease-out";
 const RAIL_CUE_INNER = "flex h-full items-end pt-0 pr-0 pb-4 pl-12";
 const RAIL_CUE_LABEL_LOOK =
   "rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle";
@@ -88,7 +86,7 @@ export function Rail({
       ?.focus({ preventScroll: true });
   };
   return (
-    <div className={cx(RAIL_BOX_LAYOUT, RAIL_BOX_LOOK, RAIL_BOX_TRANSITION)}>
+    <div className={cx(RAIL_BOX_LAYOUT, RAIL_BOX_TRANSITION)}>
       <aside
         className={cx(RAIL_SCROLLER)}
         aria-label="Sidebar"
@@ -114,11 +112,9 @@ export function Rail({
               >
                 <span className={RAIL_TOGGLE_INNER}>
                   <span aria-hidden="true">
-                    <Typography preset="controlLabel" as="span">
-                      {expanded ? "Collapse" : "Expand"}
-                    </Typography>
+                    {expanded ? "Collapse" : "Expand"}
                   </span>
-                  <span className={cx("-translate-y-2")} aria-hidden="true">
+                  <span className={cx("-translate-y-2 font-serif text-body italic leading-(--text-small--leading)")} aria-hidden="true">
                     {expanded ? "›" : "‹"}
                   </span>
                 </span>

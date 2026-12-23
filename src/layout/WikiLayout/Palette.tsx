@@ -3,6 +3,7 @@
 // owns only UI state (query, active selection, dialog ref).
 // No data fetching happens here.
 import { useEffect, useRef, useState } from 'react'
+import { Typography } from '../../components/Typography/Typography'
 
 export type Lang = 'en' | 'it'
 
@@ -31,13 +32,13 @@ export function Palette({
 }: PaletteProps) {
   const s = t(lang)
   const dialog = useRef<HTMLDialogElement>(null)
-  const input = useRef<HTMLInputElement>(null)
+  const inputEl = useRef<HTMLInputElement>(null)
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
 
   const open = () => {
     if (!dialog.current?.open) dialog.current?.showModal()
-    input.current?.focus()
+    inputEl.current?.focus()
     onOpen()
   }
 
@@ -83,7 +84,7 @@ export function Palette({
     >
       <div className="flex flex-col gap-12 p-16">
         <input
-          ref={input}
+          ref={inputEl}
           type="search"
           role="combobox"
           aria-expanded={hits.length > 0}
@@ -118,34 +119,44 @@ export function Palette({
                 href={href(h)}
                 className={`flex min-h-44 items-baseline justify-between gap-16 px-8 py-8 no-underline ${i === active ? 'bg-surface-card' : ''}`}
               >
-                <span className="font-mono text-16 text-text-primary">{h.type === 'plugin' ? h.title : h.name}</span>
-                <span className="font-mono text-13 text-text-secondary">
+                <Typography preset="body" fontVariant="mono" as="span">
+                  {h.type === 'plugin' ? h.title : h.name}
+                </Typography>
+                <Typography preset="small" fontVariant="mono" as="span">
                   {h.type}
                   {h.plugin && h.type === 'skill' ? ` · ${h.plugin}` : ''}
-                </span>
+                </Typography>
               </a>
             </li>
           ))}
         </ul>
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
-            <p className="text-text-secondary">{s.paletteEmpty}: “{q}”</p>
-            <p className="font-mono text-13 text-text-secondary">{s.paletteSuggest}</p>
+            <Typography preset="small" fontVariant="mono" as="p">
+              {s.paletteEmpty}: "{q}"
+            </Typography>
+            <Typography preset="small" fontVariant="mono" as="p">
+              {s.paletteSuggest}
+            </Typography>
             <div className="flex flex-wrap gap-8">
               {suggestions.map((x) => (
                 <button
                   key={x}
                   type="button"
-                  className="min-h-44 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary"
+                  className="min-h-44 rounded-2 border border-border-subtle px-12"
                   onClick={() => setQ(x)}
                 >
-                  {x}
+                  <Typography preset="small" fontVariant="mono" as="span">
+                    {x}
+                  </Typography>
                 </button>
               ))}
             </div>
           </div>
         ) : null}
-        <p className="font-mono text-13 text-text-secondary">{s.paletteHelp}</p>
+        <Typography preset="small" fontVariant="mono" as="p">
+          {s.paletteHelp}
+        </Typography>
       </div>
     </dialog>
   )

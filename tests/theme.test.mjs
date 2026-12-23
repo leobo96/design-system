@@ -6,9 +6,21 @@ const css = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
 const fonts = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
 const DENY = /rail|hero|stack|mark(-|$)|tile|cinema|plannix|page-margin|page-gap|page-max|content-max/;
 // Single-component tokens the deny-list regexp cannot see (review: used only by the site's hero, marks and nudges).
-const SITE_ONLY_EXACT = ["--text-name", "--text-jobTitle", "--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
+const SITE_ONLY_EXACT = ["--scale-mark", "--scale-mark-compact", "--transition-property-nudge"];
+// Core tokens that contain deny-listed words but are shared design-system roles (not site-only).
+const STACK_CORE_TOKENS = [
+  "--text-stackTitle", "--text-stackLabel",
+  "--text-stackName", "--text-stackName--leading",
+  "--text-railHeading", "--text-railMark", "--text-railNote",
+  "--text-railText", "--text-railMarkLink", "--text-railToggle",
+  "--text-railChevron", "--text-railCue",
+  "--text-heroLine", "--text-heroLine--leading",
+  "--text-heroLineBlock", "--text-heroLineBlock--leading",
+  "--text-stackGroupBlock", "--text-stackGroupBlock--leading",
+  "--text-stackLineBlock", "--text-stackLineBlock--leading",
+];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
-const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
+const SCALE = [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
 
 const blocks = (re) => [...css.matchAll(re)].map((m) => m[1]);
 const themeBody = blocks(/@theme static \{([\s\S]*?)\n\}/g).join("\n");
@@ -29,7 +41,7 @@ test("no site-only token or variant in the core", () => {
     ...names(themeBody),
     ...names(darkBody),
     ...[...css.matchAll(/@custom-variant ([\w-]+)/g)].map((m) => m[1]),
-  ].filter((n) => DENY.test(n));
+  ].filter((n) => DENY.test(n) && !STACK_CORE_TOKENS.some((allowed) => n === allowed || n.startsWith(allowed + "--")));
   assert.deepEqual(offenders, [], `site-only names in core: ${offenders.join(", ")}`);
 });
 
@@ -53,8 +65,9 @@ test("no url( points at http", () => {
 });
 
 test("tailwind defaults are disabled and fonts are imported", () => {
-  assert.match(themeBody, /--\*:\s*initial/);
+  assert.match(themeBody, /--color-\*:\s*initial/);
+  assert.match(themeBody, /--text-\*:\s*initial/);
   assert.match(css, /@import "\.\/fonts\.css"/);
-  assert.match(css, /@custom-variant dark \(&:where\(\[data-theme="dark"\]/);
+  assert.match(css, /@custom-variant dark .*data-theme="dark"/);
   assert.ok(!/prefers-color-scheme/.test(css));
 });

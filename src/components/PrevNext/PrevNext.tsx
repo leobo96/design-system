@@ -28,10 +28,12 @@ export function PrevNext({
     >
       {prev ? (
         <a href={prev.href} rel="prev" className="flex min-h-44 flex-col no-underline">
-          <Typography preset="controlLabel" as="span">
+          <Typography preset="small" as="span">
             ← {previousText}
           </Typography>
-          <span className={prev.mono ? "font-mono text-16" : "text-16"}>{prev.label}</span>
+          <Typography preset={prev.mono ? "body" : "regular"} fontVariant={prev.mono ? "mono" : "inherit"} as="span">
+            {prev.label}
+          </Typography>
         </a>
       ) : (
         <span />
@@ -42,10 +44,12 @@ export function PrevNext({
           rel="next"
           className="flex min-h-44 flex-col items-end text-right no-underline"
         >
-          <Typography preset="controlLabel" as="span">
+          <Typography preset="small" as="span">
             {nextText} →
           </Typography>
-          <span className={next.mono ? "font-mono text-16" : "text-16"}>{next.label}</span>
+          <Typography preset={next.mono ? "body" : "regular"} fontVariant={next.mono ? "mono" : "inherit"} as="span">
+            {next.label}
+          </Typography>
         </a>
       ) : null}
     </nav>
