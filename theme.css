@@ -9,6 +9,115 @@
 
 /* --- Base layer: element-level resets shared across projects --- */
 @layer base {
+:root {
+  color-scheme: light;
+}
+
+/* --- Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
+     synthesis off means no faux bold italic can ever be manufactured. */
+  font-synthesis: none;
+}
+
+/* One link dialect (review79): every content/external link shares the
+   same underline geometry — 1px, 3px offset, accent rule. Text colour
+   follows context (ink titles/names, accent inline prose, secondary
+   Elsewhere, turquoise on the dark footer slab); internal nav is the
+   one declared exception (no rule at rest, 2px current-state rule). */
+a {
+  color: var(--color-accent-text-small);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-accent-on-dark);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Skip target (review94): main takes focus from the skip link;
+   no outline around the whole column — the visible skip link
+   was the indicator. */
+#main:focus {
+  outline: none;
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 13px;
+  }
+}
+
   /* Buttons carry no padding of their own: the row inside a button holds it,
      so the user-agent padding is reset once here instead of per component. */
   button {
@@ -23,6 +132,7 @@
 @custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
 @custom-variant narrow (@media (max-width: 430px));
 @custom-variant tiny (@media (max-width: 340px));
+@custom-variant child-span (& > span);
 
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
@@ -49,6 +159,12 @@
      element class (font-serif, font-mono), never from the text token itself. */
 
   /* Breakpoints: phone starts at 641px (max-phone is <=640px). */
+  --breakpoint-phone: 641px;
+
+  /* Weights: the --font-* reset above also clears these. */
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   /* Surfaces */
   --color-surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
@@ -65,6 +181,7 @@
   --color-accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
   --color-vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro #B03A78 */
   --color-accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta-only */
+  --color-accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro; white on it in both themes */
 
   /* States: edge states (error, success) for form feedback, alerts and status.
      Light values pass 4.5:1 on Carta (#EDE6DA); dark values pass 4.5:1 on Carbone (#2D292E). */
@@ -197,4 +314,20 @@
   :root {
     --spacing-section-y: 48px;
   }
+}
+
+/* Visually hidden until focused (skip link). */
+@utility clip-hidden {
+  clip-path: inset(50%);
+  &:not(:focus) {
+    position: absolute;
+  }
+}
+@utility clip-none {
+  clip-path: none;
+}
+
+/* Measure of running text. */
+@utility max-w-measure {
+  max-width: 36em;
 }

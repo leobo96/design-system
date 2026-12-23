@@ -18,6 +18,10 @@ export type HeaderProps = {
   siteName: string
 }
 
+/** Nav link: no underline at rest, a 2px rule under the current section. */
+const navLink = (on: boolean) =>
+  `flex min-h-44 items-center px-8 ${on ? 'underline decoration-2 decoration-text-primary underline-offset-8' : 'no-underline'}`
+
 // Abstract header. All wiki-specific data (nav items, site name, translations,
 // base path, Ast logo) is injected via props so this file imports nothing from
 // outside the design system.
@@ -56,7 +60,7 @@ export function Header({
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className="flex min-h-44 items-center px-8"
+              className={navLink(current(key))}
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}
@@ -71,7 +75,7 @@ export function Header({
             className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12"
           >
             <Typography preset="small" fontVariant="mono" as="span">
-              <span>{s.searchButton}</span>
+              <span>{s.searchButton} </span>
               <Typography preset="small" fontVariant="mono" as="kbd">{s.searchHint}</Typography>
             </Typography>
           </button>
@@ -89,14 +93,14 @@ export function Header({
           </a>
         </div>
       </header>
-      <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 phone:hidden">
-        <nav aria-label={s.primaryNav} className="flex items-center gap-4">
+      <div className="flex items-center gap-8 border-b border-border-subtle bg-surface-page px-16 phone:hidden">
+        <nav aria-label={s.primaryNav} className="flex min-w-0 items-center gap-4 overflow-x-auto">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className="flex min-h-44 items-center px-8"
+              className={navLink(current(key))}
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}

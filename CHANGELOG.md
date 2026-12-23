@@ -1,6 +1,12 @@
 # Changelog
 ## Unreleased
 
+- Fixed: `theme.css` has its base layer again (page background, body type, links, lists, focus, print). It was dropped by 54bacc1.
+- Fixed: restored the `phone` breakpoint, the font weights, `clip-hidden`/`clip-none` and `max-w-measure`, which components use.
+- Fixed: the focused skip link sits above the header; the current header and sidebar links are marked; on phones the theme toggle stays in view; search inputs are 19px.
+- Added: tests for the base layer and the classes layouts rely on.
+- Fixed: a long `InstallCommand` wraps instead of pushing its copy button out of view; header links have no underline; `DataList` stacks name above value.
+
 - Fixed: line heights use `--text-<role>--line-height`, so they now apply; `useRail` no longer writes "expanded" over a stored collapse on load; the toggle sizes and rule animation are in `theme.css`.
 - Fixed: dark theme toggle knob and track; a collapsed rail no longer stacks the top-bar toggle; 12px top-bar labels at 340px; `rail.css` defines everything `SiteLayout` uses.
 

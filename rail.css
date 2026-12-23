@@ -10,7 +10,6 @@
 @custom-variant rail-640 (@media (min-width: 1025px) and (max-height: 640px));
 @custom-variant rail-479 (@media (min-width: 1025px) and (max-height: 479px));
 @custom-variant rail-438 (@media (min-width: 1025px) and (max-height: 438px));
-@custom-variant child-span (& > span);
 /* The rail keeps its width and the page gap shrinks. */
 @custom-variant rail-compact (
   @media (min-width: 1025px) and (max-width: 1100px)

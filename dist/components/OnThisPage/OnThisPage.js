@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../../components/Typography/Typography.js";
 const link = tv({
-    base: "flex min-h-44 items-center border-l-2 px-12 text-16 no-underline",
+    base: "flex min-h-44 items-center border-l-2 px-12 text-regular no-underline",
     variants: {
         current: {
             true: "border-accent-text-small text-accent-text-small",

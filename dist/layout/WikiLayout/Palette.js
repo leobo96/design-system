@@ -51,7 +51,7 @@ export function Palette({ lang, basePath, t, entries, searchEntries, suggestions
         }, onClick: (e) => {
             if (e.target === dialog.current)
                 dialog.current?.close();
-        }, children: _jsxs("div", { className: "flex flex-col gap-12 p-16", children: [_jsx("input", { ref: inputEl, type: "search", role: "combobox", "aria-expanded": hits.length > 0, "aria-controls": "palette-results", "aria-activedescendant": hits.length > 0 ? `palette-opt-${active}` : undefined, "aria-label": s.paletteLabel, placeholder: s.palettePlaceholder, value: q, className: "min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary", onChange: (e) => {
+        }, children: _jsxs("div", { className: "flex flex-col gap-12 p-16", children: [_jsx("input", { ref: inputEl, type: "search", role: "combobox", "aria-expanded": hits.length > 0, "aria-controls": "palette-results", "aria-activedescendant": hits.length > 0 ? `palette-opt-${active}` : undefined, "aria-label": s.paletteLabel, placeholder: s.palettePlaceholder, value: q, className: "min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary", onChange: (e) => {
                         setQ(e.target.value);
                         setActive(0);
                     }, onKeyDown: (e) => {

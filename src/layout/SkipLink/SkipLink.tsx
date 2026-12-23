@@ -13,7 +13,7 @@ export type SkipLinkProps = {
 
 export function SkipLink({ children, to = "main" }: SkipLinkProps) {
   return (
-    <a href={`#${to}`} className="clip-hidden z-bar focus:clip-none focus:absolute focus:top-4 focus:left-4 focus:p-8">
+    <a href={`#${to}`} className="clip-hidden z-50 focus:clip-none focus:bg-surface-page focus:absolute focus:top-4 focus:left-4 focus:p-8">
       <Typography
         preset="small"
         fontVariant="mono"

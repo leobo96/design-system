@@ -35,11 +35,11 @@ export function DataList({
   return (
     <ul className={dataList({ variant })}>
       {items.map((item, i) => (
-        <li key={i}>
+        <li key={i} className="flex flex-col">
           <Typography preset="small" as="span">
             {item.label}
           </Typography>
-          <Typography preset="jobTitle" as="span">
+          <Typography preset="regular" as="span">
             {item.value}
           </Typography>
         </li>
