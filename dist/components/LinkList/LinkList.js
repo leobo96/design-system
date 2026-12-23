@@ -32,7 +32,7 @@ const linkAnchor = tv({
     },
 });
 const linkTitle = tv({
-    base: "shrink-0 break-words",
+    base: "shrink-0 break-words text-regular",
     variants: {
         variant: {
             default: "font-mono phone:w-(--size-sidebar-width)",
@@ -52,7 +52,7 @@ const linkDescription = tv({
     },
 });
 const linkMeta = tv({
-    base: "shrink-0 font-mono",
+    base: "shrink-0 font-mono text-small",
     variants: {
         variant: {
             default: "text-text-secondary",
