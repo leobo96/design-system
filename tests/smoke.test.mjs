@@ -44,3 +44,12 @@ test('an installed tarball resolves the exported files', () => {
   for (const sub of ['fonts.css', 'DESIGN.md'])
     execFileSync('node', ['--input-type=module', '-e', `import.meta.resolve('@leobo96/design-system/${sub}')`], { cwd: dir })
 })
+
+test("InstallCommand leaves the command readable by screen readers", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { InstallCommand } = await import("../dist/components/InstallCommand/InstallCommand.js");
+  const html = renderToStaticMarkup(createElement(InstallCommand, { command: "npm i x" }));
+  assert.match(html, /<code[^>]*>npm i x<\/code>/);
+  assert.doesNotMatch(html.match(/<code[^>]*>/)[0], /aria-hidden/);
+});

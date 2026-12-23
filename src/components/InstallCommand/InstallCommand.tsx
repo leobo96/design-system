@@ -28,7 +28,7 @@ export function InstallCommand({
         $
       </Typography>
       <span className="min-w-0 wrap-anywhere">
-        <Typography preset="regular" fontVariant="mono" as="code" aria-hidden="true">
+        <Typography preset="regular" fontVariant="mono" as="code">
           {command}
         </Typography>
       </span>
