@@ -77,7 +77,7 @@ const linkDescription = tv({
       default: "",
       card: "",
       tight: "",
-      stacked: "",
+      stacked: "max-w-measure text-body",
     },
   },
 });

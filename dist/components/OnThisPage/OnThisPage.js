@@ -47,7 +47,7 @@ export function OnThisPage({ label, headings, variant, }) {
                     setActive(h.id);
                 }, className: link({ current: active === h.id }), children: h.title }) }, h.id))) }));
     if (variant === "dropdown")
-        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "min-h-44 cursor-pointer py-12", children: _jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "span", children: label }) }), list] }));
+        return (_jsxs("details", { className: "border border-border-subtle px-12", children: [_jsx("summary", { className: "min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary", children: _jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "span", children: label }) }), list] }));
     return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "p", children: label }), list] }));
 }
 //# sourceMappingURL=OnThisPage.js.map

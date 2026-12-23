@@ -50,7 +50,7 @@ export function Header({
           aria-label={`${siteName} — wiki home`}
           className="no-underline"
         >
-          <Typography preset="sectionHeading" fontVariant="serif" as="span">
+          <Typography preset="jobTitle" weight="semibold" fontVariant="serif" as="span">
             {siteName}<Ast />
           </Typography>
         </a>
@@ -92,13 +92,13 @@ export function Header({
         </div>
       </header>
       <div className="flex flex-wrap items-center gap-x-8 border-b border-border-subtle bg-surface-page px-8 phone:hidden">
-        <nav aria-label={s.primaryNav} className="flex min-w-0 flex-wrap items-center">
+        <nav aria-label={s.primaryNav} className="flex w-full min-w-0 flex-wrap items-center justify-between">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className={`${navLink(current(key))} max-phone:px-4`}
+              className={`${navLink(current(key))} max-phone:min-w-44 max-phone:justify-center max-phone:px-0`}
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}

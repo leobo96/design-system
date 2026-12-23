@@ -83,7 +83,7 @@ export function DocsPageLayout({
           <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col gap-24 py-24">
+      <div className="flex min-w-0 flex-1 flex-col gap-24 max-phone:gap-12 py-24">
         <div className="flex items-center justify-between gap-16 wide:hidden">
           <button
             type="button"

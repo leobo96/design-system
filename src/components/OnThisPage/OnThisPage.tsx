@@ -73,7 +73,7 @@ export function OnThisPage({
   if (variant === "dropdown")
     return (
       <details className="border border-border-subtle px-12">
-        <summary className="min-h-44 cursor-pointer py-12">
+        <summary className="min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary">
           <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">{label}</Typography>
         </summary>
         {list}
