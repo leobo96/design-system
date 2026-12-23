@@ -5,7 +5,7 @@ const link = tv({
     base: "flex min-h-44 items-center border-l-2 px-12 no-underline",
     variants: {
         current: {
-            true: "border-accent-text-small",
+            true: "border-accent-text-small font-semibold child-span:text-accent-text-small",
             false: "border-border-subtle",
         },
     },

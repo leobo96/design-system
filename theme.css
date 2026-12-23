@@ -132,6 +132,7 @@ ol {
 @custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
 @custom-variant narrow (@media (max-width: 430px));
 @custom-variant tiny (@media (max-width: 340px));
+@custom-variant child-span (& > span);
 
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {

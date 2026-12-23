@@ -35,8 +35,8 @@ const linkTitle = tv({
     base: "shrink-0",
     variants: {
         variant: {
-            default: "font-mono phone:w-sidebar-width",
-            card: "font-mono phone:w-sidebar-width",
+            default: "font-mono",
+            card: "font-mono",
             tight: "",
         },
     },

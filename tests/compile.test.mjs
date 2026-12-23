@@ -43,3 +43,17 @@ test("a consumer @theme after the import wins for its token and leaves the rest"
   assert.ok(!/--spacing-8:\s*8px/.test(out), "the site's 8px must be replaced");
   assert.match(out, /--spacing-16:\s*16px/);
 });
+
+// A consumer page rendered white with bulleted lists when the base layer was
+// dropped and nothing failed: pin the base rules and the utilities layouts use.
+test("the base layer styles the page", () => {
+  const out = compile();
+  assert.match(out, /body\s*\{[^}]*background:\s*var\(--color-surface-page\)/);
+  assert.match(out, /ul,\s*ol\s*\{[^}]*list-style:\s*none/);
+});
+
+test("the classes the layouts rely on produce CSS", () => {
+  const out = compile('@source inline("phone:flex phone:hidden clip-hidden clip-none max-w-measure font-semibold z-50");');
+  for (const cls of ["phone\\\\:flex", "phone\\\\:hidden", "clip-hidden", "clip-none", "max-w-measure", "font-semibold", "z-50"])
+    assert.match(out, new RegExp(`\\.${cls}[\\s,{:]`), `no CSS for ${cls}`);
+});
