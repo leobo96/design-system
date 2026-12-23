@@ -92,7 +92,8 @@ ol {
 /* Skip target (review94): main takes focus from the skip link;
    no outline around the whole column — the visible skip link
    was the indicator. */
-#main:focus {
+#main:focus,
+#page-title:focus {
   outline: none;
 }
 

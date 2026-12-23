@@ -5,7 +5,7 @@ const dataList = tv({
     base: "flex flex-col",
     variants: {
         variant: {
-            default: "gap-8",
+            default: "gap-12",
             compact: "gap-4",
         },
     },
@@ -17,6 +17,6 @@ const dataList = tv({
  * Use `variant="compact"` for tighter spacing.
  */
 export function DataList({ items, variant = "default", }) {
-    return (_jsx("ul", { className: dataList({ variant }), children: items.map((item, i) => (_jsxs("li", { className: "flex flex-col", children: [_jsx(Typography, { preset: "small", as: "span", children: item.label }), _jsx(Typography, { preset: "regular", as: "span", children: item.value })] }, i))) }));
+    return (_jsx("ul", { className: dataList({ variant }), children: items.map((item, i) => (_jsxs("li", { className: "flex flex-col", children: [_jsx(Typography, { preset: "small", fontVariant: "mono", tone: "secondary", as: "span", children: item.label }), _jsx(Typography, { preset: "body", as: "span", children: item.value })] }, i))) }));
 }
 //# sourceMappingURL=DataList.js.map

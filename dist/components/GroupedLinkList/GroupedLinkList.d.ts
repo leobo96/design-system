@@ -20,7 +20,7 @@ export type GroupedLinkListGroup = {
 export declare function GroupedLinkList({ groups, items, variant, titlePreset, titleClassName, descriptionClassName, }: {
     groups?: GroupedLinkListGroup[];
     items?: GroupedLinkListItem[];
-    variant?: "default" | "card" | "tight";
+    variant?: "default" | "card" | "tight" | "stacked";
     titlePreset?: Role;
     titleClassName?: string;
     descriptionClassName?: string;

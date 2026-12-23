@@ -38,7 +38,7 @@ export function GroupedLinkList({
 }: {
   groups?: GroupedLinkListGroup[];
   items?: GroupedLinkListItem[];
-  variant?: "default" | "card" | "tight";
+  variant?: "default" | "card" | "tight" | "stacked";
   titlePreset?: Role;
   titleClassName?: string;
   descriptionClassName?: string;

@@ -29,6 +29,7 @@ const linkList = tv({
       default: "gap-4",
       card: "gap-8",
       tight: "gap-2",
+      stacked: "gap-4",
     },
   },
 });
@@ -40,6 +41,7 @@ const linkItem = tv({
       default: "",
       card: "",
       tight: "",
+      stacked: "",
     },
   },
 });
@@ -51,6 +53,7 @@ const linkAnchor = tv({
       default: "phone:flex-row phone:items-baseline phone:gap-16",
       card: "phone:flex-row phone:items-baseline phone:gap-16 p-16 bg-surface-card rounded-2",
       tight: "phone:flex-row phone:items-baseline phone:gap-8 py-8",
+      stacked: "",
     },
   },
 });
@@ -59,20 +62,22 @@ const linkTitle = tv({
   base: "shrink-0",
   variants: {
     variant: {
-      default: "font-mono",
-      card: "font-mono",
+      default: "font-mono text-regular",
+      card: "font-mono text-regular",
       tight: "",
+      stacked: "font-mono text-regular",
     },
   },
 });
 
 const linkDescription = tv({
-  base: "flex-1 text-text-secondary",
+  base: "min-w-0 flex-1 text-text-secondary",
   variants: {
     variant: {
       default: "",
       card: "",
       tight: "",
+      stacked: "",
     },
   },
 });
@@ -84,6 +89,7 @@ const linkMeta = tv({
       default: "text-text-secondary",
       card: "text-text-secondary",
       tight: "text-text-secondary",
+      stacked: "text-text-secondary",
     },
   },
 });
@@ -93,14 +99,14 @@ const linkMeta = tv({
  *
  * Each item renders as `<li><a>...</a></li>` inside a `<ul>`.
  * Use `variant` to control density: `default` (gap-4), `card` (gap-8 + padded),
- * or `tight` (gap-2).
+ * `tight` (gap-2), or `stacked` (description under the title at every width).
  */
 export function LinkList({
   items,
   variant = "default",
 }: {
   items: LinkItem[];
-  variant?: "default" | "card" | "tight";
+  variant?: "default" | "card" | "tight" | "stacked";
 }) {
   return (
     <ul className={linkList({ variant })}>
@@ -131,7 +137,7 @@ export function LinkList({
             ) : null}
             {item.meta ? (
               <span className={linkMeta({ variant })}>
-                <Typography preset={item.metaPreset ?? "small"} fontVariant="mono" as="span">
+                <Typography preset={item.metaPreset ?? "small"} fontVariant="mono" tone="secondary" as="span">
                   {item.meta}
                 </Typography>
               </span>

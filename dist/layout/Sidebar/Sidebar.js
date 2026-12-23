@@ -17,7 +17,7 @@ const link = tv({
  * the href of the current page.
  */
 export function Sidebar({ label, groups, current, }) {
-    return (_jsx("nav", { "aria-label": label, className: "flex flex-col gap-16", children: groups.map((g) => (_jsxs("details", { open: g.items.some((i) => i.href === current) || g.items.length < 2, children: [_jsx("summary", { className: "flex min-h-44 cursor-pointer items-center", children: _jsx(Typography, { preset: "regular", uppercase: true, fontVariant: "mono", as: "span", children: g.title }) }), _jsx("ul", { className: "flex flex-col", children: g.items.map((i) => {
+    return (_jsx("nav", { "aria-label": label, className: "flex flex-col gap-16", children: groups.map((g) => (_jsxs("details", { open: g.items.some((i) => i.href === current) || g.items.length < 2, children: [_jsx("summary", { className: "min-h-44 cursor-pointer py-12", children: _jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "span", children: g.title }) }), _jsx("ul", { className: "flex flex-col", children: g.items.map((i) => {
                         const on = i.href === current;
                         return (_jsx("li", { children: _jsx("a", { href: i.href, "aria-current": on ? "page" : undefined, className: link({ current: on }), children: _jsx(Typography, { preset: "regular", fontVariant: i.mono ? "mono" : "inherit", as: "span", children: i.label }) }) }, i.href));
                     }) })] }, g.id))) }));

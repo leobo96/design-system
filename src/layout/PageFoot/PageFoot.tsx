@@ -21,7 +21,7 @@ export function PageFoot<T extends string = string>({ lang, t, updated, editHref
       {editHref ? (
         <span className="inline-flex min-h-44 items-center">
           <ExternalLink href={editHref}>
-            {s.editPage} ↗ <Icon id="external" />
+            {s.editPage} <Icon id="external" />
           </ExternalLink>
         </span>
       ) : null}

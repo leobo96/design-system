@@ -44,17 +44,30 @@ const typography = tv({
     uppercase: {
       true: "uppercase",
     },
+    tone: {
+      primary: "text-text-primary",
+      secondary: "text-text-secondary",
+      accent: "text-accent-text-small",
+      inherit: "",
+    },
+    weight: {
+      normal: "font-normal",
+      semibold: "font-semibold",
+    },
+    spaced: {
+      true: "tracking-80",
+    },
     role: {
       // Size buckets
-      tiny: "text-tiny text-text-primary",
-      small: "text-small text-text-primary",
-      regular: "text-regular text-text-primary",
+      tiny: "text-tiny",
+      small: "text-small",
+      regular: "text-regular",
 
       // Fluid / clamped sizes
-      body: "text-body text-text-primary",
-      jobTitle: "text-jobTitle text-text-primary",
-      sectionHeading: "text-sectionHeading text-text-primary",
-      name: "text-name text-text-primary",
+      body: "text-body",
+      jobTitle: "text-jobTitle",
+      sectionHeading: "text-sectionHeading",
+      name: "text-name",
     },
   },
   compoundVariants: [
@@ -66,7 +79,7 @@ const typography = tv({
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
 
 /** The role's classes, used internally by the Typography component. Not exported: consumers render `<Typography preset="role">` instead of applying role classes to a plain element. */
-const typeRole = (role: Role) => typography({ role });
+const typeRole = (role: Role) => typography({ role, tone: "primary" });
 
 export type TypographyProps<T extends ElementType = "p"> = {
   preset: Role;
@@ -76,6 +89,12 @@ export type TypographyProps<T extends ElementType = "p"> = {
   italic?: boolean;
   /** Render text in uppercase. Orthogonal to role and fontVariant. */
   uppercase?: boolean;
+  /** Ink. Default "primary"; "inherit" takes the wrapper's colour. */
+  tone?: "primary" | "secondary" | "accent" | "inherit";
+  /** Set only to override the element's own weight (headings are bold by default). */
+  weight?: "normal" | "semibold";
+  /** Wide tracking, for uppercase mono labels. */
+  spaced?: boolean;
   /** Render on a dark surface in light theme: overrides the role's colour to `text-text-on-dark`. */
   light?: boolean;
   /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */
@@ -94,6 +113,9 @@ export function Typography<T extends ElementType = "p">({
   italic = false,
   uppercase = false,
   light = false,
+  tone = "primary",
+  weight,
+  spaced = false,
   as,
   ...props
 }: TypographyProps<T>) {
@@ -102,7 +124,7 @@ export function Typography<T extends ElementType = "p">({
     <Tag
       {...props}
       className={cx(
-        typography({ fontVariant, italic, uppercase, role: preset }),
+        typography({ fontVariant, italic, uppercase, role: preset, tone, weight, spaced }),
         light && "text-text-on-dark",
       )}
     />

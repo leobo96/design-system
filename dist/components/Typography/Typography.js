@@ -36,16 +36,29 @@ const typography = tv({
         uppercase: {
             true: "uppercase",
         },
+        tone: {
+            primary: "text-text-primary",
+            secondary: "text-text-secondary",
+            accent: "text-accent-text-small",
+            inherit: "",
+        },
+        weight: {
+            normal: "font-normal",
+            semibold: "font-semibold",
+        },
+        spaced: {
+            true: "tracking-80",
+        },
         role: {
             // Size buckets
-            tiny: "text-tiny text-text-primary",
-            small: "text-small text-text-primary",
-            regular: "text-regular text-text-primary",
+            tiny: "text-tiny",
+            small: "text-small",
+            regular: "text-regular",
             // Fluid / clamped sizes
-            body: "text-body text-text-primary",
-            jobTitle: "text-jobTitle text-text-primary",
-            sectionHeading: "text-sectionHeading text-text-primary",
-            name: "text-name text-text-primary",
+            body: "text-body",
+            jobTitle: "text-jobTitle",
+            sectionHeading: "text-sectionHeading",
+            name: "text-name",
         },
     },
     compoundVariants: [
@@ -54,15 +67,15 @@ const typography = tv({
     ],
 });
 /** The role's classes, used internally by the Typography component. Not exported: consumers render `<Typography preset="role">` instead of applying role classes to a plain element. */
-const typeRole = (role) => typography({ role });
+const typeRole = (role) => typography({ role, tone: "primary" });
 /**
  * Every textual element without a box of its own renders here: the role carries
  * size and line-height. Font-family comes from fontVariant; style from italic/
  * uppercase; colour from the role's text-* utility. It takes no className and
  * no layout: wrap it in an element that carries the layout.
  */
-export function Typography({ preset, fontVariant = "serif", italic = false, uppercase = false, light = false, as, ...props }) {
+export function Typography({ preset, fontVariant = "serif", italic = false, uppercase = false, light = false, tone = "primary", weight, spaced = false, as, ...props }) {
     const Tag = as ?? "p";
-    return (_jsx(Tag, { ...props, className: cx(typography({ fontVariant, italic, uppercase, role: preset }), light && "text-text-on-dark") }));
+    return (_jsx(Tag, { ...props, className: cx(typography({ fontVariant, italic, uppercase, role: preset, tone, weight, spaced }), light && "text-text-on-dark") }));
 }
 //# sourceMappingURL=Typography.js.map

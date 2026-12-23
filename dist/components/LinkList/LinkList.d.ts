@@ -24,10 +24,10 @@ export type LinkItem = {
  *
  * Each item renders as `<li><a>...</a></li>` inside a `<ul>`.
  * Use `variant` to control density: `default` (gap-4), `card` (gap-8 + padded),
- * or `tight` (gap-2).
+ * `tight` (gap-2), or `stacked` (description under the title at every width).
  */
 export declare function LinkList({ items, variant, }: {
     items: LinkItem[];
-    variant?: "default" | "card" | "tight";
+    variant?: "default" | "card" | "tight" | "stacked";
 }): import("react").JSX.Element;
 //# sourceMappingURL=LinkList.d.ts.map

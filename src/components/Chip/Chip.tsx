@@ -3,10 +3,10 @@ import { tv, type VariantProps } from "tailwind-variants/lite";
 import { Typography } from "../Typography/Typography";
 
 const chip = tv({
-  base: "inline-block rounded-2 border border-border-subtle px-8 py-2",
+  base: "inline-flex rounded-2 border border-border-subtle px-8 py-2",
   variants: {
     variant: {
-      default: "",
+      default: "text-text-secondary",
       guide: "border-current text-accent-text-small",
     },
   },
@@ -20,7 +20,7 @@ export type ChipProps = VariantProps<typeof chip> & {
 export function Chip({ variant, children }: ChipProps) {
   return (
     <span className={chip({ variant })}>
-      <Typography preset="small" fontVariant="mono" as="span">{children}</Typography>
+      <Typography preset="small" fontVariant="mono" uppercase spaced tone="inherit" as="span">{children}</Typography>
     </span>
   );
 }
