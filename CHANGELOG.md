@@ -1,6 +1,8 @@
 # Changelog
 ## Unreleased
 
+- Fixed: at tablet width the header uses the two-row layout; the wordmark no longer wraps and nothing is pushed off screen.
+
 - Added: `Typography` takes `tone`, `weight` and `spaced`; defaults keep today's output. `LinkList` and `GroupedLinkList` have a `stacked` variant.
 - Changed (docs components only): labels are small uppercase mono in secondary ink; chips are compact; buttons have no grey fill; `DocsPageLayout` no longer prints the `where` line (the breadcrumb and chip say it); collapsed groups show a disclosure marker.
 - Changed: on phones the theme toggle sits in the top bar and the links fit one row; the programmatically focused page title has no outline.

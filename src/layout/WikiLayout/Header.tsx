@@ -44,17 +44,17 @@ export function Header({
 
   return (
     <>
-      <header className="h-[56px] sticky top-0 z-40 flex items-center gap-24 max-phone:gap-8 border-b border-border-subtle bg-surface-page px-16">
+      <header className="h-[56px] sticky top-0 z-40 flex items-center gap-24 max-phone:gap-8 tablet:gap-8 border-b border-border-subtle bg-surface-page px-16">
         <a
           href={`${basePath()}/${lang}`}
           aria-label={`${siteName} — wiki home`}
-          className="no-underline"
+          className="shrink-0 whitespace-nowrap no-underline"
         >
           <Typography preset="jobTitle" weight="semibold" fontVariant="serif" as="span">
             {siteName}<Ast />
           </Typography>
         </a>
-        <nav aria-label={s.primaryNav} className="hidden items-center gap-4 phone:flex">
+        <nav aria-label={s.primaryNav} className="flex items-center gap-4 max-phone:hidden tablet:hidden">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
@@ -91,8 +91,8 @@ export function Header({
           </a>
         </div>
       </header>
-      <div className="flex flex-wrap items-center gap-x-8 border-b border-border-subtle bg-surface-page px-8 phone:hidden">
-        <nav aria-label={s.primaryNav} className="flex w-full min-w-0 flex-wrap items-center justify-between">
+      <div className="flex flex-wrap items-center gap-x-8 border-b border-border-subtle bg-surface-page px-8 hidden max-phone:flex tablet:flex">
+        <nav aria-label={s.primaryNav} className="flex w-full min-w-0 flex-wrap items-center justify-between tablet:justify-start tablet:gap-8">
           {navItems.map(([key, labelKey]) => (
             <a
               key={key}
