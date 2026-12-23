@@ -8,7 +8,6 @@ import { ExternalLink } from "../../components/ExternalLink/ExternalLink.js";
 import { MilanTime } from "../../components/MilanTime/MilanTime.js";
 import { SignatureRule } from "../../components/SignatureRule/SignatureRule.js";
 import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle.js";
-import { Typography } from "../../components/Typography/Typography.js";
 import { Rail } from "../Rail/Rail.js";
 const RAIL_MARK = "flex min-h-44 min-w-44 flex-col items-start justify-center font-serif text-sectionHeading font-semibold text-text-primary no-underline rail-collapsed:text-body rail-collapsed:whitespace-nowrap";
 const RAIL_NOTE = "font-serif text-regular font-normal italic text-text-secondary";
@@ -38,6 +37,6 @@ export function Navigation({ activeId, theme, railExpanded, onToggleTheme, onTog
                                 ? RAIL_NAV_CURRENT
                                 : RAIL_NAV_REST), href: `#${item.id}`, "aria-current": !topbar && activeId === item.id ? "true" : undefined, onClick: () => onNavigate(item.id), children: _jsx("span", { children: item.label }) }, item.id))) }), _jsxs("div", { className: cx(RAIL_BLOCK, "rail-438:pb-12"), id: "rail-elsewhere", children: [_jsx("div", { className: RAIL_LABEL_PLACE, children: _jsx("div", { className: RAIL_LABEL_LOOK, children: _jsx("div", { className: RAIL_LABEL_PAD, children: _jsx("span", { className: RAIL_LABEL_TEXT, "aria-hidden": "true", children: "Elsewhere" }) }) }) }), aboutLinks.map((link) => (_jsxs(ExternalLink, { href: link.href, className: RAIL_ELSEWHERE_LINK, children: [_jsx("span", { children: link.label }), _jsx("span", { "aria-hidden": "true", children: "\u2197" })] }, link.href)))] })] }), _jsx("header", { className: BAR_PLACE, children: _jsx("div", { className: BAR_LOOK, children: _jsxs("div", { className: BAR_ROW, children: [_jsx("nav", { className: cx(BAR_NAV), "aria-label": "Sections", children: navItems
                                     .filter((item) => item.id !== "home")
-                                    .map((item) => (_jsx("a", { className: cx(BAR_LINK), href: `#${item.id}`, "aria-current": topbar && activeId === item.id ? "true" : undefined, onClick: () => onNavigate(item.id), children: _jsx(Typography, { preset: "small", fontVariant: "mono", as: "span", children: item.label }) }, item.id))) }), _jsx(ThemeToggle, { theme: theme, onToggleTheme: onToggleTheme, placement: "bar" })] }) }) })] }));
+                                    .map((item) => (_jsx("a", { className: cx(BAR_LINK), href: `#${item.id}`, "aria-current": topbar && activeId === item.id ? "true" : undefined, onClick: () => onNavigate(item.id), children: _jsx("span", { children: item.label }) }, item.id))) }), _jsx(ThemeToggle, { theme: theme, onToggleTheme: onToggleTheme, placement: "bar" })] }) }) })] }));
 }
 //# sourceMappingURL=Navigation.js.map

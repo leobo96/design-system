@@ -1,6 +1,8 @@
 # Changelog
 ## Unreleased
 
+- Fixed: dark theme toggle knob and track; a collapsed rail no longer stacks the top-bar toggle; 12px top-bar labels at 340px; `rail.css` defines everything `SiteLayout` uses.
+
 - Layout: `Rail` (fixed side rail with collapse toggle and overflow cue; `head`, `children` and `foot` slots) and `useRail` (collapse state persisted under `RAIL_STORAGE_KEY`). `Navigation` composes `Rail`; its props are unchanged.
 - `rail.css`: the rail variants, page frame and rail type roles, plus `@source` for the package. Import it after `theme.css`.
 - Fixed: the theme toggle and clock sat inside the overflow cue, hidden above 438px of height.
