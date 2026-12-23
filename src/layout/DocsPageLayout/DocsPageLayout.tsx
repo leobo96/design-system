@@ -98,7 +98,7 @@ export function DocsPageLayout({
         <dialog
           ref={drawer}
           aria-label={s.sections}
-          className="m-0 h-screen max-h-screen w-[256px] max-w-full overflow-y-auto bg-surface-page p-16 text-text-primary backdrop:bg-surface-dark/60"
+          className="m-0 h-screen max-h-screen w-[256px] max-w-full overflow-y-auto border-0 border-r border-border-subtle bg-surface-page p-16 text-text-primary backdrop:bg-surface-dark/60"
           onClick={(e) => {
             if (e.target === drawer.current) drawer.current?.close()
           }}
