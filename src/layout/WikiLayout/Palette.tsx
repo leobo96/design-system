@@ -93,7 +93,7 @@ export function Palette({
           aria-label={s.paletteLabel}
           placeholder={s.palettePlaceholder}
           value={q}
-          className="min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary"
+          className="min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-regular text-text-primary"
           onChange={(e) => {
             setQ(e.target.value)
             setActive(0)

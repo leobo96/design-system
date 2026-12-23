@@ -56,7 +56,7 @@ export function Header({
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className="flex min-h-44 items-center px-8"
+              className="flex min-h-44 items-center px-8 no-underline"
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}
@@ -71,7 +71,7 @@ export function Header({
             className="flex min-h-44 items-center gap-8 rounded-2 border border-border-subtle px-12"
           >
             <Typography preset="small" fontVariant="mono" as="span">
-              <span>{s.searchButton}</span>
+              <span>{s.searchButton} </span>
               <Typography preset="small" fontVariant="mono" as="kbd">{s.searchHint}</Typography>
             </Typography>
           </button>
@@ -83,7 +83,7 @@ export function Header({
             hrefLang={otherLang}
             lang={otherLang}
             aria-label={`${s.languageLabel}: ${otherLang.toUpperCase()}`}
-            className="flex min-h-44 items-center px-8"
+            className="flex min-h-44 items-center px-8 no-underline"
           >
             <Typography preset="small" fontVariant="mono" as="span">{otherLang.toUpperCase()}</Typography>
           </a>
@@ -96,7 +96,7 @@ export function Header({
               key={key}
               href={`${basePath()}/${lang}/${key}`}
               aria-current={current(key) ? 'page' : undefined}
-              className="flex min-h-44 items-center px-8"
+              className="flex min-h-44 items-center px-8 no-underline"
             >
               <Typography preset="regular" fontVariant="mono" as="span">
                 {s[labelKey]}

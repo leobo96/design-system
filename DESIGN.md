@@ -122,6 +122,9 @@ scales:
     120: "0.12em"
     140: "0.14em"
   font-weight:
+    normal: "400"
+    semibold: "600"
+    bold: "700"
   radius:
     1: "1px"
     2: "2px"
@@ -373,6 +376,9 @@ role to markup and never passes raw sizes.
 | tracking | `80` | `0.08em` |
 | tracking | `120` | `0.12em` |
 | tracking | `140` | `0.14em` |
+| font-weight | `normal` | `400` |
+| font-weight | `semibold` | `600` |
+| font-weight | `bold` | `700` |
 | radius | `1` | `1px` |
 | radius | `2` | `2px` |
 | radius | `4` | `4px` |
