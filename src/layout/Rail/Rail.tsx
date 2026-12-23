@@ -28,7 +28,7 @@ const RAIL_BOX_LAYOUT =
   "fixed top-0 left-rail-left z-40 grid h-(--size-rail-height) w-(--size-rail-width) max-rail:hidden print:hidden!";
 const RAIL_BOX_TRANSITION = "transition-rail-box duration-280 ease-out";
 const RAIL_SCROLLER =
-  "font-mono text-regular leading-(--text-regular--leading) rail-compact:text-small overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
+  "font-mono text-regular rail-compact:text-small overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
 const RAIL_ROW =
   "box-border flex min-h-full flex-col justify-between gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
 const RAIL_HEAD =
@@ -114,7 +114,7 @@ export function Rail({
                   <span aria-hidden="true">
                     {expanded ? "Collapse" : "Expand"}
                   </span>
-                  <span className={cx("-translate-y-2 font-serif text-body italic leading-(--text-small--leading)")} aria-hidden="true">
+                  <span className={cx("-translate-y-2 font-serif text-body italic leading-(--text-small--line-height)")} aria-hidden="true">
                     {expanded ? "›" : "‹"}
                   </span>
                 </span>

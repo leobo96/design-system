@@ -1,6 +1,7 @@
 # Changelog
 ## Unreleased
 
+- Fixed: line heights use `--text-<role>--line-height`, so they now apply; `useRail` no longer writes "expanded" over a stored collapse on load; the toggle sizes and rule animation are in `theme.css`.
 - Fixed: dark theme toggle knob and track; a collapsed rail no longer stacks the top-bar toggle; 12px top-bar labels at 340px; `rail.css` defines everything `SiteLayout` uses.
 
 - Layout: `Rail` (fixed side rail with collapse toggle and overflow cue; `head`, `children` and `foot` slots) and `useRail` (collapse state persisted under `RAIL_STORAGE_KEY`). `Navigation` composes `Rail`; its props are unchanged.

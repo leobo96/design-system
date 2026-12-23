@@ -87,7 +87,7 @@ export function Navigation({
             href="#home"
             onClick={() => onNavigate("home")}
           >
-            <span className="leading-(--text-sectionHeading--leading)">
+            <span className="leading-(--text-sectionHeading--line-height)">
               {signature.mark}
             </span>
             <span className="mt-8 rail-479:mt-4">

@@ -32,12 +32,6 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Off-scale steps the rail toggle and signature rule need. */
-  --spacing-3: 3px;
-  --spacing-14: 14px;
-  --spacing-18: 18px;
-  --spacing-36: 36px;
-
   --color-scrollbar-thumb: color-mix(
     in oklch,
     var(--color-text-secondary) 45%,
@@ -82,15 +76,6 @@
   --transition-property-rail-box: width, left;
   --transition-property-grid-columns: grid-template-columns;
 
-  --animate-rule-draw: rail-rule-draw 500ms var(--ease-out) 120ms both;
-  @keyframes rail-rule-draw {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
 }
 
 @media (min-width: 1025px) and (max-width: 1100px) {

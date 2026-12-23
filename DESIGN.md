@@ -58,14 +58,18 @@ spacing:
   space-0: 0px
   space-1: 1px
   space-2: 2px
+  space-3: 3px
   space-4: 4px
   space-8: 8px
   space-12: 12px
+  space-14: 14px
   space-16: 16px
+  space-18: 18px
   space-20: 20px
   space-24: 24px
   space-28: 28px
   space-32: 32px
+  space-36: 36px
   space-40: 40px
   space-44: 44px
   space-48: 48px
@@ -95,19 +99,19 @@ scales:
   text:
   text-role:
     tiny: "12px"
-    tiny--leading: "1.2"
+    tiny--line-height: "1.2"
     small: "13px"
-    small--leading: "1.3"
+    small--line-height: "1.3"
     regular: "14px"
-    regular--leading: "1.35"
+    regular--line-height: "1.35"
     body: "clamp(18px, 4vw, 19px)"
-    body--leading: "1.5"
+    body--line-height: "1.5"
     jobTitle: "clamp(21px, 2.6vw, 26px)"
-    jobTitle--leading: "1.1"
+    jobTitle--line-height: "1.1"
     sectionHeading: "clamp(27px, 4vw, 30px)"
-    sectionHeading--leading: "1.1"
+    sectionHeading--line-height: "1.1"
     name: "clamp(44px, 6vw, 64px)"
-    name--leading: "1.0"
+    name--line-height: "1.0"
   leading:
   tracking:
     0: "0em"
@@ -294,14 +298,18 @@ role to markup and never passes raw sizes.
 | `space-0` | 0px |
 | `space-1` | 1px |
 | `space-2` | 2px |
+| `space-3` | 3px |
 | `space-4` | 4px |
 | `space-8` | 8px |
 | `space-12` | 12px |
+| `space-14` | 14px |
 | `space-16` | 16px |
+| `space-18` | 18px |
 | `space-20` | 20px |
 | `space-24` | 24px |
 | `space-28` | 28px |
 | `space-32` | 32px |
+| `space-36` | 36px |
 | `space-40` | 40px |
 | `space-44` | 44px |
 | `space-48` | 48px |
@@ -345,19 +353,19 @@ role to markup and never passes raw sizes.
 | Group | Token | Value |
 |---|---|---|
 | text-role | `tiny` | `12px` |
-| text-role | `tiny--leading` | `1.2` |
+| text-role | `tiny--line-height` | `1.2` |
 | text-role | `small` | `13px` |
-| text-role | `small--leading` | `1.3` |
+| text-role | `small--line-height` | `1.3` |
 | text-role | `regular` | `14px` |
-| text-role | `regular--leading` | `1.35` |
+| text-role | `regular--line-height` | `1.35` |
 | text-role | `body` | `clamp(18px, 4vw, 19px)` |
-| text-role | `body--leading` | `1.5` |
+| text-role | `body--line-height` | `1.5` |
 | text-role | `jobTitle` | `clamp(21px, 2.6vw, 26px)` |
-| text-role | `jobTitle--leading` | `1.1` |
+| text-role | `jobTitle--line-height` | `1.1` |
 | text-role | `sectionHeading` | `clamp(27px, 4vw, 30px)` |
-| text-role | `sectionHeading--leading` | `1.1` |
+| text-role | `sectionHeading--line-height` | `1.1` |
 | text-role | `name` | `clamp(44px, 6vw, 64px)` |
-| text-role | `name--leading` | `1.0` |
+| text-role | `name--line-height` | `1.0` |
 | tracking | `0` | `0em` |
 | tracking | `20` | `0.02em` |
 | tracking | `30` | `0.03em` |

@@ -42,9 +42,9 @@
   --ease-*: initial;
 
   /* Typography convention: every --text-<role> token defines font-size, and
-     every --text-<role>--leading token defines line-height. Tailwind's text-<role>
+     every --text-<role>--line-height token defines line-height. Tailwind's text-<role>
      utility automatically applies both (via __leading). Never use inline
-     __leading-[N] or leading-N classes — always declare a --text-<role>--leading
+     __leading-[N] or leading-N classes — always declare a --text-<role>--line-height
      token and use text-<role>. Font-family comes from fontVariant prop or
      element class (font-serif, font-mono), never from the text token itself. */
 
@@ -89,14 +89,18 @@
   --spacing-0: 0px;
   --spacing-1: 1px;
   --spacing-2: 2px;
+  --spacing-3: 3px;
   --spacing-4: 4px;
   --spacing-8: 8px;
   --spacing-12: 12px;
+  --spacing-14: 14px;
   --spacing-16: 16px;
+  --spacing-18: 18px;
   --spacing-20: 20px;
   --spacing-24: 24px;
   --spacing-28: 28px;
   --spacing-32: 32px;
+  --spacing-36: 36px;
   --spacing-40: 40px;
   --spacing-44: 44px;
   --spacing-48: 48px;
@@ -134,6 +138,15 @@
 
   /* Motion */
   --transition-duration-hover: 150ms;
+  --animate-rule-draw: rule-draw 500ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+  @keyframes rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Typography presets: only the 7 Typography component presets survive.
@@ -141,19 +154,19 @@
      Consumers render `<Typography preset="role">` instead of referencing
      `--text-<role>` tokens directly. */
   --text-tiny: 12px;
-  --text-tiny--leading: 1.2;
+  --text-tiny--line-height: 1.2;
   --text-small: 13px;
-  --text-small--leading: 1.3;
+  --text-small--line-height: 1.3;
   --text-regular: 14px;
-  --text-regular--leading: 1.35;
+  --text-regular--line-height: 1.35;
   --text-body: clamp(18px, 4vw, 19px);
-  --text-body--leading: 1.5;
+  --text-body--line-height: 1.5;
   --text-jobTitle: clamp(21px, 2.6vw, 26px);
-  --text-jobTitle--leading: 1.1;
+  --text-jobTitle--line-height: 1.1;
   --text-sectionHeading: clamp(27px, 4vw, 30px);
-  --text-sectionHeading--leading: 1.1;
+  --text-sectionHeading--line-height: 1.1;
   --text-name: clamp(44px, 6vw, 64px);
-  --text-name--leading: 1.0;
+  --text-name--line-height: 1.0;
 }
 
 /* --- Tokens: dark (full remap, accents desaturated ~20%) ---------- */

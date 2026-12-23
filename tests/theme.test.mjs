@@ -10,17 +10,17 @@ const SITE_ONLY_EXACT = ["--scale-mark", "--scale-mark-compact", "--transition-p
 // Core tokens that contain deny-listed words but are shared design-system roles (not site-only).
 const STACK_CORE_TOKENS = [
   "--text-stackTitle", "--text-stackLabel",
-  "--text-stackName", "--text-stackName--leading",
+  "--text-stackName", "--text-stackName--line-height",
   "--text-railHeading", "--text-railMark", "--text-railNote",
   "--text-railText", "--text-railMarkLink", "--text-railToggle",
   "--text-railChevron", "--text-railCue",
-  "--text-heroLine", "--text-heroLine--leading",
-  "--text-heroLineBlock", "--text-heroLineBlock--leading",
-  "--text-stackGroupBlock", "--text-stackGroupBlock--leading",
-  "--text-stackLineBlock", "--text-stackLineBlock--leading",
+  "--text-heroLine", "--text-heroLine--line-height",
+  "--text-heroLineBlock", "--text-heroLineBlock--line-height",
+  "--text-stackGroupBlock", "--text-stackGroupBlock--line-height",
+  "--text-stackLineBlock", "--text-stackLineBlock--line-height",
 ];
 // Scale as committed in the site at 68bb7ff (the site's uncommitted --size-* split is not in it).
-const SCALE = [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 44, 48, 56, 64, 72];
+const SCALE = [0, 1, 2, 3, 4, 8, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72];
 
 const blocks = (re) => [...css.matchAll(re)].map((m) => m[1]);
 const themeBody = blocks(/@theme static \{([\s\S]*?)\n\}/g).join("\n");
