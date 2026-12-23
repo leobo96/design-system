@@ -1,6 +1,6 @@
 # Site-only
 
-What stays in `leobo96.github.io` (extracted at `68bb7ff`) and is not in `theme.css`. The site keeps declaring these in its own `@theme` after importing the package. Names that match the boundary deny-list (`rail`, `hero`, `stack`, `mark-`, `tile`, `cinema`, `plannix`, `page-margin`, `page-gap`, `page-max`, `content-max`) are definite; the rest are **borderline** (used by one site component) and are listed for Leo to rule on: moving one into the core later is a minor release.
+What stays in `leobo96.github.io` (extracted at `68bb7ff`) and is not in `theme.css`. The site keeps declaring these in its own `@theme` after importing the package. The rail variants, rail type roles and page frame now ship in the package's `rail.css`, so a site that imports it does not declare them. Names that match the boundary deny-list (`rail`, `hero`, `stack`, `mark-`, `tile`, `cinema`, `plannix`, `page-margin`, `page-gap`, `page-max`, `content-max`) are definite; the rest are **borderline** (used by one site component) and are listed for Leo to rule on: moving one into the core later is a minor release.
 
 ## mark (deny-list)
 
