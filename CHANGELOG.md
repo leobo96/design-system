@@ -1,6 +1,7 @@
 # Changelog
 ## Unreleased
 
+- Fixed: the phone sections drawer has a hairline edge instead of the browser's black border.
 - Fixed: at tablet width the header uses the two-row layout; the wordmark no longer wraps and nothing is pushed off screen.
 
 - Added: `Typography` takes `tone`, `weight` and `spaced`; defaults keep today's output. `LinkList` and `GroupedLinkList` have a `stacked` variant.
