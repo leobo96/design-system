@@ -1,11 +1,10 @@
 // Site layout: document shell. Delegates <html><head><body> to Layout from
 // the design system; the caller supplies site-specific head (theme-color,
 // theme boot script, HeadContent) and body scripts (Scripts).
-// Navigation (header/rail), Colophon (footer), skip link and the page grid
-// live here — children render inside <main>.
+// The header bar, footer and skip link live here; children render inside an
+// unconstrained <main>, so a page can run full width.
 // All data is injected via props; no import from outside the design system.
 import type { ReactNode } from "react";
-import { cx } from "tailwind-variants/lite";
 import { Layout } from "../Layout/Layout";
 import { Navigation } from "./Navigation";
 import { Colophon } from "./Colophon";
@@ -25,8 +24,6 @@ export type SiteLayoutProps = {
   footerColophon: string;
   theme: "light" | "dark";
   toggleTheme: () => void;
-  railExpanded: boolean;
-  toggleRail: () => void;
   activeId: string;
   handleNavigate: (id: string) => void;
 };
@@ -34,8 +31,7 @@ export type SiteLayoutProps = {
 /**
  * Site layout shell. Renders the document skeleton via design-system Layout
  * and injects site-specific <head> (color-scheme, theme-color, boot script)
- * and body scripts. Navigation (header/rail), Colophon (footer), skip link
- * and the page grid live here — children render inside <main>.
+ * and body scripts, then the header bar, <main> and the footer.
  */
 export function SiteLayout({
   children,
@@ -48,28 +44,9 @@ export function SiteLayout({
   footerColophon,
   theme,
   toggleTheme,
-  railExpanded,
-  toggleRail,
   activeId,
   handleNavigate,
 }: SiteLayoutProps) {
-  const PAGE_GRID =
-    "mx-auto grid max-w-(--size-page-max) grid-cols-page justify-center gap-(--spacing-page-gap) px-28 max-rail:block max-rail:max-w-(--size-page-bar-max) max-phone:max-w-(--size-page-phone-max) max-phone:px-20 rail-compact:px-24 print:block";
-  const PAGE_GRID_TRANSITION = "transition-grid-columns duration-280 ease-out";
-
-  const navigationProps: SiteHeaderProps = {
-    activeId,
-    theme,
-    railExpanded,
-    onToggleTheme: toggleTheme,
-    onToggleRail: toggleRail,
-    onNavigate: handleNavigate,
-    topbar: false,
-    navItems,
-    aboutLinks,
-    signature,
-  };
-
   return (
     <Layout
       lang="en"
@@ -89,29 +66,23 @@ export function SiteLayout({
     >
       {/* layout-look-exception: skip-link */}
       <a
-        className={cx(
-          "sr-only print:hidden! focus:not-sr-only focus:mx-auto focus:block focus:min-h-44 focus:px-8 focus:py-12 focus:font-mono focus:text-small",
-        )}
+        className="sr-only print:hidden! focus:not-sr-only focus:mx-auto focus:block focus:min-h-44 focus:px-8 focus:py-12 focus:font-mono focus:text-small"
         href="#main"
       >
         Skip to main content
       </a>
-      {/* layout-look-exception: page-grid-transition */}
-      <div className={cx(PAGE_GRID, PAGE_GRID_TRANSITION)}>
-        <Navigation {...navigationProps} />
-        <main
-          id="main"
-          tabIndex={-1}
-          className="col-start-1 min-w-0 pb-16 max-rail:mx-auto max-rail:max-w-(--size-content-max)"
-        >
-          {children}
-        </main>
-      </div>
-      <Colophon
+      <Navigation
+        activeId={activeId}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={handleNavigate}
+        navItems={navItems}
         signature={signature}
-        aboutLinks={aboutLinks}
-        footerColophon={footerColophon}
       />
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
+      <Colophon aboutLinks={aboutLinks} footerColophon={footerColophon} />
     </Layout>
   );
 }

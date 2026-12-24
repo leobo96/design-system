@@ -22,16 +22,13 @@ export type SiteLayoutProps = {
     footerColophon: string;
     theme: "light" | "dark";
     toggleTheme: () => void;
-    railExpanded: boolean;
-    toggleRail: () => void;
     activeId: string;
     handleNavigate: (id: string) => void;
 };
 /**
  * Site layout shell. Renders the document skeleton via design-system Layout
  * and injects site-specific <head> (color-scheme, theme-color, boot script)
- * and body scripts. Navigation (header/rail), Colophon (footer), skip link
- * and the page grid live here — children render inside <main>.
+ * and body scripts, then the header bar, <main> and the footer.
  */
-export declare function SiteLayout({ children, headExtra, bodyScripts, themeScript, navItems, aboutLinks, signature, footerColophon, theme, toggleTheme, railExpanded, toggleRail, activeId, handleNavigate, }: SiteLayoutProps): import("react").JSX.Element;
+export declare function SiteLayout({ children, headExtra, bodyScripts, themeScript, navItems, aboutLinks, signature, footerColophon, theme, toggleTheme, activeId, handleNavigate, }: SiteLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=SiteLayout.d.ts.map

@@ -12,10 +12,41 @@ export type PaletteProps = {
   basePath: () => string
   t: (lang: Lang) => Record<string, string>
   entries: any[] | null
+  /** The index did not load. */
+  failed?: boolean
+  onRetry?: () => void
   searchEntries: (entries: any[], query: string, limit?: number) => any[]
   suggestions: string[]
   openEvent: string
   onOpen: () => void
+}
+
+/** Where a result lives: its type, then its plugin when it has one. */
+const trail = (h: any) => [h.type, h.plugin].filter(Boolean).join(' / ')
+
+/** The description, without the title the index repeats in front of it and
+    the "Use when" every skill starts with: both push the answer off the row. */
+const excerpt = (h: any) => {
+  let text: string = h.text ?? ''
+  if (h.title && text.startsWith(`${h.title} `)) text = text.slice(h.title.length + 1)
+  const rest = text.replace(/^Use when /, '')
+  return rest.charAt(0).toUpperCase() + rest.slice(1)
+}
+
+/** The text with the typed words marked, as React nodes (never as HTML). */
+const marked = (text: string, query: string, onCard: boolean) => {
+  const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean)
+  if (!terms.length) return text
+  const pattern = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
+  return text.split(new RegExp(`(${pattern})`, 'gi')).map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className={`bg-transparent font-semibold ${onCard ? 'text-text-primary underline' : 'text-accent-text-small'}`}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  )
 }
 
 // Abstract search palette. All wiki-specific data is injected via props;
@@ -25,6 +56,8 @@ export function Palette({
   basePath,
   t,
   entries,
+  failed,
+  onRetry,
   searchEntries,
   suggestions,
   openEvent,
@@ -62,6 +95,11 @@ export function Palette({
     }
   }, [openEvent, onOpen])
 
+  // Keyboard moves can leave the active row below the fold of the list.
+  useEffect(() => {
+    document.getElementById(`palette-opt-${active}`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+
   const hits: any[] = q.trim() && entries ? searchEntries(entries, q, 8) : []
   const href = (h: any) => `${basePath()}/${lang}/${h.path}`
   const go = (h: any) => {
@@ -73,7 +111,7 @@ export function Palette({
     <dialog
       ref={dialog}
       aria-label={s.paletteLabel}
-      className="m-auto mt-64 w-full max-w-measure rounded-4 border border-border-subtle bg-surface-page p-0 text-text-primary backdrop:bg-surface-dark/60"
+      className="m-auto mt-64 w-full max-w-measure rounded-8 border border-border-subtle bg-surface-page p-0 text-text-primary backdrop:bg-surface-dark/60 max-phone:m-0 max-phone:h-dvh max-phone:max-h-none max-phone:w-screen max-phone:max-w-none max-phone:rounded-none"
       onClose={() => {
         setQ('')
         setActive(0)
@@ -82,7 +120,8 @@ export function Palette({
         if (e.target === dialog.current) dialog.current?.close()
       }}
     >
-      <div className="flex flex-col gap-12 p-16">
+      <div className="flex flex-col gap-12 p-16 max-phone:h-full">
+        <div className="flex items-center gap-8">
         <input
           ref={inputEl}
           type="search"
@@ -93,7 +132,7 @@ export function Palette({
           aria-label={s.paletteLabel}
           placeholder={s.palettePlaceholder}
           value={q}
-          className="min-h-44 w-full rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
+          className="min-h-44 w-full rounded-8 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
           onChange={(e) => {
             setQ(e.target.value)
             setActive(0)
@@ -111,25 +150,64 @@ export function Palette({
             }
           }}
         />
-        <ul id="palette-results" role="listbox" aria-label={s.paletteLabel} className="flex flex-col">
+        <button
+          type="button"
+          className="hidden min-h-44 rounded-8 border border-border-subtle bg-transparent px-12 max-phone:block"
+          onClick={() => dialog.current?.close()}
+        >
+          <Typography preset="small" fontVariant="mono" as="span">
+            {s.paletteClose ?? 'Close'}
+          </Typography>
+        </button>
+        </div>
+        <ul id="palette-results" role="listbox" aria-label={s.paletteLabel} className={`flex max-h-palette flex-col overflow-y-auto max-phone:max-h-none max-phone:min-h-0 ${hits.length > 0 ? 'max-phone:flex-1' : ''}`}>
           {hits.map((h, i) => (
-            <li key={`${h.type}-${h.name}`} id={`palette-opt-${i}`} role="option" aria-selected={i === active}>
+            <li key={`${h.type}-${h.name}`} id={`palette-opt-${i}`} role="option" aria-selected={i === active} className="border-0 border-t border-solid border-border-subtle">
               <a
                 tabIndex={-1}
                 href={href(h)}
-                className={`flex min-h-44 items-baseline justify-between gap-16 px-8 py-8 no-underline ${i === active ? 'bg-surface-card' : ''}`}
+                className={`flex min-h-44 flex-col justify-center gap-2 px-8 py-8 no-underline ${i === active ? 'rounded-8 bg-surface-card' : ''}`}
               >
-                <Typography preset="body" fontVariant="mono" as="span">
-                  {h.type === 'plugin' ? h.title : h.name}
-                </Typography>
-                <Typography preset="small" fontVariant="mono" as="span">
-                  {h.type}
-                  {h.plugin && h.type === 'skill' ? ` · ${h.plugin}` : ''}
-                </Typography>
+                <span className="flex items-baseline justify-between gap-12">
+                  <span className="min-w-0 truncate">
+                    <Typography preset="regular" fontVariant="mono" weight="semibold" as="span">
+                      {marked(h.type === 'plugin' ? h.title : h.name, q, i === active)}
+                    </Typography>
+                  </span>
+                  <span className="shrink-0 text-text-secondary">
+                    <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
+                      {trail(h)}
+                    </Typography>
+                  </span>
+                </span>
+                <span className="truncate text-text-secondary">
+                  <Typography preset="small" tone="inherit" as="span">
+                    {marked(excerpt(h), q, i === active)}
+                  </Typography>
+                </span>
               </a>
             </li>
           ))}
         </ul>
+        {q.trim() && !entries && !failed ? (
+          <div aria-live="polite">
+            <Typography preset="small" fontVariant="mono" as="p">
+              {s.paletteLoading ?? 'Loading…'}
+            </Typography>
+          </div>
+        ) : null}
+        {!entries && failed ? (
+          <div aria-live="polite" className="flex flex-wrap items-center gap-12">
+            <Typography preset="small" fontVariant="mono" as="p">
+              {s.paletteError ?? 'Search did not load.'}
+            </Typography>
+            <button type="button" className="min-h-44 rounded-8 border border-border-subtle bg-transparent px-12 text-text-primary" onClick={onRetry}>
+              <Typography preset="small" fontVariant="mono" as="span">
+                {s.paletteRetry ?? 'Try again'}
+              </Typography>
+            </button>
+          </div>
+        ) : null}
         {q.trim() && entries && hits.length === 0 ? (
           <div aria-live="polite" className="flex flex-col gap-8">
             <Typography preset="small" fontVariant="mono" as="p">
@@ -143,7 +221,7 @@ export function Palette({
                 <button
                   key={x}
                   type="button"
-                  className="min-h-44 rounded-2 border border-border-subtle px-12"
+                  className="min-h-44 rounded-8 border border-border-subtle bg-transparent px-12 text-text-primary"
                   onClick={() => setQ(x)}
                 >
                   <Typography preset="small" fontVariant="mono" as="span">
@@ -154,9 +232,11 @@ export function Palette({
             </div>
           </div>
         ) : null}
-        <Typography preset="small" fontVariant="mono" as="p">
-          {s.paletteHelp}
-        </Typography>
+        <div className="max-phone:hidden">
+          <Typography preset="small" fontVariant="mono" as="p">
+            {s.paletteHelp}
+          </Typography>
+        </div>
       </div>
     </dialog>
   )

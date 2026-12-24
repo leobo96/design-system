@@ -28,7 +28,8 @@ export function Layout({
   children,
 }: LayoutProps) {
   return (
-    <html lang={lang} data-theme="light">
+    // The theme boot script edits <html> (theme, "js" class) before React loads.
+    <html lang={lang} data-theme="light" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

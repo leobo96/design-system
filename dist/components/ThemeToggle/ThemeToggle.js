@@ -6,18 +6,18 @@ import { tv } from "tailwind-variants/lite";
 const toggle = tv({
     slots: {
         wrap: "inline-flex items-center gap-8 min-h-44",
-        button: "group cursor-pointer border-0 bg-transparent font-mono text-small tracking-40",
+        button: "group min-h-44 cursor-pointer border-0 bg-transparent font-mono text-small tracking-40",
         inner: "flex h-full items-center gap-8 px-4 py-0",
         trackBox: "relative grid h-18 w-36 flex-none",
-        track: "relative block h-full w-full rounded-2 border",
+        track: "relative block h-full w-full rounded-8 border",
         trackInner: "relative block h-full w-full",
         knobBox: "absolute top-2 left-2 grid h-12 w-14",
-        knob: "rounded-1 transition-transform duration-hover ease-out",
+        knob: "rounded-4 transition-transform duration-hover ease-out",
     },
     variants: {
         bar: {
             true: {
-                wrap: "hidden tablet:flex",
+                wrap: "flex",
             },
             false: {
                 wrap: "rail-collapsed:flex-col",
@@ -36,10 +36,10 @@ const toggle = tv({
         },
     },
 });
-export function ThemeToggle({ theme, onToggleTheme, placement = "rail", }) {
+export function ThemeToggle({ theme, onToggleTheme, placement = "rail", labels = { light: "Light", dark: "Dark", toggle: "Dark mode" }, compactOnPhone = false, }) {
     const bar = placement === "bar";
     const dark = theme === "dark";
     const t = toggle({ bar, dark });
-    return (_jsx("span", { className: t.wrap(), children: _jsx("button", { type: "button", className: t.button(), role: "switch", "aria-checked": dark, "aria-label": "Dark mode", title: dark ? "Dark theme — switch to light" : "Light theme — switch to dark", onClick: onToggleTheme, children: _jsxs("span", { className: t.inner(), children: [_jsxs("span", { className: t.trackBox(), "aria-hidden": "true", children: [_jsx("span", { className: t.track(), children: _jsx("span", { className: t.trackInner() }) }), _jsx("span", { className: t.knobBox(), children: _jsx("span", { className: t.knob() }) })] }), _jsx("span", { "aria-hidden": "true", children: _jsx("span", { className: "text-text-primary", children: dark ? "Dark" : "Light" }) })] }) }) }));
+    return (_jsx("span", { className: t.wrap(), children: _jsx("button", { type: "button", className: t.button(), role: "switch", "aria-checked": dark, "aria-label": labels.toggle, title: labels.toggle, onClick: onToggleTheme, children: _jsxs("span", { className: t.inner(), children: [_jsxs("span", { className: t.trackBox(), "aria-hidden": "true", children: [_jsx("span", { className: t.track(), children: _jsx("span", { className: t.trackInner() }) }), _jsx("span", { className: t.knobBox(), children: _jsx("span", { className: t.knob() }) })] }), _jsx("span", { "aria-hidden": "true", className: compactOnPhone ? "max-phone:hidden" : undefined, children: _jsx("span", { className: "text-text-primary", children: dark ? labels.dark : labels.light }) })] }) }) }));
 }
 //# sourceMappingURL=ThemeToggle.js.map

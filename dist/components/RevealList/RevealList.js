@@ -1,7 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { tv } from "tailwind-variants/lite";
-import { motion } from "motion/react";
-import { revealRow, useReveal } from "../../lib/motion.js";
 const entryItem = tv({
     base: "border-0 border-t border-dotted border-border-subtle first:border-t-0",
     variants: {
@@ -19,15 +17,17 @@ const entryItem = tv({
             false: "",
         },
         stack: {
-            true: "stack-item group/stack py-12 max-phone:py-8 max-phone:last:col-span-full",
+            true: "stack-item group/stack border-t-0 border-b py-12 max-phone:py-8",
             false: "",
         },
     },
+    compoundVariants: [
+        { linked: true, stack: true, class: "hover:border-b-border-hover focus-within:border-b-border-hover" },
+    ],
     defaultVariants: { variant: "default", linked: false, compact: false, stack: false },
 });
 const RevealListItem = ({ variant = "default", linked = false, compact = false, stack = false, children, }) => {
-    const { ref, visible } = useReveal();
-    return (_jsx(motion.li, { ref: ref, variants: revealRow, initial: visible ? "visible" : "hidden", animate: "visible", className: entryItem({ variant, linked, compact }), children: children }));
+    return (_jsx("li", { className: entryItem({ variant, linked, compact, stack }), children: children }));
 };
 export const RevealList = Object.assign(({ as = "ul", children }) => {
     const Tag = as;

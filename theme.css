@@ -124,6 +124,11 @@ ol {
   button {
     padding: 0;
   }
+
+  /* The native clear control would otherwise bring the system blue. */
+  input[type="search"]::-webkit-search-cancel-button {
+    filter: grayscale(1);
+  }
 }
 
 /* dark: variant follows the persisted toggle, never the OS colour scheme. */
@@ -133,6 +138,8 @@ ol {
 @custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
 @custom-variant narrow (@media (max-width: 430px));
 @custom-variant tiny (@media (max-width: 340px));
+/* Docs: sidebar, article and on-this-page column side by side. */
+@custom-variant wide (@media (min-width: 1025px));
 @custom-variant child-span (& > span);
 
 /* --- Tokens: light (base) ------------------------------------------------- */
@@ -176,6 +183,7 @@ ol {
   --color-text-primary: oklch(0.174 0.013 300.3); /* Nero notte #110F15 */
   --color-text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro #52463F */
   --color-text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
+  --color-text-on-accent: oklch(1 0 0); /* white, on accent-fill in both themes */
 
   /* Accents */
   --color-accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
@@ -186,6 +194,9 @@ ol {
 
   /* States: edge states (error, success) for form feedback, alerts and status.
      Light values pass 4.5:1 on Carta (#EDE6DA); dark values pass 4.5:1 on Carbone (#2D292E). */
+
+  --color-state-error: oklch(0.5 0.2 30);
+  --color-state-success: oklch(0.5 0.15 140);
 
   /* Borders & focus */
   --color-border-subtle: oklch(
@@ -226,20 +237,37 @@ ol {
   --spacing-64: 64px;
   --spacing-72: 72px;
 
-  /* Size scale (px steps) for width, height and tracks; used as w-size-*, min-h-size-*.
-     These are DEPRECATED: use --text-<role> tokens instead. */
+  /* Size scale (px steps) for width, height and tracks; used as w-size-*, min-h-size-*. */
   --size-0: 0px;
+  --size-1: 1px;
+  --size-3: 3px;
+  --size-9: 9px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-18: 18px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-36: 36px;
+  --size-40: 40px;
   --size-44: 44px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-sidebar-width: 256px;
+  --size-toc-width: 192px;
+  --size-header-height: 56px;
+  --size-page-width: 1152px;
 
   /* Radius */
   --radius-1: 1px;
   --radius-2: 2px;
   --radius-4: 4px;
+  --radius-8: 8px; /* every box, control and framed item */
 
   /* Spacing scale: px steps for gap, padding, margin and offsets.
      Width, height and track sizes are --size-*; a spacing class never reads a size token.
      DESIGN.md frontmatter mirrors it. */
-  --spacing-section-y: 72px;
+  --spacing-section-y: 128px;
 
   /* Leading: line height in hundredths (100 = 1.0). */
 
@@ -279,12 +307,14 @@ ol {
   --text-regular--line-height: 1.35;
   --text-body: clamp(18px, 4vw, 19px);
   --text-body--line-height: 1.5;
-  --text-jobTitle: clamp(21px, 2.6vw, 26px);
+  --text-jobTitle: clamp(21px, 2.6vw, 24px);
   --text-jobTitle--line-height: 1.1;
-  --text-sectionHeading: clamp(27px, 4vw, 30px);
+  --text-sectionHeading: clamp(28px, 4vw, 36px);
   --text-sectionHeading--line-height: 1.1;
-  --text-name: clamp(44px, 6vw, 64px);
+  --text-name: clamp(44px, 5.6vw, 72px);
   --text-name--line-height: 1.0;
+  --text-display: clamp(44px, 6.4vw, 84px);
+  --text-display--line-height: 1.0;
 }
 
 /* --- Tokens: dark (full remap, accents desaturated ~20%) ---------- */
@@ -293,10 +323,10 @@ ol {
 
   --color-surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
   --color-surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
-  --color-surface-dark: oklch(0.255 0.011 319.5); /* dark slab raised toward Carbone */
+  --color-surface-dark: oklch(0.225 0.011 319.5); /* slab, a clear step below the dark page */
 
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
-  --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
+  --color-text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 6.66:1 on Carbone */
   --color-text-on-dark: oklch(0.854 0.017 79.3);
 
   /* On dark the accent is turquoise (5.07:1 on Carbone); blue #276A9E as
@@ -306,14 +336,19 @@ ol {
   /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
   --color-vivid-once: oklch(0.68 0.131 351);
 
+  --color-state-error: oklch(0.6 0.2 30);
+  --color-state-success: oklch(0.6 0.15 140);
   --color-border-subtle: oklch(0.854 0.017 79.3 / 0.24);
   --color-focus-ring: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
+  /* Derived from text-primary: redeclared so it re-resolves inside a nested
+     dark scope (Slab) on a light page. */
+  --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
 }
 
 /* --- Layout variable that follows the viewport ---------------------------- */
 @media (max-width: 640px) {
   :root {
-    --spacing-section-y: 48px;
+    --spacing-section-y: 80px;
   }
 }
 
@@ -328,7 +363,120 @@ ol {
   clip-path: none;
 }
 
+/* Page frame, sticky header and the docs columns. */
+@utility max-w-page {
+  max-width: var(--size-page-width);
+}
+@utility w-sidebar {
+  width: var(--size-sidebar-width);
+}
+@utility w-toc {
+  width: var(--size-toc-width);
+}
+@utility h-header {
+  height: var(--size-header-height);
+}
+@utility top-header {
+  top: var(--size-header-height);
+}
+@utility max-h-under-header {
+  max-height: calc(100vh - var(--size-header-height));
+}
+
 /* Measure of running text. */
 @utility max-w-measure {
   max-width: 36em;
+}
+
+/* Index rows: names share one column so descriptions line up. */
+@utility w-name-col {
+  width: 14rem;
+}
+
+/* Paper has no background: every theme and dark scope prints as ink on white. */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --color-surface-page: transparent;
+    --color-surface-dark: transparent;
+    --color-surface-card: transparent;
+    --color-text-primary: oklch(0.174 0.013 300.3);
+    --color-text-secondary: oklch(0.404 0.02 52.1);
+    --color-text-on-dark: oklch(0.174 0.013 300.3);
+    --color-text-on-accent: oklch(0.174 0.013 300.3);
+    --color-accent-text-small: oklch(0.507 0.106 245.7);
+    --color-vivid-once: oklch(0.536 0.165 351.7);
+  }
+}
+
+/* Drafting marks (reference: Hex, "curiosity on drafting paper"): a faded grid
+   behind an opening, corner loops around one framed piece of evidence, and the
+   display voice (broad serif statement, italic aside). */
+@utility draft-field {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+      linear-gradient(to right, var(--color-border-subtle) 1px, transparent 1px);
+    background-size: 64px 64px;
+    /* Fades out before the bottom edge, so no line ends mid-cell. */
+    mask-image: linear-gradient(black 55%, transparent 95%), radial-gradient(ellipse 70% 80% at 30% 45%, transparent 35%, black 100%);
+    mask-composite: intersect;
+  }
+}
+@utility draft-frame {
+  margin: 0;
+  border-radius: var(--radius-8);
+  position: relative;
+  border: 1px solid var(--color-accent-primary);
+  &::after {
+    --loop: radial-gradient(circle, transparent 3px, var(--color-accent-primary) 3.5px, var(--color-accent-primary) 4.5px, transparent 5px);
+    content: "";
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+    background:
+      var(--loop) top left / 11px 11px no-repeat,
+      var(--loop) top right / 11px 11px no-repeat,
+      var(--loop) bottom left / 11px 11px no-repeat,
+      var(--loop) bottom right / 11px 11px no-repeat;
+  }
+}
+@utility type-display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 1rem + 8vw, 7.5rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+@utility type-statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.25rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+@utility type-aside {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-style: italic;
+  color: var(--color-accent-text-small);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Search results scroll inside the dialog; the field and the help stay put. */
+@utility max-h-palette {
+  max-height: 68vh;
 }

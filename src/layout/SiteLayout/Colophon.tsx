@@ -1,70 +1,29 @@
-// Page footer: signature + contacts + colophon, aligned to the reading column
-// (not centred). Desktop: hairline + colophon on the page surface — no slab,
-// no signature fragment, contacts stay in the rail's Elsewhere. At <=1024px
-// the slab returns with the full LB signature above the contacts. Sits above
-// the fixed rail, whose height reserves the footer (z-60).
-// All data is injected via props; no import from outside the design system.
-import { cx } from "tailwind-variants/lite";
+// Page footer: contacts and colophon under a hairline. No signature here: the
+// page's one magenta mark lives at its top. All data is injected via props.
 import { ExternalLink } from "../../components/ExternalLink/ExternalLink";
 import { MilanTime } from "../../components/MilanTime/MilanTime";
-import { SignatureRule } from "../../components/SignatureRule/SignatureRule";
 
 export type ColophonProps = {
-  signature: { mark: string; note: string };
   aboutLinks: readonly { label: string; href: string }[];
   footerColophon: string;
 };
 
-export function Colophon({
-  signature,
-  aboutLinks,
-  footerColophon,
-}: ColophonProps) {
+export function Colophon({ aboutLinks, footerColophon }: ColophonProps) {
   return (
-    <footer className="relative z-footer">
-      <div className="border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent">
-        <div className="py-16 font-mono text-regular text-text-secondary max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark">
-          <div className="mx-auto grid max-w-(--size-page-max) grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-(--size-page-bar-max) max-phone:max-w-(--size-page-phone-max) max-phone:px-20 rail-compact:px-24 print:block">
-            <div className="col-start-1 min-w-0">
-              <p
-                className="mb-12 flex flex-col items-start rail:hidden print:flex"
-                aria-hidden="true"
-              >
-                <span className="font-serif text-sectionHeading font-semibold">
-                  {signature.mark}
-                </span>
-                <span className="mt-8">
-                  <SignatureRule />
-                </span>
-                <span className="mt-4 font-serif text-regular italic">
-                  {signature.note}
-                </span>
-              </p>
-              <nav
-                className={cx(
-                  "hidden max-rail:flex flex-wrap gap-x-28 gap-y-4 max-phone:gap-x-16 print:flex",
-                )}
-                aria-label="Elsewhere"
-              >
-                {aboutLinks.map((link) => (
-                  <ExternalLink
-                    href={link.href}
-                    className="inline-flex min-h-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
-                  >
-                    <span>{link.label}</span>
-                    <span className="ml-4" aria-hidden="true">
-                      ↗
-                    </span>
-                  </ExternalLink>
-                ))}
-              </nav>
-              <p className="max-rail:mt-8">
-                <span className="font-serif italic">{footerColophon}</span>{" "}
-                <MilanTime place="footer" />
-              </p>
-            </div>
-          </div>
-        </div>
+    <footer className="border-0 border-t border-solid border-border-subtle">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-48 py-32 font-mono text-small text-text-secondary max-phone:px-20">
+        <nav className="flex flex-wrap gap-x-28 gap-y-4" aria-label="Elsewhere">
+          {aboutLinks.map((link) => (
+            <ExternalLink key={link.href} href={link.href} className="inline-flex min-h-44 items-center gap-4">
+              <span>{link.label}</span>
+              <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          ))}
+        </nav>
+        <p>
+          <span className="font-serif italic">{footerColophon}</span>{" "}
+          <MilanTime place="footer" />
+        </p>
       </div>
     </footer>
   );

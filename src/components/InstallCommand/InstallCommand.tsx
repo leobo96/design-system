@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { Typography } from "../Typography/Typography"
 import { Button } from "../Button/Button"
 
@@ -9,6 +9,8 @@ export type InstallCommandProps = {
   copiedLabel?: string
   /** Label shown normally. Default: "copy". */
   copyLabel?: string
+  /** Shell prompt before the text; "" for text that is not a command. */
+  prompt?: string
 }
 
 /**
@@ -20,18 +22,31 @@ export function InstallCommand({
   command,
   copiedLabel = "copied",
   copyLabel = "copy",
+  prompt = "$",
 }: InstallCommandProps) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12">
-      <Typography preset="small" as="span" aria-hidden="true">
-        $
-      </Typography>
-      <span className="min-w-0 wrap-anywhere text-regular">
-        <Typography preset="regular" fontVariant="mono" as="code">
-          {command}
-        </Typography>
-      </span>
+    <div className="overflow-x-auto rounded-8 bg-surface-dark print:bg-transparent">
+    <div data-theme="dark" className="flex items-center gap-12 rounded-8 border border-border-subtle px-16 py-12 text-text-primary">
+      {/* The prompt sits on the first line of a command that wraps. */}
+      <div className="flex min-w-0 items-baseline gap-12">
+        {prompt ? (
+          <Typography preset="small" as="span" aria-hidden="true">
+            {prompt}
+          </Typography>
+        ) : null}
+        <span className="min-w-0 text-regular">
+          <Typography preset="regular" fontVariant="mono" as="code">
+            {/* Lines break between words; a word splits only when it is longer than the line. */}
+            {command.split(" ").map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 ? " " : null}
+                <span className={word.startsWith("-") ? "whitespace-nowrap" : "inline-block max-w-full wrap-anywhere"}>{word}</span>
+              </Fragment>
+            ))}
+          </Typography>
+        </span>
+      </div>
       <div className="ml-auto shrink-0">
         <Button
           aria-live="polite"
@@ -43,9 +58,14 @@ export function InstallCommand({
           } catch {}
         }}
         >
-          {copied ? copiedLabel : copyLabel}
+          {/* Both labels share one cell, so copying never widens the button. */}
+          <span className="grid">
+            <span className={`col-start-1 row-start-1 ${copied ? "invisible" : ""}`}>{copyLabel}</span>
+            <span className={`col-start-1 row-start-1 ${copied ? "" : "invisible"}`}>{copiedLabel}</span>
+          </span>
         </Button>
       </div>
+    </div>
     </div>
   )
 }

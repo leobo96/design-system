@@ -5,7 +5,7 @@ declare const chip: import("tailwind-variants/config").TVReturnType<{
         default: string;
         guide: string;
     };
-}, undefined, "inline-flex rounded-2 border border-border-subtle px-8 py-2", undefined, undefined, undefined>;
+}, undefined, "inline-flex rounded-8 border border-border-subtle px-8 py-2", undefined, undefined, undefined>;
 export type ChipProps = VariantProps<typeof chip> & {
     children: ReactNode;
 };

@@ -1,4 +1,3 @@
-import { type ReactNode } from 'react'
 import { Typography } from '../../components/Typography/Typography'
 
 export type Lang = 'en' | 'it'
@@ -6,7 +5,6 @@ export type Lang = 'en' | 'it'
 export type FooterProps = {
   lang: Lang
   t: (lang: Lang) => Record<string, string>
-  Ast: () => ReactNode
   siteName: string
   sourceUrl: string
 }
@@ -14,20 +12,22 @@ export type FooterProps = {
 // Abstract site footer. All wiki-specific data (translations, Ast logo, site
 // name, source URL) is injected via props so this file imports nothing from
 // outside the design system.
-export function Footer({ lang, t, Ast, siteName, sourceUrl }: FooterProps) {
+export function Footer({ lang, t, siteName, sourceUrl }: FooterProps) {
   const s = t(lang)
   return (
-    <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24">
+    <footer className="border-t border-border-subtle py-24">
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-32 gap-y-8 px-32 max-phone:px-16 tiny:px-8">
       <Typography preset="small" fontVariant="mono" as="span">
-        {siteName}<Ast /> — {s.by}
+        {siteName}* — {s.by}
       </Typography>
-      <Typography preset="body" fontVariant="mono" as="span">
-        <a href={sourceUrl} target="_blank" rel="noreferrer">
-          source
+      <Typography preset="small" fontVariant="mono" as="span">
+        <a className="inline-flex min-h-44 items-center" href={sourceUrl} target="_blank" rel="noreferrer">
+          {s.source} ↗
         </a>{' '}
         · MIT
       </Typography>
       <Typography preset="small" fontVariant="mono" as="span">{s.container}</Typography>
+      </div>
     </footer>
   )
 }

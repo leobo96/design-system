@@ -30,6 +30,7 @@ export { OnThisPage } from "./components/OnThisPage/OnThisPage.js";
 export { PrevNext } from "./components/PrevNext/PrevNext.js";
 // Layout components (separate from content per R-layout-folder)
 export { Section } from "./layout/Section/Section.js";
+export { Slab } from "./layout/Slab/Slab.js";
 export { SectionGroup } from "./layout/SectionGroup/SectionGroup.js";
 export { Sidebar } from "./layout/Sidebar/Sidebar.js";
 export { SkipLink } from "./layout/SkipLink/SkipLink.js";

@@ -1,11 +1,13 @@
-// Scroll-spy hook: tracks which navigation item is in view based on
-// intersection with its heading element.
+// Scroll-spy hook: tracks which navigation item is in view from where each
+// section's top stands (see pickActive).
 // All motion stops under prefers-reduced-motion: the anchor never jumps
 // out from under the user's finger.
 //
 // `navItems` is injected by the caller so the hook stays free of
 // site-specific content imports.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { pickActive } from "./pickActive.js";
+const px = (value) => parseFloat(value) || 0;
 export function useScrollSpy(navItems) {
     const [activeId, setActiveId] = useState(navItems[0]?.id ?? "home");
     const lockRef = useRef(null);
@@ -13,10 +15,6 @@ export function useScrollSpy(navItems) {
     const computeActive = useCallback(() => {
         if (lockRef.current)
             return;
-        if (window.scrollY < 40) {
-            setActiveId(navItems[0]?.id ?? "home");
-            return;
-        }
         const lettureHeading = document.getElementById("letture-heading");
         if (lettureHeading &&
             (lettureHeading.getBoundingClientRect().top <=
@@ -26,14 +24,18 @@ export function useScrollSpy(navItems) {
             setActiveId("letture");
             return;
         }
-        const band = window.matchMedia("(max-width: 1024px)").matches ? 96 : 128;
-        let current = navItems[0]?.id ?? "home";
-        for (const { id } of navItems) {
-            const heading = document.getElementById(id === navItems[0]?.id ? "home-heading" : `${id}-heading`);
-            if (heading && heading.getBoundingClientRect().top <= band)
-                current = id;
-        }
-        setActiveId(current);
+        // A section counts once its top reaches the place a jump to it lands:
+        // the page's scroll padding plus the section's own scroll margin.
+        const header = document.querySelector("header")?.offsetHeight ?? 0;
+        const padding = px(getComputedStyle(document.documentElement).scrollPaddingTop);
+        const sections = navItems.flatMap(({ id }) => {
+            const section = document.getElementById(id);
+            if (!section)
+                return [];
+            const landing = padding + px(getComputedStyle(section).scrollMarginTop);
+            return [{ id, top: section.getBoundingClientRect().top, limit: Math.max(header, landing) + 8 }];
+        });
+        setActiveId(pickActive(sections, window.location.hash, navItems[0]?.id ?? "home"));
     }, [navItems]);
     const releaseLock = useCallback(() => {
         if (!lockRef.current)
@@ -125,7 +127,6 @@ export function useScrollSpy(navItems) {
             window.removeEventListener("touchstart", onGesture);
             window.removeEventListener("touchmove", onGesture);
             window.removeEventListener("pointerdown", onGesture);
-            window.removeEventListener("keydown", onGesture);
         };
     }, [computeActive, releaseLock, armLockSettle, navItems]);
     const handleNavigate = useCallback((id) => {
@@ -133,7 +134,8 @@ export function useScrollSpy(navItems) {
         const section = document.getElementById(id);
         const maxY = document.documentElement.scrollHeight - window.innerHeight;
         const margin = section
-            ? parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+            ? px(getComputedStyle(section).scrollMarginTop) +
+                px(getComputedStyle(document.documentElement).scrollPaddingTop)
             : 0;
         const targetY = section
             ? Math.min(Math.max(window.scrollY + section.getBoundingClientRect().top - margin, 0), Math.max(maxY, 0))

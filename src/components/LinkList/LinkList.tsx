@@ -47,13 +47,13 @@ const linkItem = tv({
 });
 
 const linkAnchor = tv({
-  base: "flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline",
+  base: "flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline hover:rounded-8 hover:bg-surface-card",
   variants: {
     variant: {
-      default: "phone:flex-row phone:items-baseline phone:gap-16",
-      card: "phone:flex-row phone:items-baseline phone:gap-16 p-16 bg-surface-card rounded-2",
-      tight: "phone:flex-row phone:items-baseline phone:gap-8 py-8",
-      stacked: "",
+      default: "-mx-8 px-8 phone:flex-row phone:items-baseline phone:gap-16",
+      card: "phone:flex-row phone:items-baseline phone:gap-16 p-16 bg-surface-card rounded-8",
+      tight: "-mx-8 px-8 phone:flex-row phone:items-baseline phone:gap-8 py-8",
+      stacked: "-mx-8 px-8",
     },
   },
 });
@@ -62,7 +62,7 @@ const linkTitle = tv({
   base: "shrink-0",
   variants: {
     variant: {
-      default: "font-mono text-regular",
+      default: "font-mono text-regular font-semibold phone:w-name-col",
       card: "font-mono text-regular",
       tight: "",
       stacked: "font-mono text-regular",

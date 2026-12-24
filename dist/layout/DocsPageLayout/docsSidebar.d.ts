@@ -3,6 +3,7 @@ export type NavItem = {
     key?: string;
     href: string;
     mono?: boolean;
+    sections?: NavGroup[];
 };
 export type NavGroup = {
     id: string;

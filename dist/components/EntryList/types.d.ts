@@ -55,7 +55,6 @@ export type EntryItemProps = {
 };
 export type EntryTitleProps = {
     entry: Entry;
-    compact?: boolean;
     linked?: boolean;
 };
 //# sourceMappingURL=types.d.ts.map

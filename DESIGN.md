@@ -14,6 +14,7 @@ colors:
     text-primary: "oklch(0.174 0.013 300.3)"       # Nero notte #110F15
     text-secondary: "oklch(0.404 0.02 52.1)"       # Bruno scuro #52463F
     text-on-dark: "oklch(0.854 0.017 79.3)"        # Sabbia pallida #D5CEC3
+    text-on-accent: "oklch(1 0 0)"                 # white on accent-fill
     accent-primary: "oklch(0.578 0.125 246.6)"     # Blu Mediterraneo #2F7FBF
     accent-on-dark: "oklch(0.675 0.102 208.5)"     # Turchese Vivo #35A8B8
     vivid-once: "oklch(0.536 0.165 351.7)"         # Magenta scuro #B03A78
@@ -30,7 +31,7 @@ colors:
   dark:
     surface-page: "oklch(0.287 0.011 319.5)"       # Carbone #2D292E
     surface-card: "oklch(0.335 0.012 314.7)"       # #39353B, one step lighter
-    surface-dark: "oklch(0.255 0.011 319.5)"       # dark slab raised toward Carbone
+    surface-dark: "oklch(0.225 0.011 319.5)"       # slab, a clear step below the dark page
     text-primary: "oklch(0.854 0.017 79.3)"        # Sabbia pallida
     text-secondary: "oklch(0.76 0.008 80)"         # #BBB6B1
     text-on-dark: "oklch(0.854 0.017 79.3)"
@@ -54,7 +55,7 @@ typography:
     fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace'
     fontWeight: 400                       # system family list, labels only
 spacing:
-  section-y: 72px
+  section-y: 128px
   space-0: 0px
   space-1: 1px
   space-2: 2px
@@ -94,6 +95,7 @@ size:
   size-56: 56px
   size-sidebar-width: 256px
   size-toc-width: 192px
+  size-header-height: 56px
   size-page-width: 1152px
 scales:
   text:
@@ -106,12 +108,14 @@ scales:
     regular--line-height: "1.35"
     body: "clamp(18px, 4vw, 19px)"
     body--line-height: "1.5"
-    jobTitle: "clamp(21px, 2.6vw, 26px)"
+    jobTitle: "clamp(21px, 2.6vw, 24px)"
     jobTitle--line-height: "1.1"
-    sectionHeading: "clamp(27px, 4vw, 30px)"
+    sectionHeading: "clamp(28px, 4vw, 36px)"
     sectionHeading--line-height: "1.1"
-    name: "clamp(44px, 6vw, 64px)"
+    name: "clamp(44px, 5.6vw, 72px)"
     name--line-height: "1.0"
+    display: "clamp(44px, 6.4vw, 84px)"
+    display--line-height: "1.0"
   leading:
   tracking:
     0: "0em"
@@ -129,6 +133,7 @@ scales:
     1: "1px"
     2: "2px"
     4: "4px"
+    8: "8px"
   container:
   aspect:
   shadow:
@@ -153,20 +158,24 @@ breakpoints:
 rules:
   - {"id": "R-light-first", "rule": "Light is the base. Dark is a full token remap behind a persisted toggle (`[data-theme=\"dark\"]`), never taken from the OS colour scheme, and absent without JS.", "applies": "Theme"}
   - {"id": "R-two-voice", "rule": "Serif is the book (names, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family.", "applies": "Type"}
-  - {"id": "R-magenta-once", "rule": "`vivid-once` is one accent rule or mark per page. Never a background, never body text, never a second vivid colour.", "applies": "Colour"}
-  - {"id": "R-flat", "rule": "No shadows, cards or gradients. To stand out, change surface or type.", "applies": "All surfaces"}
+  - {"id": "R-magenta-once", "rule": "`vivid-once` is one accent rule or mark per page. A home title may repeat the header wordmark's mark. Never a background, never body text, never a second vivid colour.", "applies": "Colour"}
+  - {"id": "R-flat", "rule": "No shadows, cards or gradients. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel.", "applies": "All surfaces"}
+  - {"id": "R-breathe", "rule": "Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space.", "applies": "Layout"}
+  - {"id": "R-soft-corners", "rule": "Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight.", "applies": "Shape"}
   - {"id": "R-one-link-dialect", "rule": "All content and external links share one underline (1px, 3px offset, accent). Internal navigation is the only exception.", "applies": "Links"}
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels"}
   - {"id": "R-no-tailwind-defaults", "rule": "Tailwind v4 reads its theme from `theme.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
   - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it.", "applies": "All markup"}
+  - {"id": "R-dark-chapter", "rule": "A `Slab` carries a landing page's story and code; paper carries reading. At most one slab per page, near its top. Docs and reading pages use dark only for code.", "applies": "Landing pages"}
+  - {"id": "R-type-scale", "rule": "Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only.", "applies": "Type"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-source-of-truth", "rule": "`theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift.", "applies": "Tokens"}
 responsive:
   - {"at": ">1024px", "change": "Full desktop layout."}
   - {"at": "641-1024px", "change": "Tablet: the `tablet` variant applies."}
-  - {"at": "≤640px", "change": "Phone: section spacing 48px, body 18px."}
+  - {"at": "≤640px", "change": "Phone: section spacing 80px, body 18px."}
   - {"at": "≤430px", "change": "`narrow` variant for further small-phone adjustments."}
   - {"at": "≤340px", "change": "`tiny` variant for the narrowest phones."}
 ---
@@ -192,14 +201,18 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 |---|---|---|
 | `R-light-first` | Light is the base. Dark is a full token remap behind a persisted toggle (`[data-theme="dark"]`), never taken from the OS colour scheme, and absent without JS. | Theme |
 | `R-two-voice` | Serif is the book (names, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family. | Type |
-| `R-magenta-once` | `vivid-once` is one accent rule or mark per page. Never a background, never body text, never a second vivid colour. | Colour |
-| `R-flat` | No shadows, cards or gradients. To stand out, change surface or type. | All surfaces |
+| `R-magenta-once` | `vivid-once` is one accent rule or mark per page. A home title may repeat the header wordmark's mark. Never a background, never body text, never a second vivid colour. | Colour |
+| `R-flat` | No shadows, cards or gradients. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel. | All surfaces |
+| `R-breathe` | Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space. | Layout |
+| `R-soft-corners` | Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight. | Shape |
 | `R-one-link-dialect` | All content and external links share one underline (1px, 3px offset, accent). Internal navigation is the only exception. | Links |
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels |
 | `R-no-tailwind-defaults` | Tailwind v4 reads its theme from `theme.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
 | `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it. | All markup |
+| `R-dark-chapter` | A `Slab` carries a landing page's story and code; paper carries reading. At most one slab per page, near its top. Docs and reading pages use dark only for code. | Landing pages |
+| `R-type-scale` | Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only. | Type |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-source-of-truth` | `theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift. | Tokens |
 <!-- /design:rules -->
@@ -215,10 +228,11 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 |---|---|---|
 | `surface-page` | `oklch(0.927 0.018 81.3)`<br>Carta #EDE6DA | `oklch(0.287 0.011 319.5)`<br>Carbone #2D292E |
 | `surface-card` | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida #D5CEC3 | `oklch(0.335 0.012 314.7)`<br>#39353B, one step lighter |
-| `surface-dark` | `oklch(0.287 0.011 319.5)`<br>Carbone #2D292E | `oklch(0.255 0.011 319.5)`<br>dark slab raised toward Carbone |
+| `surface-dark` | `oklch(0.287 0.011 319.5)`<br>Carbone #2D292E | `oklch(0.225 0.011 319.5)`<br>slab, a clear step below the dark page |
 | `text-primary` | `oklch(0.174 0.013 300.3)`<br>Nero notte #110F15 | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida |
 | `text-secondary` | `oklch(0.404 0.02 52.1)`<br>Bruno scuro #52463F | `oklch(0.76 0.008 80)`<br>#BBB6B1 |
 | `text-on-dark` | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida #D5CEC3 | `oklch(0.854 0.017 79.3)` |
+| `text-on-accent` | `oklch(1 0 0)`<br>white on accent-fill | same as light |
 | `accent-primary` | `oklch(0.578 0.125 246.6)`<br>Blu Mediterraneo #2F7FBF | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo |
 | `accent-on-dark` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
 | `vivid-once` | `oklch(0.536 0.165 351.7)`<br>Magenta scuro #B03A78 | `oklch(0.68 0.131 351)`<br>magenta, desaturated ~20% |
@@ -240,7 +254,7 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 |---|---|---|
 | Page | Carta | Carbone |
 | Card | Sabbia | One step lighter than Carbone |
-| Dark slab | Carbone | Raised toward Carbone |
+| Dark slab | Carbone | One step below Carbone |
 | Text | Nero notte | Sabbia |
 | Secondary text | Bruno scuro | 6.66:1 on Carbone |
 | Accent | Blu Mediterraneo, large or bold only | Turchese Vivo, 5.07:1 on Carbone |
@@ -249,7 +263,8 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | Focus ring | `accent-primary`, 2px, 2px offset | `accent-on-dark` |
 
 Every blue-text role becomes turquoise in dark, because Blu scuro fails as
-small text there. `accent-fill` appears only in text selection.
+small text there. `accent-fill` appears in text selection and on the one primary action of a
+landing page, with `text-on-accent`.
 
 ### Contrast
 
@@ -283,9 +298,10 @@ role to markup and never passes raw sizes.
 | `small` | 13px | Mono labels, captions, meta |
 | `regular` | 14px | Mono identifiers, secondary rows |
 | `body` | 18-19px | Prose, lead, card and row titles |
-| `jobTitle` | 21-26px | Entry titles |
-| `sectionHeading` | 27-30px | Page and section headings |
-| `name` | 44-64px | The one display line |
+| `jobTitle` | 21-24px | Entry titles, step titles |
+| `sectionHeading` | 28-36px | Page and section headings |
+| `name` | 44-72px | A person's name on a landing page |
+| `display` | 52-120px (`type-display`; the `--text-display` token, 44-84px, is for smaller titles) | The one title of a landing page |
 
 A role sets size and line height only. The rest is orthogonal props of
 `Typography`: `fontVariant` (serif, mono), `tone` (primary by default,
@@ -303,7 +319,7 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 <!-- design:spacing -->
 | Token | Value |
 |---|---|
-| `section-y` | 72px |
+| `section-y` | 128px |
 | `space-0` | 0px |
 | `space-1` | 1px |
 | `space-2` | 2px |
@@ -351,6 +367,7 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 | `size-56` | 56px |
 | `size-sidebar-width` | 256px |
 | `size-toc-width` | 192px |
+| `size-header-height` | 56px |
 | `size-page-width` | 1152px |
 <!-- /design:size -->
 
@@ -369,12 +386,14 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 | text-role | `regular--line-height` | `1.35` |
 | text-role | `body` | `clamp(18px, 4vw, 19px)` |
 | text-role | `body--line-height` | `1.5` |
-| text-role | `jobTitle` | `clamp(21px, 2.6vw, 26px)` |
+| text-role | `jobTitle` | `clamp(21px, 2.6vw, 24px)` |
 | text-role | `jobTitle--line-height` | `1.1` |
-| text-role | `sectionHeading` | `clamp(27px, 4vw, 30px)` |
+| text-role | `sectionHeading` | `clamp(28px, 4vw, 36px)` |
 | text-role | `sectionHeading--line-height` | `1.1` |
-| text-role | `name` | `clamp(44px, 6vw, 64px)` |
+| text-role | `name` | `clamp(44px, 5.6vw, 72px)` |
 | text-role | `name--line-height` | `1.0` |
+| text-role | `display` | `clamp(44px, 6.4vw, 84px)` |
+| text-role | `display--line-height` | `1.0` |
 | tracking | `0` | `0em` |
 | tracking | `20` | `0.02em` |
 | tracking | `30` | `0.03em` |
@@ -388,6 +407,7 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 | radius | `1` | `1px` |
 | radius | `2` | `2px` |
 | radius | `4` | `4px` |
+| radius | `8` | `8px` |
 | shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-text-primary)` |
 | duration | `hover` | `150ms` |
 | mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
@@ -402,7 +422,7 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 |---|---|
 | >1024px | Full desktop layout. |
 | 641-1024px | Tablet: the `tablet` variant applies. |
-| ≤640px | Phone: section spacing 48px, body 18px. |
+| ≤640px | Phone: section spacing 80px, body 18px. |
 | ≤430px | `narrow` variant for further small-phone adjustments. |
 | ≤340px | `tiny` variant for the narrowest phones. |
 <!-- /design:responsive -->
@@ -418,9 +438,12 @@ to its cap height and separated from adjacent text by a spacing token.
 
 | Context | Default icon | Size | Spacing | Alt text |
 |---|---|---|---|---|
-| `ThemeToggle` | sun / moon | `size-20` | `gap-8` | label text beside |
-| External link | external arrow | `size-16` | `gap-4` | `href` in print |
-| `SkipLink` | chevron | `size-14` | inline | "Skip to content" |
+| `ThemeToggle` | switch | `size-20` | `gap-8` | label text beside |
+| External link | external arrow (text `↗`) | `size-16` | `gap-4` | `href` in print |
+| `SkipLink` | none, text only | | | "Skip to content" |
+| Brand mark | text asterisk `*`, magenta | with the wordmark | none | decorative |
+| Previous / next page | text `←` `→` | with the label | a word space | the words "Previous", "Next" |
+| Disclosure | the browser's `details` marker | `text-tiny` | a word space | the summary text |
 
 **Rules**
 - One icon per component state; never combine two marks.
@@ -442,3 +465,15 @@ One easing (`ease-out`), three durations (hover 150ms, ledger 180ms, rule draw
 
 Check markup with `design-check-arbitrary src`; keep a project's DESIGN.md in
 step with `design-sync --css <theme.css> --md DESIGN.md`.
+
+## References
+
+Checked in Mobbin and Refero before design (23 Dec 2026).
+
+| Decision | Reference | Taken | Left |
+|---|---|---|---|
+| Drafting field, corner loops, serif statement with italic aside, dark chapter | [Hex](https://refero.design/styles/52c362f0-33ce-4035-9d2d-202c7fab95ae) (Refero) | Composition and marks | Its palette and fonts: Marginalia colours and Newsreader stay |
+| Numbered columns over one real session | [Firecrawl](https://mobbin.com/sites/sections/53e926f9-d160-43c8-8641-9b7de2c73581) (Mobbin) | Structure | Brand, commands |
+| Docs sidebar fill and coloured page label | [Dub docs](https://refero.design/pages/00923352-7622-485d-a688-85c1c9a12513) (Refero) | Hierarchy | Gradient and imagery |
+| Search results with location and excerpt | [Appwrite search](https://refero.design/pages/86bdb9ce-2763-4219-ad9f-1e82aa925ee9) (Refero) | Row anatomy | Header |
+| Search-first and serif-accent docs, considered and not used | [Slack help](https://mobbin.com/sites/sections/1efe57f2-768d-4d54-9f83-cf3606d30555), [ReadMe](https://mobbin.com/sites/sections/6f579ab9-de76-40fe-aac5-06d5891ba595) (Mobbin) | none | all |

@@ -26,6 +26,7 @@ export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb";
 export { OnThisPage } from "./components/OnThisPage/OnThisPage";
 export { PrevNext } from "./components/PrevNext/PrevNext";
 export { Section, type SectionRhythm } from "./layout/Section/Section";
+export { Slab, type SlabProps } from "./layout/Slab/Slab";
 export { SectionGroup } from "./layout/SectionGroup/SectionGroup";
 export { Sidebar } from "./layout/Sidebar/Sidebar";
 export { SkipLink, type SkipLinkProps } from "./layout/SkipLink/SkipLink";

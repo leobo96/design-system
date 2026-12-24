@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { type NavEntry } from "./Header";
 export type Lang = 'en' | 'it';
 export type WikiLayoutProps = {
     /** Current pathname, injected by the host router so SSR/prerender never reads window. */
@@ -10,7 +11,7 @@ export type WikiLayoutProps = {
     searchEntries: (entries: any[], query: string, limit?: number) => any[];
     shim: string;
     themeScript: string;
-    navItems: Array<[string, string]>;
+    navItems: NavEntry[];
     siteName: string;
     openEvent: string;
     suggestions: string[];

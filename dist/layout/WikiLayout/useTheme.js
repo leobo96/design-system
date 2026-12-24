@@ -1,23 +1,27 @@
 import { useEffect, useState } from 'react';
-// Resolves the shared theme's dark: variant follows [data-theme=\"dark\"] only,
-// so Auto is resolved here from the OS preference.
-function applyChoice(choice) {
-    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = choice === 'auto' ? (dark ? 'dark' : 'light') : choice;
-}
 // storageKey defaults to 'wiki-theme' for backwards compatibility with the wiki.
 export function useTheme({ storageKey = 'wiki-theme' } = {}) {
     const [theme, setTheme] = useState('light');
+    // The boot script has already set data-theme: the hook only reads the saved
+    // choice back, so the page never flashes the other theme.
     useEffect(() => {
         try {
-            const v = localStorage.getItem(storageKey);
-            if (v === 'light' || v === 'dark')
-                setTheme(v);
+            if (localStorage.getItem(storageKey) === 'dark')
+                setTheme('dark');
         }
         catch { }
-        applyChoice(theme);
-    }, [theme, storageKey]);
-    const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
+    }, [storageKey]);
+    // Only a click saves: writing from the effect would overwrite the saved choice on load.
+    const toggleTheme = () => {
+        const next = theme === 'light' ? 'dark' : 'light';
+        setTheme(next);
+        if (typeof document !== 'undefined')
+            document.documentElement.dataset.theme = next;
+        try {
+            localStorage.setItem(storageKey, next);
+        }
+        catch { }
+    };
     return { theme, toggleTheme };
 }
 //# sourceMappingURL=useTheme.js.map

@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { cx, tv } from "tailwind-variants/lite";
-import { motion } from "motion/react";
-import { revealRow, useReveal } from "../../lib/motion";
+import { tv } from "tailwind-variants/lite";
 
 export type RevealListProps = {
   /** Underlying list element: `"ul"` (default) or `"ol"` for ordered lists. */
@@ -43,10 +41,13 @@ const entryItem = tv({
       false: "",
     },
     stack: {
-      true: "stack-item group/stack py-12 max-phone:py-8 max-phone:last:col-span-full",
+      true: "stack-item group/stack border-t-0 border-b py-12 max-phone:py-8",
       false: "",
     },
   },
+  compoundVariants: [
+    { linked: true, stack: true, class: "hover:border-b-border-hover focus-within:border-b-border-hover" },
+  ],
   defaultVariants: { variant: "default", linked: false, compact: false, stack: false },
 });
 
@@ -57,17 +58,10 @@ const RevealListItem = ({
   stack = false,
   children,
 }: RevealListItemProps) => {
-  const { ref, visible } = useReveal<HTMLLIElement>();
   return (
-    <motion.li
-      ref={ref}
-      variants={revealRow}
-      initial={visible ? "visible" : "hidden"}
-      animate="visible"
-      className={entryItem({ variant, linked, compact })}
-    >
+    <li className={entryItem({ variant, linked, compact, stack })}>
       {children}
-    </motion.li>
+    </li>
   );
 };
 
