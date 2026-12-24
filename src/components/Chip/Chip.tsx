@@ -3,7 +3,7 @@ import { tv, type VariantProps } from "tailwind-variants/lite";
 import { Typography } from "../Typography/Typography";
 
 const chip = tv({
-  base: "inline-flex rounded-2 border border-border-subtle px-8 py-2",
+  base: "inline-flex rounded-8 border border-border-subtle px-8 py-2",
   variants: {
     variant: {
       default: "text-text-secondary",

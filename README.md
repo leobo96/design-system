@@ -25,7 +25,7 @@ Read `DESIGN.md` for tokens, rules and contrast. A project's own `DESIGN.md` lis
 
 ## Rail
 
-`Rail` and `SiteLayout` also need `@import "@leobo96/design-system/rail.css";` after `theme.css`.
+`Rail` needs `@import "@leobo96/design-system/rail.css";` after `theme.css`.
 
 ## Commands
 

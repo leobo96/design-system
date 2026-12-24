@@ -26,7 +26,7 @@ export function PaletteContainer({
   suggestions,
   openEvent,
 }: PaletteContainerProps) {
-  const { entries, isLoading, load } = useSearchIndex(basePath)
+  const { entries, failed, load } = useSearchIndex(basePath)
   const [isOpen, setIsOpen] = useState(false)
 
   const onOpen = useCallback(() => {
@@ -39,6 +39,8 @@ export function PaletteContainer({
     basePath,
     t,
     entries,
+    failed,
+    onRetry: load,
     searchEntries,
     suggestions,
     openEvent,

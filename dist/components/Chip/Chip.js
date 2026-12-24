@@ -2,7 +2,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../Typography/Typography.js";
 const chip = tv({
-    base: "inline-flex rounded-2 border border-border-subtle px-8 py-2",
+    base: "inline-flex rounded-8 border border-border-subtle px-8 py-2",
     variants: {
         variant: {
             default: "text-text-secondary",

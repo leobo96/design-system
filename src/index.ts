@@ -33,6 +33,7 @@ export { PrevNext } from "./components/PrevNext/PrevNext";
 
 // Layout components (separate from content per R-layout-folder)
 export { Section, type SectionRhythm } from "./layout/Section/Section";
+export { Slab, type SlabProps } from "./layout/Slab/Slab";
 export { SectionGroup } from "./layout/SectionGroup/SectionGroup";
 export { Sidebar } from "./layout/Sidebar/Sidebar";
 export { SkipLink, type SkipLinkProps } from "./layout/SkipLink/SkipLink";

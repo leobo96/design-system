@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.3.17",
+  "version": "0.4.0",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -117,6 +117,7 @@
     "./src/layout/SiteLayout/useScrollSpy": "./dist/layout/SiteLayout/useScrollSpy.js",
     "./src/layout/SiteLayout/types": "./dist/layout/SiteLayout/types.js",
     "./src/lib/motion": "./dist/lib/motion.js",
+    "./src/layout/Slab/Slab": "./dist/layout/Slab/Slab.js",
     "./src/index": "./dist/index.js"
   },
   "pnpm": {

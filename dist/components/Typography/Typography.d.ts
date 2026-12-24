@@ -33,6 +33,10 @@ declare const typography: import("tailwind-variants/config").TVReturnType<{
         jobTitle: string;
         sectionHeading: string;
         name: string;
+        display: string;
+        label: string;
+        lead: string;
+        quiet: string;
     };
 }, undefined, undefined, undefined, undefined, undefined>;
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;

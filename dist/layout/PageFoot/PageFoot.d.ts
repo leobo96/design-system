@@ -5,5 +5,5 @@ export type PageFootProps<T extends string = string> = {
     editHref?: string;
     tracked?: boolean;
 };
-export declare function PageFoot<T extends string = string>({ lang, t, updated, editHref, tracked }: PageFootProps<T>): import("react").JSX.Element;
+export declare function PageFoot<T extends string = string>({ lang, t, updated, editHref, tracked }: PageFootProps<T>): import("react").JSX.Element | null;
 //# sourceMappingURL=PageFoot.d.ts.map

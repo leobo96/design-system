@@ -22,19 +22,19 @@ const section = tv({
       },
       narrow: {
         anchor: "scroll-mt-16 max-phone:scroll-mt-48",
-        body: "py-64 max-phone:py-48",
+        body: "py-section-y",
       },
       about: {
         anchor: "scroll-mt-16 max-phone:scroll-mt-40",
-        body: "py-64 max-phone:py-48",
+        body: "py-section-y",
       },
       notes: {
         anchor: "scroll-mt-24 max-phone:scroll-mt-40",
-        body: "py-56 max-phone:py-44",
+        body: "py-section-y",
       },
       letture: {
         anchor: "scroll-mt-24 max-phone:scroll-mt-40",
-        body: "pt-56 pb-28 max-phone:pt-44",
+        body: "pt-section-y pb-64",
       },
     },
   },
@@ -61,7 +61,7 @@ export function Section({
 }: SectionProps) {
   const { anchor, rule, body } = section({ rhythm });
   const headingNode = (
-    <div className="mb-28 section-heading">
+    <div className="mb-56 section-heading max-phone:mb-32">
       <Typography as="h2" preset="sectionHeading" id={`${id}-heading`}>
         <Typography preset="sectionHeading" as="span">
           {heading}

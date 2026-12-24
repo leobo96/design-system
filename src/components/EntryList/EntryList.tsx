@@ -10,7 +10,7 @@ export type { EntryListProps } from "./types";
    then the entry rows. Used by Projects (multi-group) and Notes (single
    list). HALVES lives here once instead of on every page. */
 const HALVES =
-  "grid grid-cols-halves gap-x-44 max-phone:grid-cols-fill rail-compact:gap-x-32";
+  "grid grid-cols-halves gap-x-44 max-xl:grid-cols-fill";
 
 export function EntryList({
   id,
@@ -26,7 +26,7 @@ export function EntryList({
     <Section id={id} heading={heading} rhythm={rhythm}>
       {intro ? (
         <p className="mb-16 max-w-measure">
-          <Typography preset="jobTitle" as="span">
+          <Typography preset="body" as="span">
             {intro}
           </Typography>
         </p>
@@ -35,7 +35,7 @@ export function EntryList({
         groups.map((g) => (
           <div key={g.group} className="mt-28 first-of-type:mt-8">
             <h3 className="mb-2">
-              <Typography preset="regular" uppercase as="span">
+              <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">
                 {g.group}
               </Typography>
             </h3>

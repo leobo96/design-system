@@ -9,7 +9,7 @@ import { Segments } from "./Segments";
 export type { EntryItemProps } from "./types";
 
 const entryBody = tv({
-  base: "py-16",
+  base: "py-24",
   variants: { compact: { true: "max-phone:py-8" } },
 });
 const FIGURE_ROW =
@@ -17,7 +17,7 @@ const FIGURE_ROW =
 const TEXT_COLUMN = "col-2 row-1 flex min-w-size-0 flex-col justify-between";
 const TITLE_NUDGE =
   "transition-nudge duration-ledger ease-out group-hover/entry:nudge-entry group-focus-within/entry:nudge-entry motion-reduce:group-hover/entry:transform-none motion-reduce:group-focus-within/entry:transform-none";
-const POSTER_FRAME = "overflow-hidden border border-border-subtle";
+const POSTER_FRAME = "overflow-hidden rounded-8 border border-border-subtle";
 const POSTER_GRADE = "transform-scale-zoom filter-cover dark:filter-cover-dark";
 
 export function EntryItem({
@@ -70,6 +70,7 @@ export function EntryItem({
         variant="entry"
         linked={Boolean(entry.href)}
         compact={compact}
+        stack
       >
         <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
           <div className={figure ? TEXT_COLUMN : undefined}>
@@ -80,13 +81,14 @@ export function EntryItem({
                     className={cx(
                       "inline-block",
                       compact ? "-my-12 py-12" : "-my-8 py-8",
+                      "no-underline",
                     )}
                     href={entry.href}
                   >
-                    <EntryTitle entry={entry} compact={compact} linked />
+                    <EntryTitle entry={entry} linked />
                   </ExternalLink>
                 ) : (
-                  <EntryTitle entry={entry} compact={compact} />
+                  <EntryTitle entry={entry} />
                 )}
               </h3>
             </div>
@@ -95,7 +97,7 @@ export function EntryItem({
                 {entry.meta.split(" · ").map((segment, i) => (
                   <span key={segment}>
                     {i > 0 ? " · " : null}
-                    <Typography preset="small" uppercase as="span">
+                    <Typography preset="small" fontVariant="mono" weight="normal" tone="secondary" uppercase as="span">
                       {segment}
                     </Typography>
                   </span>
@@ -103,7 +105,7 @@ export function EntryItem({
               </p>
             ) : null}
             <p className="max-w-measure">
-              <Typography preset={compact ? "body" : "jobTitle"} as="span">
+              <Typography preset="body" weight="normal" as="span">
                 <Segments segments={teaserSegments} />
               </Typography>
             </p>

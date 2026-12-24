@@ -1,7 +1,7 @@
 // Docs sidebar helpers: label resolution and href construction.
 // Pure functions; i18n `t` and `basePath` are injected by the caller
 // (DocsPageLayout receives them as props), so this file has no wiki deps.
-export type NavItem = { title: string; key?: string; href: string; mono?: boolean }
+export type NavItem = { title: string; key?: string; href: string; mono?: boolean; sections?: NavGroup[] }
 export type NavGroup = { id: string; title: string; items: NavItem[] }
 
 // Static labels carry an i18n key; page titles (skill names, concept titles) stay as they are.

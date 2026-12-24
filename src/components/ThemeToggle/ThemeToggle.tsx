@@ -10,20 +10,20 @@ const toggle = tv({
   slots: {
     wrap: "inline-flex items-center gap-8 min-h-44",
     button:
-      "group cursor-pointer border-0 bg-transparent font-mono text-small tracking-40",
+      "group min-h-44 cursor-pointer border-0 bg-transparent font-mono text-small tracking-40",
     inner: "flex h-full items-center gap-8 px-4 py-0",
     trackBox: "relative grid h-18 w-36 flex-none",
     track:
-      "relative block h-full w-full rounded-2 border",
+      "relative block h-full w-full rounded-8 border",
     trackInner: "relative block h-full w-full",
     knobBox: "absolute top-2 left-2 grid h-12 w-14",
     knob:
-      "rounded-1 transition-transform duration-hover ease-out",
+      "rounded-4 transition-transform duration-hover ease-out",
   },
   variants: {
     bar: {
       true: {
-        wrap: "hidden tablet:flex",
+        wrap: "flex",
       },
       false: {
         wrap: "rail-collapsed:flex-col",
@@ -48,12 +48,17 @@ export type ThemeToggleProps = {
   theme: Theme;
   onToggleTheme: () => void;
   placement?: "rail" | "bar";
+  /** Translated words; the state word can be hidden on phones to save room. */
+  labels?: { light: string; dark: string; toggle: string };
+  compactOnPhone?: boolean;
 };
 
 export function ThemeToggle({
   theme,
   onToggleTheme,
   placement = "rail",
+  labels = { light: "Light", dark: "Dark", toggle: "Dark mode" },
+  compactOnPhone = false,
 }: ThemeToggleProps) {
   const bar = placement === "bar";
   const dark = theme === "dark";
@@ -66,10 +71,8 @@ export function ThemeToggle({
         className={t.button()}
         role="switch"
         aria-checked={dark}
-        aria-label="Dark mode"
-        title={
-          dark ? "Dark theme — switch to light" : "Light theme — switch to dark"
-        }
+        aria-label={labels.toggle}
+        title={labels.toggle}
         onClick={onToggleTheme}
       >
         <span className={t.inner()}>
@@ -81,8 +84,8 @@ export function ThemeToggle({
               <span className={t.knob()} />
             </span>
           </span>
-          <span aria-hidden="true">
-            <span className="text-text-primary">{dark ? "Dark" : "Light"}</span>
+          <span aria-hidden="true" className={compactOnPhone ? "max-phone:hidden" : undefined}>
+            <span className="text-text-primary">{dark ? labels.dark : labels.light}</span>
           </span>
         </span>
       </button>

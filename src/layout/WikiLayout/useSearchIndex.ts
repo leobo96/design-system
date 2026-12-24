@@ -13,25 +13,32 @@ export type SearchIndexEntry = {
 export function useSearchIndex(basePath: () => string): {
   entries: SearchIndexEntry[] | null;
   isLoading: boolean;
+  failed: boolean;
   load: () => void;
 } {
   const [entries, setEntries] = useState<SearchIndexEntry[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const [failed, setFailed] = useState(false);
+
   const load = useCallback(() => {
     if (entries !== null || isLoading) return;
     setIsLoading(true);
+    setFailed(false);
     fetch(`${basePath()}/search-index.json`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`search index ${r.status}`);
+        return r.json();
+      })
       .then((data: SearchIndexEntry[]) => {
         setEntries(data);
         setIsLoading(false);
       })
       .catch(() => {
-        setEntries([]);
+        setFailed(true);
         setIsLoading(false);
       });
   }, [basePath, entries, isLoading]);
 
-  return { entries, isLoading, load };
+  return { entries, isLoading, failed, load };
 }

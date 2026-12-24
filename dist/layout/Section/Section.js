@@ -15,19 +15,19 @@ const section = tv({
             },
             narrow: {
                 anchor: "scroll-mt-16 max-phone:scroll-mt-48",
-                body: "py-64 max-phone:py-48",
+                body: "py-section-y",
             },
             about: {
                 anchor: "scroll-mt-16 max-phone:scroll-mt-40",
-                body: "py-64 max-phone:py-48",
+                body: "py-section-y",
             },
             notes: {
                 anchor: "scroll-mt-24 max-phone:scroll-mt-40",
-                body: "py-56 max-phone:py-44",
+                body: "py-section-y",
             },
             letture: {
                 anchor: "scroll-mt-24 max-phone:scroll-mt-40",
-                body: "pt-56 pb-28 max-phone:pt-44",
+                body: "pt-section-y pb-64",
             },
         },
     },
@@ -39,7 +39,7 @@ const section = tv({
  */
 export function Section({ id, heading, rhythm, children, }) {
     const { anchor, rule, body } = section({ rhythm });
-    const headingNode = (_jsx("div", { className: "mb-28 section-heading", children: _jsx(Typography, { as: "h2", preset: "sectionHeading", id: `${id}-heading`, children: _jsx(Typography, { preset: "sectionHeading", as: "span", children: heading }) }) }));
+    const headingNode = (_jsx("div", { className: "mb-56 section-heading max-phone:mb-32", children: _jsx(Typography, { as: "h2", preset: "sectionHeading", id: `${id}-heading`, children: _jsx(Typography, { preset: "sectionHeading", as: "span", children: heading }) }) }));
     return (_jsx("section", { id: id, className: anchor(), "aria-labelledby": `${id}-heading`, children: _jsx("div", { className: rule(), children: _jsx("div", { className: body(), children: typeof children === "function" ? (children(headingNode)) : (_jsxs(_Fragment, { children: [headingNode, children] })) }) }) }));
 }
 //# sourceMappingURL=Section.js.map

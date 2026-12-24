@@ -8,7 +8,7 @@ import { Palette } from './Palette.js';
 // Container: data concern (fetching search index) + open/close lifecycle.
 // Presentational concern delegated to Palette.
 export function PaletteContainer({ lang, basePath, t, searchEntries, suggestions, openEvent, }) {
-    const { entries, isLoading, load } = useSearchIndex(basePath);
+    const { entries, failed, load } = useSearchIndex(basePath);
     const [isOpen, setIsOpen] = useState(false);
     const onOpen = useCallback(() => {
         if (!entries)
@@ -20,6 +20,8 @@ export function PaletteContainer({ lang, basePath, t, searchEntries, suggestions
         basePath,
         t,
         entries,
+        failed,
+        onRetry: load,
         searchEntries,
         suggestions,
         openEvent,

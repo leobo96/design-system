@@ -13,7 +13,7 @@ export type CodeBlockProps = {
 
 export function CodeBlock({ children, copy }: CodeBlockProps) {
   return (
-    <div className="overflow-x-auto p-12 border border-border-subtle bg-surface-card text-text-primary">
+    <div data-theme="dark" className="overflow-x-auto p-12 rounded-8 border border-border-subtle bg-surface-dark text-text-primary print:bg-transparent">
       <Typography preset="small" fontVariant="mono" as="pre">
         {children}
       </Typography>

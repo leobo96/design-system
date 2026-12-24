@@ -9,7 +9,7 @@ const link = tv({
   variants: {
     current: {
       true: "border-accent-text-small text-accent-text-small",
-      false: "border-border-subtle text-text-secondary",
+      false: "border-border-subtle text-text-secondary hover:text-text-primary",
     },
   },
 });
@@ -72,7 +72,7 @@ export function OnThisPage({
   );
   if (variant === "dropdown")
     return (
-      <details className="border border-border-subtle px-12">
+      <details className="rounded-8 border border-border-subtle px-12">
         <summary className="min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary">
           <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">{label}</Typography>
         </summary>

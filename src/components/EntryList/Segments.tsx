@@ -1,6 +1,5 @@
 import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "../ExternalLink/ExternalLink";
-import { Icon } from "../Icon/Icon";
 import { Typography } from "../Typography/Typography";
 import type { Segment } from "./types";
 
@@ -17,7 +16,7 @@ export function Segments({
     <>
       {segments.map((segment) =>
         segment.href ? (
-          <div
+          <span
             key={`${segment.href}`}
             className={cx(
               "inline-block -mx-4 px-4",
@@ -26,9 +25,9 @@ export function Segments({
           >
             <ExternalLink href={segment.href}>
               {segment.text}
-              <Icon id="external" />
+              <span className="ml-2" aria-hidden="true"><Typography preset="small" fontVariant="mono" tone="inherit" as="span">↗</Typography></span>
             </ExternalLink>
-          </div>
+          </span>
         ) : (
           <span key={segment.text}>{segment.text}</span>
         ),

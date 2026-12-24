@@ -9,9 +9,10 @@
 //
 // Fluid / clamped sizes:
 //   body         clamp(18px, 4vw, 19px)   leading 1.5
-//   jobTitle     clamp(21px, 2.6vw, 26px) leading 1.1
-//   sectionHeading clamp(27px, 4vw, 30px) leading 1.1
-//   name         clamp(44px, 6vw, 64px)   leading 1.0
+//   jobTitle     clamp(21px, 2.6vw, 24px) leading 1.1
+//   sectionHeading clamp(28px, 4vw, 36px) leading 1.1
+//   name         clamp(44px, 5.6vw, 72px) leading 1.0
+//   display      clamp(44px, 6.4vw, 84px) leading 1.0
 //
 // Font family is orthogonal: fontVariant prop (serif / mono / inherit).
 // Style modifiers are orthogonal: italic prop, uppercase prop.
@@ -68,6 +69,12 @@ const typography = tv({
       jobTitle: "text-jobTitle",
       sectionHeading: "text-sectionHeading",
       name: "text-name",
+      display: "text-display",
+
+      // A bucket or fluid size at another weight
+      label: "text-regular font-semibold",
+      lead: "text-body font-semibold",
+      quiet: "text-jobTitle font-normal",
     },
   },
   compoundVariants: [

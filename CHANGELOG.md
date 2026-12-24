@@ -1,5 +1,32 @@
 # Changelog
-## Unreleased
+## 0.4.0 — Dark chapter
+
+- Fix: the site header marks the section a jump lands on; side-by-side sections follow the address.
+- Fix: the phone section links wrap instead of scrolling; `InstallCommand` breaks between words first.
+- Fix: a failed search load says so and retries (`translations.paletteError`, `paletteRetry`).
+- New optional translations: `themeLight`, `themeDark`, `darkMode`, `paletteLoading`; each has an English default.
+- `theme.css` owns the layout names the components use: `wide`, `max-w-page`, `w-sidebar`, `w-toc`, `h-header`, `top-header`, `max-h-under-header`, and the state colours.
+- The wiki header is one row: keep `navItems` to one or two short entries. An entry is current when the path's first segment is its key or one of its sections.
+- `Typography` adds the roles `label`, `lead` and `quiet`.
+- `PageFoot` shows nothing without a date or an edit link; the "not tracked" line is gone.
+- Removed unused props: `DocsPageLayout` `guide`, `Footer` `Ast`, `SiteHeaderProps` `aboutLinks`.
+
+- Fix: `useTheme` saves the toggle choice, so it survives a reload.
+- Search rows are two lines with the match marked; full screen with a Close button on phones (`translations.paletteClose`).
+- `InstallCommand` takes `prompt` ("" for text that is not a command).
+- `Sidebar` omits a nested part heading that only repeats its one link.
+- `Slab` has a hairline above and below so its edges hold on a dark page; the header links scroll in one row on phones.
+- `draft-field`, `draft-frame`, `type-display`, `type-statement`, `type-aside` utilities (reference: Hex on Refero). Palette unchanged.
+- Search results show where the entry lives, its name and an excerpt, and scroll inside the dialog (reference: Appwrite docs search).
+- Docs sidebar fills the current row; the page type is a coloured label, not a chip (reference: Dub docs).
+
+- Added: `Slab` (a dark chapter on a light page), the `display` type role, `text-on-accent`, `w-name-col`.
+- Changed (breaking): `SiteLayout` is a sticky header bar, a full-width `<main>` and a footer; the side rail and its props (`railExpanded`, `toggleRail`) are gone. `rail.css` still ships.
+- Changed: `jobTitle` 21-24px, `sectionHeading` 28-36px, `name` 44-72px; dark `surface-dark` is darker; entry text is `body` at normal weight with underlined title links and mono labels; index names share a column.
+- Changed: the theme toggle shows at every width (it showed only at tablet widths in a header bar); dark scopes and dark theme print as ink on white.
+- Changed: entry rows are ruled; the external mark on a linked title is a text-sized ↗; on phones the site header keeps the mark and the theme word on one row, sections below.
+- Changed: `RevealList` rows are still; they no longer fade in on load or on scroll.
+- Fixed: a link inside an entry paragraph was a `<div>` inside a `<p>`, which broke hydration; `<html>` no longer warns about the theme script.
 
 - Fixed: the phone sections drawer has a hairline edge instead of the browser's black border.
 - Fixed: at tablet width the header uses the two-row layout; the wordmark no longer wraps and nothing is pushed off screen.

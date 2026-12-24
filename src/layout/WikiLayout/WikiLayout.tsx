@@ -8,7 +8,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
 import { SkipLink } from "../SkipLink/SkipLink";
-import { Header } from "./Header";
+import { Header, type NavEntry } from "./Header";
 import { PaletteContainer } from "./PaletteContainer";
 import { Footer } from "./Footer";
 
@@ -24,7 +24,7 @@ export type WikiLayoutProps = {
   searchEntries: (entries: any[], query: string, limit?: number) => any[];
   shim: string;
   themeScript: string;
-  navItems: Array<[string, string]>;
+  navItems: NavEntry[];
   siteName: string;
   openEvent: string;
   suggestions: string[];
@@ -40,7 +40,7 @@ export type WikiLayoutProps = {
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
 // is injected by the caller as the `shim` prop.
-// Resolves the saved choice (light | dark | auto) into data-theme before
+// Resolves the saved choice (light | dark) into data-theme before
 // first paint. Injected by the caller as the `themeScript` prop.
 export function WikiLayout({
   pathname,
@@ -71,16 +71,6 @@ export function WikiLayout({
       lang={lang}
       headExtra={
         <>
-          <meta
-            name="theme-color"
-            media="(prefers-color-scheme: light)"
-            content="#EDE6DA"
-          />
-          <meta
-            name="theme-color"
-            media="(prefers-color-scheme: dark)"
-            content="#2D292E"
-          />
           <meta name="color-scheme" content="light dark" />
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
           <script dangerouslySetInnerHTML={{ __html: shim }} />
@@ -118,7 +108,7 @@ export function WikiLayout({
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
         {children}
       </main>
-      <Footer lang={lang} t={t} Ast={Ast} siteName={siteName} sourceUrl={sourceUrl} />
+      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} />
     </Layout>
   );
 }

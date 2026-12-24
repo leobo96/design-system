@@ -59,4 +59,4 @@ export type EntryListProps = {
 
 export type EntryItemProps = { entry: Entry; compact?: boolean };
 
-export type EntryTitleProps = { entry: Entry; compact?: boolean; linked?: boolean };
+export type EntryTitleProps = { entry: Entry; linked?: boolean };
