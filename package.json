@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -118,6 +118,19 @@
     "./src/layout/SiteLayout/types": "./dist/layout/SiteLayout/types.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/layout/Slab/Slab": "./dist/layout/Slab/Slab.js",
+    "./src/components/Card": "./dist/components/Card/Card.js",
+    "./src/components/CardGrid": "./dist/components/CardGrid/CardGrid.js",
+    "./src/components/IconButton": "./dist/components/IconButton/IconButton.js",
+    "./src/components/LanguageSwitch": "./dist/components/LanguageSwitch/LanguageSwitch.js",
+    "./src/components/Flag": "./dist/components/Flag/Flag.js",
+    "./src/components/FilterField": "./dist/components/FilterField/FilterField.js",
+    "./src/components/EmptyState": "./dist/components/EmptyState/EmptyState.js",
+    "./src/components/TypeNav": "./dist/components/TypeNav/TypeNav.js",
+    "./src/components/NavList": "./dist/components/NavList/NavList.js",
+    "./src/components/ProfileLinks": "./dist/components/ProfileLinks/ProfileLinks.js",
+    "./src/components/BrandMark": "./dist/components/BrandMark/BrandMark.js",
+    "./src/layout/LandingFrame/LandingFrame": "./dist/layout/LandingFrame/LandingFrame.js",
+    "./src/layout/PhoneHeader/PhoneHeader": "./dist/layout/PhoneHeader/PhoneHeader.js",
     "./src/index": "./dist/index.js"
   },
   "pnpm": {

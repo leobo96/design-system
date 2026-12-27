@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { type NavEntry } from "./Header";
+import { type NavGroup } from "../DocsPageLayout/docsSidebar";
 export type Lang = 'en' | 'it';
 export type WikiLayoutProps = {
     /** Current pathname, injected by the host router so SSR/prerender never reads window. */
@@ -20,8 +21,12 @@ export type WikiLayoutProps = {
     headExtra?: ReactNode;
     /** Elements rendered inside <body> after children (e.g. router Scripts). */
     bodyScripts?: ReactNode;
+    /** The same groups `DocsPageLayout` gets: the phone menu lists every one. */
+    sidebar?: {
+        groups: NavGroup[];
+    };
     /** Child routes rendered inside <main>. */
     children: ReactNode;
 };
-export declare function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, children, }: WikiLayoutProps): import("react").JSX.Element;
+export declare function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, sidebar, children, }: WikiLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=WikiLayout.d.ts.map

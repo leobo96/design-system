@@ -1,4 +1,15 @@
 # Changelog
+## 0.5.0 — Cards and phone navigation
+
+- Added: `Card`, `CardGrid`, `IconButton`, `LanguageSwitch`, `Flag`, `FilterField`, `EmptyState`, `TypeNav`, `NavList`, `ProfileLinks`, `BrandMark`, `LandingFrame`, `PhoneHeader`; `Icon` gains `menu`, `close`, `search`.
+- Changed (breaking): consumers of `SiteLayout`, `WikiLayout` or `DocsPageLayout` must import `rail.css`. The rail starts at 1024px (was 1025) and `wide` with it; the docs on-this-page column moved to the new `xwide` (1280px).
+- Changed (breaking): `ThemeToggle` is a bordered button without a state word; `placement` and `compactOnPhone` are gone, `showWord` is new.
+- Changed (breaking): `Slab` takes the opposite theme of the page (`data-theme="inverse"`) and sits inside the column with an 8px radius; it no longer has its own hairlines.
+- Changed (breaking): `SiteLayout` has a right rail and a phone header; `WikiLayout` takes `sidebar` for its menu and has no top bar from 1024px; `DocsPageLayout` draws a left `Rail` and lost its "Sections" drawer.
+- `Rail` takes `side`, `labels`, an optional `onToggle` and `foot`.
+- The docs `Sidebar` rows are mono with a filled current row, no side rules. The wiki home rail has no collapse toggle.
+- A breadcrumb always ends on the current page. `InstallCommand` says when copying failed (`failedLabel`). Pressed states on controls. `useTheme` instances stay in step.
+- New variants: `slim` (to 389px), `xwide`; utilities `card-link`, `search-clearless`, `max-w-column`, `w-sidebar-menu`.
 ## 0.4.0 — Dark chapter
 
 - Fix: the site header marks the section a jump lands on; side-by-side sections follow the address.

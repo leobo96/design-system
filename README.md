@@ -25,7 +25,7 @@ Read `DESIGN.md` for tokens, rules and contrast. A project's own `DESIGN.md` lis
 
 ## Rail
 
-`Rail` needs `@import "@leobo96/design-system/rail.css";` after `theme.css`.
+`Rail`, `LandingFrame`, `SiteLayout`, `WikiLayout` and `DocsPageLayout` need `@import "@leobo96/design-system/rail.css";` after `theme.css`; it also makes Tailwind scan the library's classes. The boot script sets `js` on `<html>` (the collapse toggle shows only then) and `data-rail="collapsed"` from `localStorage["leo-rail"]` to keep a collapsed rail across loads.
 
 ## Commands
 

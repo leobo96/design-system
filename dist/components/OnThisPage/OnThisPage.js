@@ -3,11 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../../components/Typography/Typography.js";
 const link = tv({
-    base: "flex min-h-44 items-center border-l-2 px-12 text-regular no-underline",
+    base: "flex min-h-44 items-center text-small underline active:bg-surface-card",
     variants: {
         current: {
-            true: "border-accent-text-small text-accent-text-small",
-            false: "border-border-subtle text-text-secondary hover:text-text-primary",
+            true: "font-semibold text-accent-text-small",
+            false: "text-accent-text-small",
+        },
+        ruled: {
+            true: "text-text-primary no-underline",
         },
     },
 });
@@ -45,9 +48,9 @@ export function OnThisPage({ label, headings, variant, }) {
     const list = (_jsx("ul", { className: "flex flex-col", children: headings.map((h) => (_jsx("li", { children: _jsx("a", { href: `#${h.id}`, "aria-current": active === h.id ? "location" : undefined, onClick: () => {
                     lockUntil.current = Date.now() + 1000;
                     setActive(h.id);
-                }, className: link({ current: active === h.id }), children: h.title }) }, h.id))) }));
+                }, className: `font-mono ${link({ current: active === h.id, ruled: variant === "dropdown" })}`, children: h.title }) }, h.id))) }));
     if (variant === "dropdown")
-        return (_jsxs("details", { className: "rounded-8 border border-border-subtle px-12", children: [_jsx("summary", { className: "min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary", children: _jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "span", children: label }) }), list] }));
+        return (_jsxs("details", { className: "group border-0 border-y border-solid border-border-subtle", children: [_jsxs("summary", { className: "flex min-h-44 cursor-pointer list-none items-center justify-between gap-12 active:bg-surface-card", children: [_jsx(Typography, { preset: "small", fontVariant: "mono", as: "span", children: label }), _jsx("span", { "aria-hidden": "true", className: "font-mono text-small group-open:rotate-180", children: "\u25BE" })] }), list] }));
     return (_jsxs("nav", { "aria-label": label, className: "flex flex-col gap-8", children: [_jsx(Typography, { preset: "small", fontVariant: "mono", uppercase: true, spaced: true, tone: "secondary", as: "p", children: label }), list] }));
 }
 //# sourceMappingURL=OnThisPage.js.map

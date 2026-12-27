@@ -79,10 +79,6 @@ ol {
   border-radius: 4px;
 }
 
-[data-theme="dark"] :focus-visible {
-  outline-color: var(--color-accent-on-dark);
-}
-
 @media (max-width: 640px) {
   body {
     font-size: 18px;
@@ -135,11 +131,15 @@ ol {
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* html.js is set once scripts run; without it the page stays light and complete. */
 @custom-variant js (&:where(.js *));
-@custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
+@custom-variant tablet (@media (min-width: 641px) and (max-width: 1023px));
 @custom-variant narrow (@media (max-width: 430px));
 @custom-variant tiny (@media (max-width: 340px));
-/* Docs: sidebar, article and on-this-page column side by side. */
-@custom-variant wide (@media (min-width: 1025px));
+/* Below this the header is the phone header. */
+@custom-variant slim (@media (max-width: 389px));
+/* From here the side rail replaces the phone header; from xwide the docs
+   on-this-page column shows too. */
+@custom-variant wide (@media (min-width: 1024px));
+@custom-variant xwide (@media (min-width: 1280px));
 @custom-variant child-span (& > span);
 
 /* --- Tokens: light (base) ------------------------------------------------- */
@@ -257,6 +257,8 @@ ol {
   --size-toc-width: 192px;
   --size-header-height: 56px;
   --size-page-width: 1152px;
+  --size-column-width: 760px;
+  --size-menu-width: 180px;
 
   /* Radius */
   --radius-1: 1px;
@@ -317,7 +319,10 @@ ol {
   --text-display--line-height: 1.0;
 }
 
-/* --- Tokens: dark (full remap, accents desaturated ~20%) ---------- */
+/* --- Tokens: dark (full remap, accents desaturated ~20%) ----------
+   `inverse` is the opposite of the page: dark on a light page (here), light on
+   a dark page (the next block). Slab uses it. */
+[data-theme="inverse"],
 [data-theme="dark"] {
   color-scheme: dark;
 
@@ -345,6 +350,23 @@ ol {
   --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
 }
 
+[data-theme="dark"] [data-theme="inverse"] {
+  color-scheme: light;
+  --color-surface-page: oklch(0.927 0.018 81.3);
+  --color-surface-card: oklch(0.854 0.017 79.3);
+  --color-surface-dark: oklch(0.287 0.011 319.5);
+  --color-text-primary: oklch(0.174 0.013 300.3);
+  --color-text-secondary: oklch(0.404 0.02 52.1);
+  --color-accent-primary: oklch(0.578 0.125 246.6);
+  --color-accent-text-small: oklch(0.507 0.106 245.7);
+  --color-vivid-once: oklch(0.536 0.165 351.7);
+  --color-state-error: oklch(0.5 0.2 30);
+  --color-state-success: oklch(0.5 0.15 140);
+  --color-border-subtle: oklch(0.174 0.013 300.3 / 0.16);
+  --color-focus-ring: oklch(0.578 0.125 246.6);
+  --shadow-knob-edge: inset 0 0 0 1.5px var(--color-text-primary);
+}
+
 /* --- Layout variable that follows the viewport ---------------------------- */
 @media (max-width: 640px) {
   :root {
@@ -366,6 +388,12 @@ ol {
 /* Page frame, sticky header and the docs columns. */
 @utility max-w-page {
   max-width: var(--size-page-width);
+}
+@utility max-w-column {
+  max-width: var(--size-column-width);
+}
+@utility w-sidebar-menu {
+  width: var(--size-menu-width);
 }
 @utility w-sidebar {
   width: var(--size-sidebar-width);
@@ -396,7 +424,9 @@ ol {
 /* Paper has no background: every theme and dark scope prints as ink on white. */
 @media print {
   :root,
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="inverse"],
+  [data-theme="dark"] [data-theme="inverse"] {
     color-scheme: light;
     --color-surface-page: transparent;
     --color-surface-dark: transparent;
@@ -479,4 +509,29 @@ ol {
 /* Search results scroll inside the dialog; the field and the help stay put. */
 @utility max-h-palette {
   max-height: 68vh;
+}
+
+/* A card's title link stretched over the whole card, so every link card behaves
+   the same and its other links (raised above) stay clickable. */
+@utility card-link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-8);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The field draws its own clear button. */
+@utility search-clearless {
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
 }

@@ -13,6 +13,17 @@ export { SignatureRule } from "./components/SignatureRule/SignatureRule.js";
 export { LinkRow } from "./components/LinkRow/LinkRow.js";
 export { IndexSection } from "./components/IndexSection/IndexSection.js";
 export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle.js";
+export { Card } from "./components/Card/Card.js";
+export { CardGrid } from "./components/CardGrid/CardGrid.js";
+export { IconButton } from "./components/IconButton/IconButton.js";
+export { LanguageSwitch } from "./components/LanguageSwitch/LanguageSwitch.js";
+export { Flag } from "./components/Flag/Flag.js";
+export { FilterField } from "./components/FilterField/FilterField.js";
+export { EmptyState } from "./components/EmptyState/EmptyState.js";
+export { TypeNav } from "./components/TypeNav/TypeNav.js";
+export { NavList } from "./components/NavList/NavList.js";
+export { ProfileLinks } from "./components/ProfileLinks/ProfileLinks.js";
+export { BrandMark } from "./components/BrandMark/BrandMark.js";
 export { InstallCommand } from "./components/InstallCommand/InstallCommand.js";
 export { FallbackNote } from "./components/FallbackNote/FallbackNote.js";
 export { LinkList } from "./components/LinkList/LinkList.js";
@@ -45,6 +56,8 @@ export { useSearchIndex } from "./layout/WikiLayout/useSearchIndex.js";
 export { Footer } from "./layout/WikiLayout/Footer.js";
 export { useTheme } from "./layout/WikiLayout/useTheme.js";
 export { Rail } from "./layout/Rail/Rail.js";
+export { LandingFrame } from "./layout/LandingFrame/LandingFrame.js";
+export { PhoneHeader } from "./layout/PhoneHeader/PhoneHeader.js";
 export { useRail, RAIL_STORAGE_KEY } from "./layout/Rail/useRail.js";
 // Site layout: abstract document shell + navigation + colophon.
 // Sites inject their own content (nav items, signature, theme state) via props.

@@ -6,9 +6,11 @@ import { ExternalLink } from '../../components/ExternalLink/ExternalLink'
 import { Breadcrumb, type Crumb } from '../../components/Breadcrumb/Breadcrumb'
 import { OnThisPage, type Heading } from '../../components/OnThisPage/OnThisPage'
 import { PrevNext } from '../../components/PrevNext/PrevNext'
-import { Sidebar, type SidebarGroup } from '../Sidebar/Sidebar'
+import { Sidebar } from '../Sidebar/Sidebar'
+import { Rail } from '../Rail/Rail'
+import { useWikiChrome } from '../WikiLayout/chrome'
 import { Typography } from '../../components/Typography/Typography'
-import { labelOf, hrefFor, type NavGroup, type NavItem } from './docsSidebar'
+import { labelOf, hrefFor, resolveGroups, type NavGroup, type NavItem } from './docsSidebar'
 import { PageFoot } from '../PageFoot/PageFoot'
 
 export type Lang = 'en' | 'it'
@@ -31,18 +33,6 @@ export type DocsPageLayoutProps = {
   tracked?: boolean
   headings: Heading[]
   children: ReactNode
-}
-
-const GROUP_LABEL: Record<string, string> = {
-  overview: 'groupOverview',
-  plugins: 'navPlugins',
-  'get-started': 'groupGetStarted',
-  guides: 'groupGuides',
-  concepts: 'groupConcepts',
-  reference: 'groupReference',
-  agents: 'groupAgents',
-  toolkit: 'groupToolkit',
-  resources: 'groupResources',
 }
 
 /** Scrolls `box`, never the page, until its current row is in view. */
@@ -72,68 +62,27 @@ export function DocsPageLayout({
   children,
 }: DocsPageLayoutProps) {
   const s = t(lang)
-  const toGroup = (g: NavGroup): SidebarGroup => ({
-    id: g.id,
-    title: s[GROUP_LABEL[g.id]] as string,
-    items: g.items.map((i) => ({
-      label: labelOf(t, lang, i),
-      href: hrefFor(basePath, lang, i.href),
-      mono: i.mono,
-      sections: i.sections?.map(toGroup),
-    })),
-  })
-  const groups = sidebar.groups.map(toGroup)
+  const groups = resolveGroups(t, lang, basePath, sidebar.groups)
+  const chrome = useWikiChrome()
   const current = hrefFor(basePath, lang, href)
   const link = (i: NavItem | null) => (i ? { label: labelOf(t, lang, i), href: hrefFor(basePath, lang, i.href), mono: i.mono } : null)
-  const resolvedCrumbs = crumbs.map((c) => ({ ...c, href: c.href ? hrefFor(basePath, lang, c.href) : undefined }))
-  const drawer = useRef<HTMLDialogElement>(null)
+  // Every trail ends on the current page.
+  const ancestors = crumbs.filter((c) => c.title !== title).map((c) => ({ ...c, href: c.href ? hrefFor(basePath, lang, c.href) : undefined }))
+  const trail = [...ancestors, { title }]
   // Page loads reset the sidebar's own scroll: bring the current row into view.
   const scroller = useRef<HTMLDivElement>(null)
-  useEffect(() => showCurrent(scroller.current), [current])
+  useEffect(() => showCurrent(scroller.current?.closest('aside') ?? null), [current])
   const { prev, next } = prevNext(sidebar.groups, href)
   const editHref = editBase && edit ? `${editBase}${edit}` : undefined
   return (
-    <div className="mx-auto flex w-full max-w-page gap-32 px-32 max-phone:px-16 tiny:px-8">
-      <aside className="hidden w-sidebar shrink-0 wide:block">
-        <div ref={scroller} className="sticky top-header max-h-under-header overflow-y-auto pt-24 pb-64">
+    <div className="mx-auto flex w-full max-w-page gap-32 px-32 max-phone:px-20 tiny:px-8">
+      <Rail side="left" head={chrome ? <div className="flex flex-col gap-12">{chrome.brand}<div className="flex items-center gap-4">{chrome.controls}</div></div> : null}>
+        <div ref={scroller}>
           <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
-      </aside>
-      <div className="mx-auto flex w-full min-w-0 max-w-measure flex-1 flex-col gap-40 max-phone:gap-24 py-40 wide:mx-0 wide:max-w-none wide:pt-12">
-        <div className="flex items-center justify-between gap-16 wide:hidden">
-          <button
-            type="button"
-            onClick={() => {
-              drawer.current?.showModal()
-              showCurrent(drawer.current)
-            }}
-            className="min-h-44 rounded-8 border border-border-subtle bg-transparent px-12"
-          >
-            <Typography preset="small" fontVariant="mono" as="span">
-              {s.sections}
-            </Typography>
-          </button>
-        </div>
-        <dialog
-          ref={drawer}
-          aria-label={s.sections}
-          className="m-0 h-screen max-h-screen w-sidebar max-w-full overflow-y-auto border-0 border-r border-border-subtle bg-surface-page p-16 text-text-primary backdrop:bg-surface-dark/60"
-          onClick={(e) => {
-            if (e.target === drawer.current) drawer.current?.close()
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => drawer.current?.close()}
-            className="mb-16 min-h-44 rounded-8 border border-border-subtle bg-transparent px-12"
-          >
-            <Typography preset="small" fontVariant="mono" as="span">
-              {s.closeSections}
-            </Typography>
-          </button>
-          <Sidebar label={s.sections} groups={groups} current={current} />
-        </dialog>
-        <Breadcrumb label={s.breadcrumb} crumbs={resolvedCrumbs} />
+      </Rail>
+      <div className="mx-auto flex w-full min-w-0 max-w-measure flex-1 flex-col gap-40 max-phone:gap-24 py-40 xwide:mx-0 xwide:max-w-none xwide:pt-44">
+        <Breadcrumb label={s.breadcrumb} crumbs={trail} />
         <header className="flex flex-col gap-12">
           {/* No eyebrow that only repeats the title. */}
           {title.toLowerCase().startsWith(type.toLowerCase()) ? null : (
@@ -148,7 +97,7 @@ export function DocsPageLayout({
           </Typography>
         </header>
         {headings.length > 1 ? (
-          <div className="mb-12 w-full max-w-measure wide:hidden">
+          <div className="mb-12 w-full max-w-measure xwide:hidden">
             <OnThisPage label={s.onThisPage} headings={headings} variant="dropdown" />
           </div>
         ) : null}
@@ -157,8 +106,8 @@ export function DocsPageLayout({
         <PrevNext label={`${s.previous} / ${s.next}`} previousText={s.previous} nextText={s.next} prev={link(prev)} next={link(next)} />
       </div>
       {/* Always reserved, so the article keeps its width from page to page. */}
-      <div data-docs-rail className="hidden w-toc shrink-0 wide:block">
-        <div className="sticky top-header flex max-h-under-header flex-col gap-24 overflow-y-auto pt-24 pb-64">
+      <div data-docs-rail className="hidden w-toc shrink-0 xwide:block">
+        <div className="sticky top-0 flex max-h-screen flex-col gap-24 overflow-y-auto pt-44 pb-64">
           <OnThisPage label={s.onThisPage} headings={headings} variant="rail" />
           {editHref ? (
             <ExternalLink className="inline-flex min-h-44 items-center" href={editHref}>

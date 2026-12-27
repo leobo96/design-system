@@ -1,10 +1,15 @@
-// Event name used by Header to open the Palette and by Palette to listen for it.
+// The wiki's chrome, built from shared parts: the phone header up to 1023px and
+// the brand and controls a rail shows from 1024px. All wiki data is injected.
 export const OPEN_EVENT = 'wiki:open-palette'
 
-import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
+import { useEffect, type ReactNode } from 'react'
+import { BrandMark } from '../../components/BrandMark/BrandMark'
+import { Icon } from '../../components/Icon/Icon'
+import { IconButton } from '../../components/IconButton/IconButton'
+import { LanguageSwitch, type LanguageSwitchProps } from '../../components/LanguageSwitch/LanguageSwitch'
+import { ThemeToggle, type ThemeToggleProps } from '../../components/ThemeToggle/ThemeToggle'
+import { PhoneHeader, type MenuGroup } from '../PhoneHeader/PhoneHeader'
 import { useTheme } from './useTheme'
-import { useEffect, useState, type ReactNode } from 'react'
-import { Typography } from '../../components/Typography/Typography'
 
 export type Lang = 'en' | 'it'
 
@@ -19,88 +24,92 @@ export type HeaderProps = {
   Ast: () => ReactNode
   navItems: NavEntry[]
   siteName: string
+  /** Every group and link of the docs, for the menu. Default: `navItems`. */
+  menuGroups?: MenuGroup[]
+  sourceUrl?: string
+  openEvent?: string
 }
 
-/** Nav link: no underline at rest, a 2px rule under the current section. */
-const navLink = (on: boolean) =>
-  `flex min-h-44 min-w-44 items-center justify-center px-8 max-phone:px-0 ${on ? 'underline decoration-2 decoration-text-primary underline-offset-8' : 'no-underline'}`
+const LANGUAGES = [
+  ['en', 'English'],
+  ['it', 'Italiano'],
+] as const
 
-// One row only: it has room for one or two short nav items on a phone.
-// Abstract header. All wiki-specific data (nav items, site name, translations,
-// base path, Ast logo) is injected via props so this file imports nothing from
-// outside the design system.
-export function Header({
-  lang,
-  seg,
-  basePath,
-  t,
-  Ast,
-  navItems,
-  siteName,
-}: HeaderProps) {
+/** The rail items for `navItems`, with the current one marked. */
+export function navLinks({ lang, seg, basePath, t, navItems }: Pick<HeaderProps, 'lang' | 'seg' | 'basePath' | 't' | 'navItems'>) {
   const s = t(lang)
-  const section = seg[1] || ''
-  const otherLang: Lang = lang === 'en' ? 'it' : 'en'
+  return navItems.map(([key, labelKey, sections]) => ({
+    label: s[labelKey] ?? labelKey,
+    href: `${basePath()}/${lang}/${key}/`,
+    current: (sections ?? [key]).includes(seg[1] || ''),
+  }))
+}
+
+/** Brand, theme, search and language, wired to the wiki's state. */
+export function useWikiControls({ lang, seg, basePath, t, Ast, siteName, openEvent = OPEN_EVENT }: Omit<HeaderProps, 'navItems' | 'menuGroups' | 'sourceUrl'>) {
+  const s = t(lang)
   const rest = seg.slice(1).join('/')
-  const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`
-  const current = ([key, , sections]: NavEntry) => (sections ?? [key]).includes(section)
   const { theme, toggleTheme } = useTheme()
   // The browser chrome follows the chosen theme, not the operating system.
   useEffect(() => {
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', theme === 'dark' ? '#2D292E' : '#EDE6DA'))
   }, [theme])
 
-  return (
+  const themeProps: ThemeToggleProps = {
+    theme,
+    onToggleTheme: toggleTheme,
+    labels: { light: s.themeLight ?? 'Light', dark: s.themeDark ?? 'Dark', toggle: s.darkMode ?? 'Dark mode' },
+  }
+  const language: LanguageSwitchProps = {
+    label: `${s.languageLabel}: ${LANGUAGES.find(([code]) => code === lang)![1]}`,
+    current: lang,
+    options: LANGUAGES.map(([code, label]) => ({ code, label, href: `${basePath()}/${code}/${rest}${rest ? '/' : ''}` })),
+  }
+  const search = { label: s.searchButton ?? 'Search', onClick: () => document.dispatchEvent(new Event(openEvent)) }
+  const brand = (
+    <BrandMark href={`${basePath()}/${lang}`} label={`${siteName} — wiki home`} underline={false} mark={<>{siteName}<Ast /></>} />
+  )
+  const controls = (
     <>
-      <header className="h-header sticky top-0 z-40 flex items-center gap-24 max-phone:gap-4 tiny:gap-4 border-b border-border-subtle bg-surface-page">
-        <div className="mx-auto flex w-full max-w-page items-center gap-24 max-phone:gap-4 tiny:gap-4 tablet:gap-8 px-32 max-phone:px-16 tiny:px-8">
-        <a
-          href={`${basePath()}/${lang}`}
-          aria-label={`${siteName} — wiki home`}
-          className="flex min-h-44 shrink-0 items-center whitespace-nowrap no-underline"
-        >
-          <Typography preset="jobTitle" weight="semibold" fontVariant="serif" as="span">
-            {siteName}<Ast />
-          </Typography>
-        </a>
-        <nav aria-label={s.primaryNav} className="flex items-center gap-4">
-          {navItems.map((entry) => (
-            <a
-              key={entry[0]}
-              href={`${basePath()}/${lang}/${entry[0]}/`}
-              aria-current={current(entry) ? 'page' : undefined}
-              className={navLink(current(entry))}
-            >
-              <Typography preset="regular" fontVariant="mono" as="span">
-                {s[entry[1]]}
-              </Typography>
-            </a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-12 max-phone:gap-4">
-          <button
-            type="button"
-            onClick={() => document.dispatchEvent(new Event(OPEN_EVENT))}
-            className="flex min-h-44 items-center gap-8 rounded-8 border border-border-subtle bg-transparent px-12 tiny:px-4"
-          >
-            <Typography preset="small" fontVariant="mono" as="span">
-              <span>{s.searchButton} </span>
-              <span className="max-phone:hidden"><Typography preset="small" fontVariant="mono" tone="secondary" as="kbd">{s.searchHint}</Typography></span>
-            </Typography>
-          </button>
-          <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" compactOnPhone labels={{ light: s.themeLight ?? 'Light', dark: s.themeDark ?? 'Dark', toggle: s.darkMode ?? 'Dark mode' }} />
-          <a
-            href={otherHref}
-            hrefLang={otherLang}
-            lang={otherLang}
-            aria-label={`${s.languageLabel}: ${otherLang.toUpperCase()}`}
-            className="flex min-h-44 min-w-44 items-center justify-center px-8"
-          >
-            <Typography preset="small" fontVariant="mono" as="span">{otherLang.toUpperCase()}</Typography>
-          </a>
-        </div>
-        </div>
-      </header>
+      <ThemeToggle {...themeProps} />
+      <IconButton label={search.label} onClick={search.onClick}>
+        <Icon id="search" />
+      </IconButton>
+      <LanguageSwitch {...language} />
     </>
+  )
+  return { brand, controls, theme: themeProps, language, search }
+}
+
+/** The header up to 1023px. */
+export function Header({ navItems, menuGroups, sourceUrl, ...props }: HeaderProps) {
+  const s = props.t(props.lang)
+  const { brand, theme, language, search } = useWikiControls(props)
+  const current = `${props.basePath()}/${props.lang}/${props.seg.slice(1).join('/')}/`
+  const mark = (groups: MenuGroup[]): MenuGroup[] =>
+    groups.map((g) => ({
+      ...g,
+      items: g.items.map((i) => ({ ...i, current: i.current ?? i.href === current, sections: i.sections && mark(i.sections) })),
+    }))
+  return (
+    <PhoneHeader
+      brand={brand}
+      theme={theme}
+      search={search}
+      language={language}
+      menu={{
+        label: s.menu ?? 'Menu',
+        closeLabel: s.closeMenu ?? 'Close menu',
+        navLabel: s.primaryNav ?? 'Primary',
+        themeRowLabel: s.theme ?? 'Theme',
+        languageRowLabel: s.languageLabel ?? 'Language',
+        groups: menuGroups ? mark(menuGroups) : [{ id: 'primary', items: navLinks({ ...props, navItems }) }],
+        footer: sourceUrl ? (
+          <a className="inline-flex min-h-44 items-center font-mono text-small" href={sourceUrl} target="_blank" rel="noreferrer">
+            {s.source} ↗
+          </a>
+        ) : null,
+      }}
+    />
   )
 }

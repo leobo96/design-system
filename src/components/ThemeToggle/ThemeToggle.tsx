@@ -1,45 +1,20 @@
-// Theme toggle: hairline plate + square knob with the state word beside it.
-// Needs theme.css plus rail.css (off-scale sizes); nothing site-specific. Works in both "rail" (vertical stack) and "bar" (horizontal
-// row) placements.
-
+// Theme switch: a square knob in a track, inside a bordered button. The same in
+// every header and rail; a menu row, which has its own label, shows the state
+// word instead of the border. Nothing site-specific.
 import { tv } from "tailwind-variants/lite";
+import { CONTROL_BOX } from "../IconButton/IconButton";
 
 export type Theme = "light" | "dark";
 
-const toggle = tv({
+const knob = tv({
   slots: {
-    wrap: "inline-flex items-center gap-8 min-h-44",
-    button:
-      "group min-h-44 cursor-pointer border-0 bg-transparent font-mono text-small tracking-40",
-    inner: "flex h-full items-center gap-8 px-4 py-0",
-    trackBox: "relative grid h-18 w-36 flex-none",
-    track:
-      "relative block h-full w-full rounded-8 border",
-    trackInner: "relative block h-full w-full",
-    knobBox: "absolute top-2 left-2 grid h-12 w-14",
-    knob:
-      "rounded-4 transition-transform duration-hover ease-out",
+    track: "relative block h-18 w-36 flex-none rounded-8 border",
+    knob: "absolute top-2 left-2 h-12 w-14 rounded-4 transition-transform duration-hover ease-out",
   },
   variants: {
-    bar: {
-      true: {
-        wrap: "flex",
-      },
-      false: {
-        wrap: "rail-collapsed:flex-col",
-        inner:
-          "rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:p-0",
-      },
-    },
     dark: {
-      true: {
-        track: "border-accent-primary",
-        knob: "translate-x-16 bg-accent-on-dark shadow-none",
-      },
-      false: {
-        track: "border-text-secondary",
-        knob: "bg-surface-page shadow-knob-edge",
-      },
+      true: { track: "border-accent-primary", knob: "translate-x-16 bg-accent-primary" },
+      false: { track: "border-text-secondary", knob: "bg-surface-page shadow-knob-edge" },
     },
   },
 });
@@ -47,48 +22,35 @@ const toggle = tv({
 export type ThemeToggleProps = {
   theme: Theme;
   onToggleTheme: () => void;
-  placement?: "rail" | "bar";
-  /** Translated words; the state word can be hidden on phones to save room. */
+  /** Translated words. */
   labels?: { light: string; dark: string; toggle: string };
-  compactOnPhone?: boolean;
+  /** For a row that already names the setting: the state word, no border. */
+  showWord?: boolean;
 };
 
 export function ThemeToggle({
   theme,
   onToggleTheme,
-  placement = "rail",
   labels = { light: "Light", dark: "Dark", toggle: "Dark mode" },
-  compactOnPhone = false,
+  showWord = false,
 }: ThemeToggleProps) {
-  const bar = placement === "bar";
   const dark = theme === "dark";
-  const t = toggle({ bar, dark });
+  const look = knob({ dark });
 
   return (
-    <span className={t.wrap()}>
-      <button
-        type="button"
-        className={t.button()}
-        role="switch"
-        aria-checked={dark}
-        aria-label={labels.toggle}
-        title={labels.toggle}
-        onClick={onToggleTheme}
-      >
-        <span className={t.inner()}>
-          <span className={t.trackBox()} aria-hidden="true">
-            <span className={t.track()}>
-              <span className={t.trackInner()} />
-            </span>
-            <span className={t.knobBox()}>
-              <span className={t.knob()} />
-            </span>
-          </span>
-          <span aria-hidden="true" className={compactOnPhone ? "max-phone:hidden" : undefined}>
-            <span className="text-text-primary">{dark ? labels.dark : labels.light}</span>
-          </span>
-        </span>
-      </button>
-    </span>
+    <button
+      type="button"
+      className={showWord ? "inline-flex min-h-44 cursor-pointer items-center gap-8 border-0 bg-transparent px-4 font-mono text-small text-text-primary" : `${CONTROL_BOX} min-w-56`}
+      role="switch"
+      aria-checked={dark}
+      aria-label={labels.toggle}
+      title={labels.toggle}
+      onClick={onToggleTheme}
+    >
+      {showWord ? <span aria-hidden="true">{dark ? labels.dark : labels.light}</span> : null}
+      <span className={look.track()} aria-hidden="true">
+        <span className={look.knob()} />
+      </span>
+    </button>
   );
 }

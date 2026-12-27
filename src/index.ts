@@ -8,12 +8,23 @@ export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock/CodeBlock
 export { Chip, type ChipProps } from "./components/Chip/Chip";
 export { ExternalLink, type ExternalLinkProps } from "./components/ExternalLink/ExternalLink";
 export { Button, type ButtonProps } from "./components/Button/Button";
-export { Icon } from "./components/Icon/Icon";
+export { Icon, type IconId } from "./components/Icon/Icon";
 export { MilanTime } from "./components/MilanTime/MilanTime";
 export { SignatureRule } from "./components/SignatureRule/SignatureRule";
 export { LinkRow } from "./components/LinkRow/LinkRow";
 export { IndexSection } from "./components/IndexSection/IndexSection";
-export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+export { ThemeToggle, type ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
+export { Card, type CardProps, type CardLink } from "./components/Card/Card";
+export { CardGrid, type CardGridProps } from "./components/CardGrid/CardGrid";
+export { IconButton, type IconButtonProps } from "./components/IconButton/IconButton";
+export { LanguageSwitch, type LanguageSwitchProps, type LanguageOption } from "./components/LanguageSwitch/LanguageSwitch";
+export { Flag } from "./components/Flag/Flag";
+export { FilterField, type FilterFieldProps } from "./components/FilterField/FilterField";
+export { EmptyState, type EmptyStateProps } from "./components/EmptyState/EmptyState";
+export { TypeNav, type TypeNavProps } from "./components/TypeNav/TypeNav";
+export { NavList, type NavListProps, type NavListItem } from "./components/NavList/NavList";
+export { ProfileLinks, type ProfileLinksProps, type ProfileLink } from "./components/ProfileLinks/ProfileLinks";
+export { BrandMark, type BrandMarkProps } from "./components/BrandMark/BrandMark";
 export { InstallCommand, type InstallCommandProps } from "./components/InstallCommand/InstallCommand";
 export { FallbackNote, type FallbackNoteProps } from "./components/FallbackNote/FallbackNote";
 export { LinkList, type LinkItem } from "./components/LinkList/LinkList";
@@ -47,7 +58,9 @@ export { Palette, type PaletteProps } from "./layout/WikiLayout/Palette";
 export { useSearchIndex, type SearchIndexEntry } from "./layout/WikiLayout/useSearchIndex";
 export { Footer, type FooterProps } from "./layout/WikiLayout/Footer";
 export { useTheme, type Theme } from "./layout/WikiLayout/useTheme";
-export { Rail, type RailProps } from "./layout/Rail/Rail";
+export { Rail, type RailProps, type RailLabels } from "./layout/Rail/Rail";
+export { LandingFrame, type LandingFrameProps } from "./layout/LandingFrame/LandingFrame";
+export { PhoneHeader, type PhoneHeaderProps, type PhoneMenu, type MenuGroup, type MenuItem } from "./layout/PhoneHeader/PhoneHeader";
 export { useRail, RAIL_STORAGE_KEY } from "./layout/Rail/useRail";
 
 // Site layout: abstract document shell + navigation + colophon.
@@ -62,9 +75,7 @@ export {
 } from "./layout/SiteLayout/Navigation";
 export { Colophon, type ColophonProps } from "./layout/SiteLayout/Colophon";
 export { useScrollSpy } from "./layout/SiteLayout/useScrollSpy";
-export type {
-  ThemeToggleProps,
-} from "./layout/SiteLayout/types";
+export type { SiteLabels } from "./layout/SiteLayout/types";
 
 // Motion primitives (variants, durations, easing, motionReduced, useReveal).
 // Callers apply them to their own motion elements — no element is extracted here.

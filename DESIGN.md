@@ -97,6 +97,8 @@ size:
   size-toc-width: 192px
   size-header-height: 56px
   size-page-width: 1152px
+  size-column-width: 760px
+  size-menu-width: 180px
 scales:
   text:
   text-role:
@@ -154,12 +156,12 @@ scales:
   mixed-colours:
     border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
 breakpoints:
-  width: [1024, 640, 430, 340]
+  width: [1280, 1023, 640, 430, 389, 340]
 rules:
   - {"id": "R-light-first", "rule": "Light is the base. Dark is a full token remap behind a persisted toggle (`[data-theme=\"dark\"]`), never taken from the OS colour scheme, and absent without JS.", "applies": "Theme"}
   - {"id": "R-two-voice", "rule": "Serif is the book (names, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family.", "applies": "Type"}
   - {"id": "R-magenta-once", "rule": "`vivid-once` is one accent rule or mark per page. A home title may repeat the header wordmark's mark. Never a background, never body text, never a second vivid colour.", "applies": "Colour"}
-  - {"id": "R-flat", "rule": "No shadows, cards or gradients. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel.", "applies": "All surfaces"}
+  - {"id": "R-flat", "rule": "No shadows or gradients. Cards follow Cards. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel.", "applies": "All surfaces"}
   - {"id": "R-breathe", "rule": "Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space.", "applies": "Layout"}
   - {"id": "R-soft-corners", "rule": "Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight.", "applies": "Shape"}
   - {"id": "R-one-link-dialect", "rule": "All content and external links share one underline (1px, 3px offset, accent). Internal navigation is the only exception.", "applies": "Links"}
@@ -168,15 +170,22 @@ rules:
   - {"id": "R-no-tailwind-defaults", "rule": "Tailwind v4 reads its theme from `theme.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
   - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it.", "applies": "All markup"}
-  - {"id": "R-dark-chapter", "rule": "A `Slab` carries a landing page's story and code; paper carries reading. At most one slab per page, near its top. Docs and reading pages use dark only for code.", "applies": "Landing pages"}
+  - {"id": "R-dark-chapter", "rule": "A `Slab` carries a landing page's story and code; paper carries reading. It sits inside the column and takes the opposite theme of the page. At most one slab per page, near its top. Docs and reading pages use dark only for code.", "applies": "Landing pages"}
   - {"id": "R-type-scale", "rule": "Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only.", "applies": "Type"}
+  - {"id": "R-card-border", "rule": "An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page.", "applies": "Cards"}
+  - {"id": "R-card-link", "rule": "Every link card is clickable as a whole through its title link; further links sit above it. No card nests a link in a link.", "applies": "Cards"}
+  - {"id": "R-control-box", "rule": "Header and sidebar controls are 44px bordered boxes. The theme switch shows no state word there; a menu row that names the setting shows it.", "applies": "Header, sidebar, menu"}
+  - {"id": "R-breadcrumb-end", "rule": "A breadcrumb ends on the current page, unlinked.", "applies": "Docs"}
+  - {"id": "R-states", "rule": "Every control has rest, hover, pressed and keyboard focus. A search or filter that finds nothing, or fails to load, says so and offers one action.", "applies": "All controls"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-source-of-truth", "rule": "`theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift.", "applies": "Tokens"}
 responsive:
-  - {"at": ">1024px", "change": "Full desktop layout."}
-  - {"at": "641-1024px", "change": "Tablet: the `tablet` variant applies."}
-  - {"at": "≤640px", "change": "Phone: section spacing 80px, body 18px."}
+  - {"at": "≥1280px", "change": "Docs show the on-this-page column (`xwide`)."}
+  - {"at": "≥1024px", "change": "The sidebar replaces the phone header (`wide`): on the right of a 760px column on landing pages, on the left of docs."}
+  - {"at": "641-1023px", "change": "Tablet: the `tablet` variant applies; phone header."}
+  - {"at": "≤640px", "change": "Phone: section spacing 80px, body 18px, two-column card grids."}
   - {"at": "≤430px", "change": "`narrow` variant for further small-phone adjustments."}
+  - {"at": "≤389px", "change": "Theme and language move from the header into the menu (`slim`)."}
   - {"at": "≤340px", "change": "`tiny` variant for the narrowest phones."}
 ---
 
@@ -202,7 +211,7 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `R-light-first` | Light is the base. Dark is a full token remap behind a persisted toggle (`[data-theme="dark"]`), never taken from the OS colour scheme, and absent without JS. | Theme |
 | `R-two-voice` | Serif is the book (names, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family. | Type |
 | `R-magenta-once` | `vivid-once` is one accent rule or mark per page. A home title may repeat the header wordmark's mark. Never a background, never body text, never a second vivid colour. | Colour |
-| `R-flat` | No shadows, cards or gradients. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel. | All surfaces |
+| `R-flat` | No shadows or gradients. Cards follow Cards. To stand out, change surface or type. Two named exceptions: the drafting grid behind a home opening and the one framed session panel. | All surfaces |
 | `R-breathe` | Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space. | Layout |
 | `R-soft-corners` | Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight. | Shape |
 | `R-one-link-dialect` | All content and external links share one underline (1px, 3px offset, accent). Internal navigation is the only exception. | Links |
@@ -211,8 +220,13 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `R-no-tailwind-defaults` | Tailwind v4 reads its theme from `theme.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
 | `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it. | All markup |
-| `R-dark-chapter` | A `Slab` carries a landing page's story and code; paper carries reading. At most one slab per page, near its top. Docs and reading pages use dark only for code. | Landing pages |
+| `R-dark-chapter` | A `Slab` carries a landing page's story and code; paper carries reading. It sits inside the column and takes the opposite theme of the page. At most one slab per page, near its top. Docs and reading pages use dark only for code. | Landing pages |
 | `R-type-scale` | Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only. | Type |
+| `R-card-border` | An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page. | Cards |
+| `R-card-link` | Every link card is clickable as a whole through its title link; further links sit above it. No card nests a link in a link. | Cards |
+| `R-control-box` | Header and sidebar controls are 44px bordered boxes. The theme switch shows no state word there; a menu row that names the setting shows it. | Header, sidebar, menu |
+| `R-breadcrumb-end` | A breadcrumb ends on the current page, unlinked. | Docs |
+| `R-states` | Every control has rest, hover, pressed and keyboard focus. A search or filter that finds nothing, or fails to load, says so and offers one action. | All controls |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-source-of-truth` | `theme.css` wins over this file. Run `design-sync` after changing a token there; `design-sync --check` fails on drift. | Tokens |
 <!-- /design:rules -->
@@ -369,6 +383,8 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 | `size-toc-width` | 192px |
 | `size-header-height` | 56px |
 | `size-page-width` | 1152px |
+| `size-column-width` | 760px |
+| `size-menu-width` | 180px |
 <!-- /design:size -->
 
 *Generated.* Width, height and track sizes: `w-size-44`, `min-h-size-44`. A spacing class never reads a size token.
@@ -420,17 +436,54 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 <!-- design:responsive -->
 | Viewport | What changes |
 |---|---|
-| >1024px | Full desktop layout. |
-| 641-1024px | Tablet: the `tablet` variant applies. |
-| ≤640px | Phone: section spacing 80px, body 18px. |
+| ≥1280px | Docs show the on-this-page column (`xwide`). |
+| ≥1024px | The sidebar replaces the phone header (`wide`): on the right of a 760px column on landing pages, on the left of docs. |
+| 641-1023px | Tablet: the `tablet` variant applies; phone header. |
+| ≤640px | Phone: section spacing 80px, body 18px, two-column card grids. |
 | ≤430px | `narrow` variant for further small-phone adjustments. |
+| ≤389px | Theme and language move from the header into the menu (`slim`). |
 | ≤340px | `tiny` variant for the narrowest phones. |
 <!-- /design:responsive -->
 
-*Generated.* Variants: `tablet`, `narrow`, `tiny`; `dark` follows the persisted
+*Generated.* Variants: `xwide`, `wide`, `tablet`, `slim`, `narrow`, `tiny`; `dark` follows the persisted
 toggle, `js` applies once scripts run.
 
+## Cards
+
+Long lists are card grids; a short text inventory stays rows. `CardGrid` is two
+columns on a phone (one for cards with prose, such as projects) and two or three
+from 641px, with 8px between outlined cards and 16px (32px from 641px) between
+flat ones.
+
+- **Outlined card**: 1px `border-subtle`, 8px radius, 12px padding on a phone
+  and 16px from 641px, at least 64px high. A linked one takes the accent border
+  and `surface-card` fill on hover, and an ink border when pressed.
+- **Flat card**: no border, fill or hover change. Use it for supporting lists so
+  the outlined ones stay loudest.
+- **Content**: an optional 24px picture in `text-secondary` (a logo where one
+  exists, otherwise a Phosphor duotone icon), a title, at most one line, a tag
+  and mono meta. The mapping from item to icon belongs to the project.
+- **Titles** use existing type roles: `lead` by default, `body` on a flat card,
+  mono `small` for identifiers, italic `body` for notes, `jobTitle` for
+  projects. No one-off sizes.
+
+## Page frame and navigation
+
+- **Landing pages**: a 760px column and a 180px sidebar on its right from
+  1024px (`LandingFrame`). Collapsed, the sidebar keeps language, theme and the
+  profile icons, and the column stays 760px, centred.
+- **Docs**: the same sidebar component as a left column from 1024px; the
+  on-this-page column from 1280px, a disclosure below that.
+- **Phone header** (to 1023px): brand, theme switch, search where there is one,
+  language button with its flag, menu button. The menu is a modal dialog that
+  keeps every group and link; below 390px theme and language move into it.
+- **Brand**: the magenta line under a personal mark (`BrandMark`); a product
+  wordmark carries its own magenta asterisk instead.
+- **Keyboard**: Esc closes the menu and the language list and returns focus to
+  the button that opened it.
+
 ## Icons
+
 
 Icons are monochrome SVG marks: never multi-colour, never faux-weight, always
 paired with an accessible name for icon-only controls. Each icon is sized relative
@@ -438,7 +491,9 @@ to its cap height and separated from adjacent text by a spacing token.
 
 | Context | Default icon | Size | Spacing | Alt text |
 |---|---|---|---|---|
-| `ThemeToggle` | switch | `size-20` | `gap-8` | label text beside |
+| `ThemeToggle` | square knob in a bordered button | 36×18 track | | `aria-label`; the word only in a menu row |
+| Menu / close | Phosphor `list` / `x`, no duotone background | 20px | | `aria-label` |
+| Search | Phosphor duotone magnifier | 20px | | `aria-label` |
 | External link | external arrow (text `↗`) | `size-16` | `gap-4` | `href` in print |
 | `SkipLink` | none, text only | | | "Skip to content" |
 | Brand mark | text asterisk `*`, magenta | with the wordmark | none | decorative |

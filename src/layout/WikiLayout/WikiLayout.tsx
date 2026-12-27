@@ -8,7 +8,12 @@
 import { useEffect, type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
 import { SkipLink } from "../SkipLink/SkipLink";
-import { Header, type NavEntry } from "./Header";
+import { Header, navLinks, useWikiControls, type NavEntry } from "./Header";
+import { WikiChromeContext } from "./chrome";
+import { LandingFrame } from "../LandingFrame/LandingFrame";
+import { Rail } from "../Rail/Rail";
+import { NavList } from "../../components/NavList/NavList";
+import { resolveGroups, type NavGroup } from "../DocsPageLayout/docsSidebar";
 import { PaletteContainer } from "./PaletteContainer";
 import { Footer } from "./Footer";
 
@@ -33,6 +38,8 @@ export type WikiLayoutProps = {
   headExtra?: ReactNode;
   /** Elements rendered inside <body> after children (e.g. router Scripts). */
   bodyScripts?: ReactNode;
+  /** The same groups `DocsPageLayout` gets: the phone menu lists every one. */
+  sidebar?: { groups: NavGroup[] };
   /** Child routes rendered inside <main>. */
   children: ReactNode;
 };
@@ -58,6 +65,7 @@ export function WikiLayout({
   sourceUrl,
   headExtra,
   bodyScripts,
+  sidebar,
   children,
 }: WikiLayoutProps) {
   const seg = pathname.replace(basePath(), '').split('/').filter(Boolean)
@@ -66,6 +74,19 @@ export function WikiLayout({
   useEffect(() => {
     document.getElementById('page-title')?.focus({ preventScroll: false })
   }, [])
+  const chrome = { lang, seg, basePath, t, Ast, siteName, openEvent }
+  const { brand, controls } = useWikiControls(chrome)
+  // The home is a landing page (rail on the right); every other page is docs,
+  // whose layout draws its own left rail from the context.
+  const home = seg.length <= 1
+  const body = (
+    <>
+      <main id="main" tabIndex={-1} className="min-h-screen outline-none">
+        {children}
+      </main>
+      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} />
+    </>
+  )
   return (
     <Layout
       lang={lang}
@@ -85,13 +106,10 @@ export function WikiLayout({
             {t(lang).skipToContent}
           </SkipLink>
           <Header
-            lang={lang}
-            seg={seg}
-            basePath={basePath}
-            t={t}
-            Ast={Ast}
+            {...chrome}
             navItems={navItems}
-            siteName={siteName}
+            menuGroups={sidebar ? resolveGroups(t, lang, basePath, sidebar.groups) : undefined}
+            sourceUrl={sourceUrl}
           />
           <PaletteContainer
             lang={lang}
@@ -105,10 +123,28 @@ export function WikiLayout({
       }
       bodyScripts={bodyScripts}
     >
-      <main id="main" tabIndex={-1} className="min-h-screen outline-none">
-        {children}
-      </main>
-      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} />
+      <WikiChromeContext.Provider value={{ brand, controls }}>
+        {home ? (
+          <LandingFrame
+            rail={
+              <Rail
+                head={
+                  <div className="flex flex-col gap-12">
+                    {brand}
+                    <div className="flex items-center gap-4">{controls}</div>
+                  </div>
+                }
+              >
+                <NavList label={s.primaryNav ?? "Primary"} items={navLinks({ ...chrome, navItems })} />
+              </Rail>
+            }
+          >
+            {body}
+          </LandingFrame>
+        ) : (
+          body
+        )}
+      </WikiChromeContext.Provider>
     </Layout>
   );
 }

@@ -5,11 +5,11 @@ export type SidebarItem = { label: string; href: string; mono?: boolean; section
 export type SidebarGroup = { id: string; title: string; items: SidebarItem[] };
 
 const link = tv({
-  base: "flex min-h-44 items-center border-l-2 px-12 py-4 no-underline",
+  base: "flex min-h-44 items-center rounded-8 px-8 py-4 no-underline active:bg-surface-card",
   variants: {
     current: {
-      true: "rounded-r-8 border-accent-text-small bg-surface-card font-semibold",
-      false: "border-border-subtle hover:rounded-r-8 hover:bg-surface-card",
+      true: "bg-surface-card font-semibold text-text-primary",
+      false: "text-text-primary hover:bg-surface-card",
     },
   },
 });
@@ -22,7 +22,7 @@ function Rows({ items, current }: { items: SidebarItem[]; current: string }) {
         return (
           <li key={i.href}>
             <a href={i.href} aria-current={on ? "page" : undefined} className={link({ current: on })}>
-              <Typography preset="regular" fontVariant={i.mono ? "mono" : "inherit"} as="span">
+              <Typography preset="small" fontVariant="mono" tone="inherit" as="span">
                 {i.label}
               </Typography>
             </a>
@@ -66,7 +66,7 @@ export function Sidebar({
     <nav aria-label={label} className="flex flex-col gap-32">
       {groups.map((g) => (
         <div key={g.id} data-group={g.id} className="flex flex-col gap-8">
-          <Typography preset="small" fontVariant="mono" weight="semibold" uppercase spaced as="p">
+          <Typography preset="small" fontVariant="mono" tone="secondary" uppercase spaced as="p">
             {g.title}
           </Typography>
           <Rows items={g.items} current={current} />

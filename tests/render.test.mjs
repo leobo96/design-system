@@ -32,9 +32,9 @@ test("a command keeps its text; only a flag is kept unbreakable", () => {
   assert.match(renderToStaticMarkup(h(InstallCommand, { command: "x", prompt: "" })), /^(?!.*aria-hidden="true">\$)/);
 });
 
-test("a slab takes its surface from the page and turns its content dark", () => {
+test("a slab paints the opposite theme of the page, whichever it is", () => {
   const html = renderToStaticMarkup(h(Slab, null, "story"));
-  assert.match(html, /^<div class="[^"]*bg-surface-dark"><div data-theme="dark"/);
+  assert.match(html, /<div data-theme="inverse" class="[^"]*bg-surface-page/);
 });
 
 test("a sidebar row shows its nested parts and marks the current page", () => {

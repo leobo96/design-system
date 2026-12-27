@@ -177,10 +177,10 @@ export const AllComponents: Story = {
           </Typography>
         </span>
         <div className="flex gap-24 mb-16">
-          <ThemeToggle theme="light" placement="rail" onToggleTheme={() => {}} />
-          <ThemeToggle theme="dark" placement="rail" onToggleTheme={() => {}} />
-          <ThemeToggle theme="light" placement="bar" onToggleTheme={() => {}} />
-          <ThemeToggle theme="dark" placement="bar" onToggleTheme={() => {}} />
+          <ThemeToggle theme="light" onToggleTheme={() => {}} />
+          <ThemeToggle theme="dark" onToggleTheme={() => {}} />
+          <ThemeToggle theme="light" onToggleTheme={() => {}} />
+          <ThemeToggle theme="dark" onToggleTheme={() => {}} />
         </div>
       </Section>
 
