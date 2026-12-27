@@ -4,12 +4,12 @@ declare const cardGrid: import("tailwind-variants/config").TVReturnType<{
     variant: {
         flat: string;
     };
-}, undefined, "grid gap-y-20", undefined, undefined, undefined>;
+}, undefined, "grid", undefined, undefined, undefined>;
 export type CardGridProps = VariantProps<typeof cardGrid> & {
     columns?: 1 | 2;
     phone?: 1 | 2;
     children: ReactNode;
 };
-export declare function CardGrid({ columns, children }: CardGridProps): import("react").JSX.Element;
+export declare function CardGrid({ columns, phone, children }: CardGridProps): import("react").JSX.Element;
 export {};
 //# sourceMappingURL=CardGrid.d.ts.map

@@ -5,7 +5,7 @@ const card = tv({
     base: "border border-border-subtle rounded-2 bg-surface-card p-20 flex flex-col gap-12",
     variants: {
         variant: {
-            flat: "border border-border-subtle bg-surface-card p-20",
+            flat: "",
         },
     },
     defaultVariants: { variant: "flat" },

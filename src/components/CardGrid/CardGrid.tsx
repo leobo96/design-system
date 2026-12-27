@@ -1,10 +1,10 @@
-// A grid of Cards: columns controls the track count; phone overrides it on
-// narrow viewports. Uses only theme.css tokens.
+// A grid of Cards: columns controls the desktop track count; phone overrides
+// it on narrow viewports. Uses only theme.css tokens.
 import type { ReactNode } from "react";
-import { tv, type VariantProps } from "tailwind-variants/lite";
+import { cx, tv, type VariantProps } from "tailwind-variants/lite";
 
 const cardGrid = tv({
-  base: "grid gap-y-20",
+  base: "grid",
   variants: {
     variant: {
       flat: "gap-y-16",
@@ -19,13 +19,13 @@ export type CardGridProps = VariantProps<typeof cardGrid> & {
   children: ReactNode;
 };
 
-export function CardGrid({ columns = 2, children }: CardGridProps) {
+export function CardGrid({ columns = 2, phone = 1, children }: CardGridProps) {
   return (
     <div
-      className={cardGrid()}
-      style={{
-        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-      }}
+      className={cx(
+        cardGrid({ variant: "flat" }),
+        `grid-cols-${phone} md:grid-cols-${columns}`,
+      )}
     >
       {children}
     </div>

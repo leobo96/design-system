@@ -1,7 +1,7 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { tv } from "tailwind-variants/lite";
+import { cx, tv } from "tailwind-variants/lite";
 const cardGrid = tv({
-    base: "grid gap-y-20",
+    base: "grid",
     variants: {
         variant: {
             flat: "gap-y-16",
@@ -9,9 +9,7 @@ const cardGrid = tv({
     },
     defaultVariants: { variant: "flat" },
 });
-export function CardGrid({ columns = 2, children }) {
-    return (_jsx("div", { className: cardGrid(), style: {
-            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-        }, children: children }));
+export function CardGrid({ columns = 2, phone = 1, children }) {
+    return (_jsx("div", { className: cx(cardGrid({ variant: "flat" }), `grid-cols-${phone} md:grid-cols-${columns}`), children: children }));
 }
 //# sourceMappingURL=CardGrid.js.map
