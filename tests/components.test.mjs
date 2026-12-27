@@ -58,11 +58,13 @@ test("the phone menu keeps every group and link, nested parts included", () => {
 test("a collapsed rail hides its body and keeps the foot", () => {
   const out = html(h(ds.Rail, { expanded: false, onToggle() {}, head: "LB", foot: h("a", { href: "/gh" }, "GitHub") }, h("a", { href: "#about" }, "About")));
   assert.match(out, /id="rail-body"[^>]*inert[^>]*>/);
-  assert.ok(out.indexOf('href="/gh"') > out.indexOf('href="#about"'));
+  const body = out.match(/<div[^>]*id="rail-body"[^>]*>(?:(?!<\/div>).)*<\/div>/)[0];
+  assert.doesNotMatch(body, /href="\/gh"/);
+  assert.match(out, /href="\/gh"/);
 });
 
 test("a left rail has no collapse toggle", () => {
-  const out = html(h(ds.Rail, { side: "left", head: "B" }, "nav"));
+  const out = html(h(ds.Rail, { side: "left", head: "B", onToggle() {} }, "nav"));
   assert.doesNotMatch(out, /aria-expanded/);
 });
 
@@ -129,4 +131,20 @@ test("a docs page draws the left rail with the wiki brand and ends its trail on 
   assert.doesNotMatch(out, /rail:grid-cols-page/);
   assert.match(out, /<aside aria-label="Sidebar"[\s\S]*96 Toolkit[\s\S]*aria-label="Search"/);
   assert.match(out, /aria-current="page"[^>]*>QA</);
+});
+
+test("without script the phone links are listed outside the menu dialog", () => {
+  const out = html(h(ds.PhoneHeader, { brand: "B", menu: { label: "Menu", closeLabel: "Close", navLabel: "Primary", groups: [{ id: "a", items: [{ label: "Start", href: "/s" }] }] } }));
+  assert.match(out, /<noscript>[\s\S]*href="\/s"[\s\S]*<\/noscript>/);
+});
+
+test("a current section is marked as a place on the page, a current page as the page", () => {
+  const out = html(h(ds.NavList, { label: "n", items: [{ label: "a", href: "#a", current: true }, { label: "b", href: "/b", current: true }] }));
+  assert.match(out, /href="#a" aria-current="true"/);
+  assert.match(out, /href="\/b" aria-current="page"/);
+});
+
+test("the docs rail scrolls its body, not its controls", () => {
+  const out = html(h(ds.Rail, { side: "left", head: "BRAND" }, "nav"));
+  assert.ok(out.indexOf("BRAND") < out.indexOf("data-rail-scroll"));
 });

@@ -94,6 +94,8 @@ export function LanguageSwitch({ label, current, options, onSelect }: LanguageSw
           );
           const pick = () => {
             close();
+            // Without a page load the list is gone while focus is inside it.
+            if (!o.href) button.current?.focus();
             onSelect?.(o.code);
           };
           return (

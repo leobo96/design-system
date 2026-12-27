@@ -49,7 +49,7 @@ function Items({ items }: { items: MenuItem[] }) {
         <li key={i.href}>
           <a
             href={i.href}
-            aria-current={i.current ? "page" : undefined}
+            aria-current={i.current ? (i.href.startsWith("#") ? "true" : "page") : undefined}
             onClick={i.onClick}
             className={`flex ${MENU_ROW} no-underline active:bg-surface-card ${i.current ? "font-semibold text-accent-text-small" : "text-text-primary"}`}
           >
@@ -88,6 +88,7 @@ export function PhoneHeader({ brand, theme, search, language, menu }: PhoneHeade
     navigated.current = false;
     dialog.current?.showModal();
     document.documentElement.style.overflow = "hidden";
+    dialog.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "center" });
   };
   const close = () => dialog.current?.close();
   const onClose = () => {
@@ -112,13 +113,15 @@ export function PhoneHeader({ brand, theme, search, language, menu }: PhoneHeade
 
   const controls = (
     <>
-      {theme ? <span className="inline-flex slim:hidden"><ThemeToggle {...theme} showWord={false} /></span> : null}
+      {theme ? <span data-needs-js className="inline-flex slim:hidden"><ThemeToggle {...theme} showWord={false} /></span> : null}
       {search ? (
-        <IconButton label={search.label} onClick={() => { close(); search.onClick(); }}>
-          <Icon id="search" />
-        </IconButton>
+        <span data-needs-js className="inline-flex">
+          <IconButton label={search.label} onClick={() => { close(); search.onClick(); }}>
+            <Icon id="search" />
+          </IconButton>
+        </span>
       ) : null}
-      {language ? <span className="inline-flex slim:hidden"><LanguageSwitch {...language} /></span> : null}
+      {language ? <span data-needs-js className="inline-flex slim:hidden"><LanguageSwitch {...language} /></span> : null}
     </>
   );
 
@@ -127,10 +130,22 @@ export function PhoneHeader({ brand, theme, search, language, menu }: PhoneHeade
       <header className={`${ROW} sticky top-0 z-40 wide:hidden print:hidden!`}>
         <span className="mr-auto flex">{brand}</span>
         {controls}
-        <IconButton ref={opener} label={menu.label} aria-expanded={false} aria-haspopup="dialog" onClick={open}>
-          <Icon id="menu" />
-        </IconButton>
+        <span data-needs-js className="inline-flex">
+          <IconButton ref={opener} label={menu.label} aria-expanded={false} aria-haspopup="dialog" onClick={open}>
+            <Icon id="menu" />
+          </IconButton>
+        </span>
       </header>
+      {/* The menu and the language list need script; without it their links are listed. */}
+      <noscript>
+        <style>{"[data-needs-js]{display:none!important}"}</style>
+        <nav aria-label={menu.navLabel} className="px-20 wide:hidden tiny:px-8">
+          <Groups groups={menu.groups} />
+          {language ? (
+            <Items items={language.options.flatMap((o) => (o.href ? [{ label: o.label, href: o.href, current: o.code === language.current }] : []))} />
+          ) : null}
+        </nav>
+      </noscript>
       <dialog
         ref={dialog}
         aria-label={menu.navLabel}

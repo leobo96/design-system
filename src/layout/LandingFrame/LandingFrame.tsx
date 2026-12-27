@@ -13,8 +13,9 @@ export type LandingFrameProps = {
 export function LandingFrame({ children, rail }: LandingFrameProps) {
   return (
     <div className="rail:grid rail:grid-cols-page rail:justify-center rail:gap-x-(--spacing-page-gap)">
-      <div className="mx-auto w-full min-w-0 max-w-column px-20 phone:px-32 rail:px-0">{children}</div>
-      <div>{rail}</div>
+      {/* First in the tab order, as the header is on a phone; drawn on the right. */}
+      <div className="rail:order-2">{rail}</div>
+      <div className="mx-auto w-full min-w-0 max-w-column px-20 phone:px-32 rail:order-1 rail:px-0">{children}</div>
     </div>
   );
 }

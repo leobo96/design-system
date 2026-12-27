@@ -21,7 +21,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\"",
+    "test": "pnpm build && node --test \"tests/*.test.mjs\"",
     "build": "tsc -p tsconfig.json && node scripts/fix-esm-extensions.mjs",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
@@ -63,9 +63,9 @@
     "./package.json": "./package.json",
     "./src/components/Typography": "./dist/components/Typography/Typography.js",
     "./src/components/Typography/Typography": "./dist/components/Typography/Typography.js",
-    "./src/components/Section": "./dist/components/Section/Section.js",
+    "./src/components/Section": "./dist/layout/Section/Section.js",
     "./src/components/CodeBlock": "./dist/components/CodeBlock/CodeBlock.js",
-    "./src/components/SkipLink": "./dist/components/SkipLink/SkipLink.js",
+    "./src/components/SkipLink": "./dist/layout/SkipLink/SkipLink.js",
     "./src/components/Chip": "./dist/components/Chip/Chip.js",
     "./src/components/ExternalLink": "./dist/components/ExternalLink/ExternalLink.js",
     "./src/components/Button": "./dist/components/Button/Button.js",

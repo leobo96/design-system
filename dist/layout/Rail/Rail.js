@@ -31,7 +31,7 @@ const RAIL_CUE_LOOK = "font-mono text-small uppercase tracking-140 whitespace-no
 const RAIL_CUE_INNER = "flex h-full items-end pt-0 pr-0 pb-4 pl-12";
 const RAIL_CUE_LABEL_LOOK = "rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle";
 const RAIL_CUE_LABEL_PAD = "block rail-438:pt-4";
-export function Rail({ side = "right", expanded = true, labels, onToggle, head, children, foot, endFocusSelector = "#rail-body a:last-of-type", }) {
+export function Rail({ side = "right", expanded = true, labels, onToggle, head, children, foot, endFocusSelector = "#rail-body a", }) {
     const text = { ...LABELS, ...labels };
     const railRef = useRef(null);
     const [railAtEnd, setRailAtEnd] = useState(false);
@@ -55,12 +55,12 @@ export function Rail({ side = "right", expanded = true, labels, onToggle, head, 
             top: rail.scrollHeight,
             behavior: reduced ? "auto" : "smooth",
         });
-        rail
-            .querySelector(endFocusSelector)
-            ?.focus({ preventScroll: true });
+        // The last match: links can each sit in their own list item.
+        const ends = rail.querySelectorAll(endFocusSelector);
+        ends[ends.length - 1]?.focus({ preventScroll: true });
     };
     if (side === "left") {
-        return (_jsx("div", { className: "hidden w-sidebar shrink-0 border-0 border-r border-solid border-border-subtle rail:block print:hidden!", children: _jsxs("aside", { "aria-label": text.aside, className: "sticky top-0 box-border flex h-screen flex-col gap-24 overflow-y-auto overscroll-contain py-32 pr-24", children: [head, children, foot] }) }));
+        return (_jsx("div", { className: "hidden w-sidebar shrink-0 border-0 border-r border-solid border-border-subtle rail:block print:hidden!", children: _jsxs("aside", { "aria-label": text.aside, className: "sticky top-0 box-border flex h-screen flex-col gap-24 pt-32 pr-24", children: [head, _jsxs("div", { "data-rail-scroll": true, className: "flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto overscroll-contain pb-32", children: [children, foot] })] }) }));
     }
     return (_jsx("div", { className: cx(RAIL_BOX_LAYOUT, RAIL_BOX_TRANSITION), children: _jsx("aside", { className: cx(RAIL_SCROLLER), "aria-label": text.aside, ref: railRef, onScroll: syncRailEnd, children: _jsxs("div", { className: RAIL_ROW, children: [_jsxs("div", { className: RAIL_HEAD, children: [head, onToggle ? _jsx("span", { className: RAIL_TOGGLE_WRAP, children: _jsx("button", { type: "button", className: cx(RAIL_TOGGLE_LOOK), "aria-expanded": expanded, "aria-controls": "rail-body", "aria-label": expanded ? text.collapseLong : text.expandLong, title: expanded ? text.collapseLong : text.expandLong, onClick: onToggle, children: _jsxs("span", { className: RAIL_TOGGLE_INNER, children: [_jsx("span", { "aria-hidden": "true", children: expanded ? text.collapse : text.expand }), _jsx("span", { className: cx("-translate-y-2 font-serif text-body italic leading-(--text-small--line-height)"), "aria-hidden": "true", children: expanded ? "›" : "‹" })] }) }) }) : null] }), _jsx("div", { className: RAIL_BODY, id: "rail-body", inert: !expanded, "aria-hidden": !expanded || undefined, children: children }), foot ? (_jsx("div", { className: RAIL_FOOT_PLACE, children: _jsx("div", { className: RAIL_FOOT_LOOK, children: _jsxs("div", { className: RAIL_FOOT_ROW, children: [_jsx("span", { className: cx(RAIL_CUE_PLACE, railAtEnd
                                             ? "hidden rail-collapsed:hidden!"

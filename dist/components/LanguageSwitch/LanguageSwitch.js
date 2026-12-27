@@ -56,6 +56,9 @@ export function LanguageSwitch({ label, current, options, onSelect }) {
                     const body = (_jsxs(_Fragment, { children: [o.flag ?? _jsx(Flag, { code: o.code }), _jsx("span", { lang: o.code, className: "flex-1 text-left", children: o.label }), on ? _jsx("span", { "aria-hidden": "true", children: "\u2713" }) : null] }));
                     const pick = () => {
                         close();
+                        // Without a page load the list is gone while focus is inside it.
+                        if (!o.href)
+                            button.current?.focus();
                         onSelect?.(o.code);
                     };
                     return (_jsx("li", { children: o.href ? (_jsx("a", { href: o.href, hrefLang: o.code, "aria-current": on ? "true" : undefined, className: look, onClick: pick, children: body })) : (_jsx("button", { type: "button", "aria-current": on ? "true" : undefined, className: look, onClick: pick, children: body })) }, o.code));

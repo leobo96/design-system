@@ -82,7 +82,7 @@ export function Rail({
   head,
   children,
   foot,
-  endFocusSelector = "#rail-body a:last-of-type",
+  endFocusSelector = "#rail-body a",
 }: RailProps) {
   const text = { ...LABELS, ...labels };
   const railRef = useRef<HTMLElement>(null);
@@ -108,17 +108,20 @@ export function Rail({
       top: rail.scrollHeight,
       behavior: reduced ? "auto" : "smooth",
     });
-    rail
-      .querySelector<HTMLElement>(endFocusSelector)
-      ?.focus({ preventScroll: true });
+    // The last match: links can each sit in their own list item.
+    const ends = rail.querySelectorAll<HTMLElement>(endFocusSelector);
+    ends[ends.length - 1]?.focus({ preventScroll: true });
   };
   if (side === "left") {
     return (
       <div className="hidden w-sidebar shrink-0 border-0 border-r border-solid border-border-subtle rail:block print:hidden!">
-        <aside aria-label={text.aside} className="sticky top-0 box-border flex h-screen flex-col gap-24 overflow-y-auto overscroll-contain py-32 pr-24">
+        <aside aria-label={text.aside} className="sticky top-0 box-border flex h-screen flex-col gap-24 pt-32 pr-24">
           {head}
-          {children}
-          {foot}
+          {/* Only the body scrolls, so brand and controls stay in view. */}
+          <div data-rail-scroll className="flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto overscroll-contain pb-32">
+            {children}
+            {foot}
+          </div>
         </aside>
       </div>
     );

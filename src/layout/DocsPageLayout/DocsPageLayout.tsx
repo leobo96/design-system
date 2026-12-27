@@ -72,7 +72,7 @@ export function DocsPageLayout({
   const last = linked.at(-1)
   const trail = last && !last.href ? linked : [...linked, { title }]
   const scroller = useRef<HTMLDivElement>(null)
-  useEffect(() => showCurrent(scroller.current?.closest('aside') ?? null), [current])
+  useEffect(() => showCurrent(scroller.current?.closest<HTMLElement>('[data-rail-scroll]') ?? null), [current])
   const { prev, next } = prevNext(sidebar.groups, href)
   const editHref = editBase && edit ? `${editBase}${edit}` : undefined
   return (
