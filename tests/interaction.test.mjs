@@ -23,6 +23,7 @@ window.HTMLDialogElement.prototype.close = function () {
 const { act, createElement: h } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const ds = await import("../dist/index.js");
+const { useTitleFocus } = await import("../dist/layout/WikiLayout/useTitleFocus.js");
 const { useTheme } = await import("../dist/layout/WikiLayout/useTheme.js");
 
 let root;
@@ -105,6 +106,18 @@ test("Show more in the rail focuses the last link of the body", () => {
   assert.ok(document.activeElement === $('a[href="#b"]'), "focus is elsewhere");
 });
 
+function TitlePage({ pathname }) {
+  useTitleFocus(pathname);
+  return h("h1", { id: "page-title", tabIndex: -1 }, pathname);
+}
+
+test("the wiki title takes focus after a client-side navigation, not on first load", () => {
+  render(h(TitlePage, { pathname: "/a" }));
+  assert.ok(document.activeElement !== $("#page-title"), "focused on load");
+  render(h(TitlePage, { pathname: "/b" }));
+  assert.ok(document.activeElement === $("#page-title"), "focus is elsewhere");
+});
+
 function ThemeProbe({ name }) {
   const { theme, toggleTheme } = useTheme({ storageKey: "test-theme" });
   return h("button", { id: name, onClick: toggleTheme }, theme);
@@ -120,8 +133,16 @@ test("a theme change reaches every instance, the page and storage", () => {
 
 test("a saved dark theme is read back without rewriting it", () => {
   localStorage.setItem("test-theme", "dark");
-  render(h(ThemeProbe, { name: "a" }));
+  const { setItem } = window.Storage.prototype;
+  let writes = 0;
+  window.Storage.prototype.setItem = function (...args) { writes += 1; setItem.apply(this, args); };
+  try {
+    render(h(ThemeProbe, { name: "a" }));
+  } finally {
+    window.Storage.prototype.setItem = setItem;
+  }
   assert.equal($("#a").textContent, "dark");
+  assert.equal(writes, 0);
 });
 
 // Safari does not focus a button on click, so Esc would never reach the switch.

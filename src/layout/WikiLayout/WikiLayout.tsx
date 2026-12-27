@@ -5,7 +5,8 @@
 //
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
-import { useEffect, useRef, type ReactNode } from "react";
+import { useTitleFocus } from './useTitleFocus'
+import { type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
 import { SkipLink } from "../SkipLink/SkipLink";
 import { Header, navLinks, useWikiControls, type NavEntry } from "./Header";
@@ -75,14 +76,7 @@ export function WikiLayout({
   const seg = pathname.replace(basePath(), '').split('/').filter(Boolean)
   const lang: Lang = isLang(seg[0] || '') ? (seg[0] as Lang) : 'en'
   const s = t(lang)
-  // Focus moves to the title after a navigation only: on first load the skip
-  // link and the header stay first in the tab order.
-  const shown = useRef(pathname)
-  useEffect(() => {
-    if (shown.current === pathname) return
-    shown.current = pathname
-    document.getElementById('page-title')?.focus({ preventScroll: false })
-  }, [pathname])
+  useTitleFocus(pathname)
   const chrome = { lang, seg, basePath, t, Ast, siteName, openEvent }
   const { brand, controls } = useWikiControls(chrome)
   // The home is a landing page (rail on the right); every other page is docs,
