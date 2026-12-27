@@ -123,3 +123,10 @@ test("a saved dark theme is read back without rewriting it", () => {
   render(h(ThemeProbe, { name: "a" }));
   assert.equal($("#a").textContent, "dark");
 });
+
+// Safari does not focus a button on click, so Esc would never reach the switch.
+test("opening the language list puts focus on its button", () => {
+  render(language());
+  click(button());
+  assert.ok(document.activeElement === button(), "focus is elsewhere");
+});

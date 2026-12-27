@@ -17,6 +17,9 @@ export function LanguageSwitch({ label, current, options, onSelect }) {
     const toggle = () => {
         if (open || !button.current)
             return close();
+        // Safari does not focus a clicked button: without it Esc and Tab away
+        // never reach the switch.
+        button.current.focus();
         const box = button.current.getBoundingClientRect();
         const height = options.length * 44 + 8;
         const left = Math.max(4, Math.min(box.left, window.innerWidth - 184));
