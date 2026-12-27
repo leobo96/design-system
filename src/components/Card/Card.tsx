@@ -13,7 +13,8 @@ export type CardProps = {
   href?: string;
   /** Opens in a new tab and marks the title with ↗. */
   external?: boolean;
-  variant?: "outlined" | "flat";
+  /** `filled` is for a fact that leads nowhere: a fill and no border. */
+  variant?: "outlined" | "flat" | "filled";
   /** A 24px glyph or logo, decorative. */
   icon?: ReactNode;
   /** One line of description. */
@@ -34,12 +35,13 @@ export type CardProps = {
 const BOX = "relative flex h-full min-w-0 flex-col items-start gap-8 rounded-8";
 const BESIDE = "phone:flex-row phone:gap-12";
 const OUTLINED = "box-border min-h-64 border border-border-subtle p-12 phone:p-16";
+const FILLED = "box-border min-h-64 bg-surface-card p-12 phone:p-16";
 const PRESSABLE =
   "transition-colors duration-hover ease-out hover:border-accent-text-small hover:bg-surface-card active:border-text-primary active:bg-surface-card";
 
 const TITLE = {
   default: { preset: "lead" },
-  mono: { preset: "small", fontVariant: "mono", weight: "semibold" },
+  mono: { preset: "regular", fontVariant: "mono", weight: "semibold" },
   italic: { preset: "body", italic: true },
   large: { preset: "jobTitle", weight: "semibold" },
 } as const;
@@ -59,11 +61,12 @@ export function Card({
   iconPlacement = "top",
 }: CardProps) {
   const outlined = variant === "outlined";
-  const flatTitle = !outlined && titleStyle === "default" ? ({ preset: "body" } as const) : TITLE[titleStyle];
-  const mark = external ? <span aria-hidden="true"> ↗</span> : null;
+  const flat = variant === "flat";
+  const flatTitle = flat && titleStyle === "default" ? ({ preset: "body" } as const) : TITLE[titleStyle];
+  const mark = external ? <span aria-hidden="true" className="font-mono text-regular"> ↗</span> : null;
   const newTab = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div className={[BOX, outlined ? OUTLINED : "py-12", outlined && href ? PRESSABLE : "", iconPlacement === "beside" ? BESIDE : ""].filter(Boolean).join(" ")}>
+    <div className={[BOX, outlined ? OUTLINED : flat ? "py-12" : FILLED, outlined && href ? PRESSABLE : "", iconPlacement === "beside" ? BESIDE : ""].filter(Boolean).join(" ")}>
       {icon ? (
         <span aria-hidden="true" className="flex h-24 items-center text-text-secondary">{icon}</span>
       ) : null}
@@ -71,7 +74,7 @@ export function Card({
       <span className="min-w-0 max-w-full wrap-anywhere">
         <Typography {...flatTitle} as={titleAs}>
           {href ? (
-            <a href={href} {...newTab} className={`card-link text-text-primary ${outlined ? "no-underline" : "underline active:bg-surface-card"}`}>
+            <a href={href} {...newTab} className={`card-link text-text-primary ${flat ? "underline active:bg-surface-card" : "no-underline"}`}>
               {title}
               {mark}
             </a>

@@ -1,23 +1,14 @@
 // Theme switch: a square knob in a track, inside a bordered button. The same in
 // every header and rail; a menu row, which has its own label, shows the state
 // word instead of the border. Nothing site-specific.
-import { tv } from "tailwind-variants/lite";
 import { CONTROL_BOX } from "../IconButton/IconButton";
 
 export type Theme = "light" | "dark";
 
-const knob = tv({
-  slots: {
-    track: "relative block h-18 w-36 flex-none rounded-8 border",
-    knob: "absolute top-2 left-2 h-12 w-14 rounded-4 transition-transform duration-hover ease-out",
-  },
-  variants: {
-    dark: {
-      true: { track: "border-accent-primary", knob: "translate-x-16 bg-accent-primary" },
-      false: { track: "border-text-secondary", knob: "bg-surface-page shadow-knob-edge" },
-    },
-  },
-});
+// The look follows `data-theme` on the page, not React state, so a stored dark
+// theme shows right on the first paint, before hydration.
+const TRACK = "relative block h-18 w-36 flex-none rounded-8 border border-text-secondary dark:border-accent-primary";
+const KNOB = "absolute top-2 left-2 h-12 w-14 rounded-4 bg-surface-page shadow-knob-edge transition-transform duration-hover ease-out dark:translate-x-16 dark:bg-accent-primary dark:shadow-none";
 
 export type ThemeToggleProps = {
   theme: Theme;
@@ -35,7 +26,6 @@ export function ThemeToggle({
   showWord = false,
 }: ThemeToggleProps) {
   const dark = theme === "dark";
-  const look = knob({ dark });
 
   return (
     <button
@@ -47,9 +37,14 @@ export function ThemeToggle({
       title={labels.toggle}
       onClick={onToggleTheme}
     >
-      {showWord ? <span aria-hidden="true">{dark ? labels.dark : labels.light}</span> : null}
-      <span className={look.track()} aria-hidden="true">
-        <span className={look.knob()} />
+      {showWord ? (
+        <span aria-hidden="true">
+          <span className="dark:hidden">{labels.light}</span>
+          <span className="hidden dark:inline">{labels.dark}</span>
+        </span>
+      ) : null}
+      <span className={TRACK} aria-hidden="true">
+        <span className={KNOB} />
       </span>
     </button>
   );

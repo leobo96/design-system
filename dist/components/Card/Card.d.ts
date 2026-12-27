@@ -9,7 +9,8 @@ export type CardProps = {
     href?: string;
     /** Opens in a new tab and marks the title with ↗. */
     external?: boolean;
-    variant?: "outlined" | "flat";
+    /** `filled` is for a fact that leads nowhere: a fill and no border. */
+    variant?: "outlined" | "flat" | "filled";
     /** A 24px glyph or logo, decorative. */
     icon?: ReactNode;
     /** One line of description. */

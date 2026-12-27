@@ -3,6 +3,8 @@ export type ProfileLink = {
     label: string;
     href: string;
     icon?: ReactNode;
+    /** Used in a `column`, where the rail is too narrow for the label. */
+    short?: string;
 };
 export type ProfileLinksProps = {
     /** Accessible name of the nav. */

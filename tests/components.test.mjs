@@ -38,7 +38,7 @@ test("the theme switch is a bordered button with no word unless asked", () => {
   assert.match(out, /role="switch"[^>]*aria-checked="false"/);
   assert.match(out, /border-border-subtle/);
   assert.doesNotMatch(out, />Light</);
-  assert.match(html(h(ds.ThemeToggle, { theme: "dark", onToggleTheme() {}, showWord: true })), />Dark</);
+  assert.match(html(h(ds.ThemeToggle, { theme: "dark", onToggleTheme() {} })), /aria-checked="true"/);
 });
 
 test("the phone menu keeps every group and link, nested parts included", () => {
@@ -147,4 +147,22 @@ test("a current section is marked as a place on the page, a current page as the 
 test("the docs rail scrolls its body, not its controls", () => {
   const out = html(h(ds.Rail, { side: "left", head: "BRAND" }, "nav"));
   assert.ok(out.indexOf("BRAND") < out.indexOf("data-rail-scroll"));
+});
+
+test("a filled card has a fill and no border", () => {
+  const out = html(h(ds.Card, { title: "can spawn", variant: "filled" }));
+  assert.match(out, /bg-surface-card/);
+  assert.doesNotMatch(out, /border-|[" ]border[" ]/);
+});
+
+test("the theme switch draws both knob positions from the page theme, not from state", () => {
+  const word = html(h(ds.ThemeToggle, { theme: "light", onToggleTheme() {}, showWord: true }));
+  assert.match(word, /dark:translate-x-16/);
+  assert.match(word, />Light<[\s\S]*>Dark</);
+});
+
+test("a column of profile links uses the short label; a row keeps the full one", () => {
+  const links = [{ label: "Instagram @leobo96", short: "Instagram", href: "/i" }];
+  assert.match(html(h(ds.ProfileLinks, { label: "p", links, direction: "column" })), />Instagram ↗</);
+  assert.match(html(h(ds.ProfileLinks, { label: "p", links })), />Instagram @leobo96 ↗</);
 });

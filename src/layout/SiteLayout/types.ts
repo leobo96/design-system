@@ -22,6 +22,8 @@ export type SiteLabels = {
   light: string;
   dark: string;
   darkMode: string;
+  /** The clock's city name. */
+  city: string;
 };
 
 export const SITE_LABELS: SiteLabels = {
@@ -35,6 +37,7 @@ export const SITE_LABELS: SiteLabels = {
   light: "Light",
   dark: "Dark",
   darkMode: "Dark mode",
+  city: "Milan",
 };
 
 export type SiteHeaderProps = {

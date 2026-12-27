@@ -54,7 +54,7 @@ const RAIL_BOX_TRANSITION = "transition-rail-box duration-280 ease-out";
 const RAIL_SCROLLER =
   "font-mono text-regular rail-compact:text-small overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
 const RAIL_ROW =
-  "box-border flex min-h-full flex-col justify-start gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
+  "box-border flex min-h-full flex-col justify-start gap-40 px-4 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
 const RAIL_HEAD =
   "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
 const RAIL_BODY =
@@ -148,11 +148,15 @@ export function Rail({
                 onClick={onToggle}
               >
                 <span className={RAIL_TOGGLE_INNER}>
+                  {/* Both words are drawn and CSS picks one, so a stored
+                      collapse reads right before hydration. */}
                   <span aria-hidden="true">
-                    {expanded ? text.collapse : text.expand}
+                    <span className="rail-collapsed:hidden">{text.collapse}</span>
+                    <span className="hidden rail-collapsed:inline">{text.expand}</span>
                   </span>
                   <span className={cx("-translate-y-2 font-serif text-body italic leading-(--text-small--line-height)")} aria-hidden="true">
-                    {expanded ? "›" : "‹"}
+                    <span className="rail-collapsed:hidden">›</span>
+                    <span className="hidden rail-collapsed:inline">‹</span>
                   </span>
                 </span>
               </button>

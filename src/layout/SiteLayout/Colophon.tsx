@@ -8,16 +8,17 @@ export type ColophonProps = {
   footerColophon: string;
   /** Accessible name of the links. */
   linksLabel?: string;
+  city?: string;
 };
 
-export function Colophon({ aboutLinks, footerColophon, linksLabel = "Elsewhere" }: ColophonProps) {
+export function Colophon({ aboutLinks, footerColophon, linksLabel = "Elsewhere", city }: ColophonProps) {
   return (
     <footer className="border-0 border-t border-solid border-border-subtle">
       <div className="flex w-full flex-col gap-8 py-32 font-mono text-small text-text-secondary">
         <ProfileLinks label={linksLabel} links={aboutLinks} />
         <p>
           <span className="font-serif italic">{footerColophon}</span>{" "}
-          <MilanTime place="footer" />
+          <MilanTime place="footer" city={city} />
         </p>
       </div>
     </footer>

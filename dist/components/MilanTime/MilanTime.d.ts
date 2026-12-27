@@ -9,6 +9,8 @@ declare const milanTime: import("tailwind-variants/config").TVReturnType<{
  * Live Europe/Rome clock (rail foot, footer colophon). Starts only after
  * hydration — no-JS fallback is "--:--", never a stale time.
  */
-export declare function MilanTime({ place }: Required<VariantProps<typeof milanTime>>): import("react").JSX.Element;
+export declare function MilanTime({ place, city }: Required<VariantProps<typeof milanTime>> & {
+    city?: string;
+}): import("react").JSX.Element;
 export {};
 //# sourceMappingURL=MilanTime.d.ts.map

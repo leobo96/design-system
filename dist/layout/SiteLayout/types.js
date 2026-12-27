@@ -9,5 +9,6 @@ export const SITE_LABELS = {
     light: "Light",
     dark: "Dark",
     darkMode: "Dark mode",
+    city: "Milan",
 };
 //# sourceMappingURL=types.js.map

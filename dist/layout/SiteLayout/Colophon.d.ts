@@ -4,6 +4,7 @@ export type ColophonProps = {
     footerColophon: string;
     /** Accessible name of the links. */
     linksLabel?: string;
+    city?: string;
 };
-export declare function Colophon({ aboutLinks, footerColophon, linksLabel }: ColophonProps): import("react").JSX.Element;
+export declare function Colophon({ aboutLinks, footerColophon, linksLabel, city }: ColophonProps): import("react").JSX.Element;
 //# sourceMappingURL=Colophon.d.ts.map

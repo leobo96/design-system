@@ -15,6 +15,8 @@
 - New optional translations, each with an English default: `menu`, `closeMenu`, `theme`, `sidebar`, `homeLabel`, `paletteClear`.
 - `Colophon` no longer sets its own width or padding: place it in a column. `tablet` ends at 1023px. `dark:` utilities do not apply inside a `Slab` on a light page.
 - Without script, the phone header lists its menu and language links.
+- `Card` takes `variant="filled"` for static facts; `Section` takes `rhythm="plain"` with `intro`; `ProfileLink` takes `short`; `SiteLabels` and `MilanTime` take `city`.
+- The theme switch and the rail toggle read right before hydration; `WikiLayout` moves focus to the title only after a navigation; the edit link stays in the page foot up to 1279px.
 - A breadcrumb always ends on the current page. `InstallCommand` says when copying failed (`failedLabel`). Pressed states on controls. `useTheme` instances stay in step.
 - New variants: `slim` (to 389px), `xwide`; utilities `card-link`, `search-clearless`, `max-w-column`, `w-sidebar-menu`.
 ## 0.4.0 — Dark chapter

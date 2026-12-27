@@ -132,7 +132,7 @@ export function SiteLayout({
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <Colophon aboutLinks={aboutLinks} footerColophon={footerColophon} linksLabel={text.elsewhere} />
+        <Colophon aboutLinks={aboutLinks} footerColophon={footerColophon} linksLabel={text.elsewhere} city={text.city} />
       </LandingFrame>
     </Layout>
   );

@@ -172,7 +172,7 @@ rules:
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it.", "applies": "All markup"}
   - {"id": "R-dark-chapter", "rule": "A `Slab` carries a landing page's story and code; paper carries reading. It sits inside the column and takes the opposite theme of the page. At most one slab per page, near its top. Docs and reading pages use dark only for code.", "applies": "Landing pages"}
   - {"id": "R-type-scale", "rule": "Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only.", "applies": "Type"}
-  - {"id": "R-card-border", "rule": "An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page.", "applies": "Cards"}
+  - {"id": "R-card-border", "rule": "An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page; a filled card has a `surface-card` fill, no border and no hover change, for a fact that leads nowhere.", "applies": "Cards"}
   - {"id": "R-card-link", "rule": "Every link card is clickable as a whole through its title link; further links sit above it. No card nests a link in a link.", "applies": "Cards"}
   - {"id": "R-control-box", "rule": "Header and sidebar controls are 44px bordered boxes. The theme switch shows no state word there; a menu row that names the setting shows it.", "applies": "Header, sidebar, menu"}
   - {"id": "R-breadcrumb-end", "rule": "A breadcrumb ends on the current page, unlinked.", "applies": "Docs"}
@@ -222,7 +222,7 @@ Tables marked *generated* are rebuilt from the frontmatter by `design-sync`;
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants. A new value is a token in `theme.css` or a named `@utility`. `design-check-arbitrary` enforces it. | All markup |
 | `R-dark-chapter` | A `Slab` carries a landing page's story and code; paper carries reading. It sits inside the column and takes the opposite theme of the page. At most one slab per page, near its top. Docs and reading pages use dark only for code. | Landing pages |
 | `R-type-scale` | Landing pages step 13 / 19 / 24 / 36 / 120 (small, body, jobTitle, sectionHeading, display). `tiny` and `regular` are for dense UI chrome only. | Type |
-| `R-card-border` | An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page. | Cards |
+| `R-card-border` | An outlined card has a 1px `border-subtle` border; a flat card has no border, fill or hover change and merges with the page; a filled card has a `surface-card` fill, no border and no hover change, for a fact that leads nowhere. | Cards |
 | `R-card-link` | Every link card is clickable as a whole through its title link; further links sit above it. No card nests a link in a link. | Cards |
 | `R-control-box` | Header and sidebar controls are 44px bordered boxes. The theme switch shows no state word there; a menu row that names the setting shows it. | Header, sidebar, menu |
 | `R-breadcrumb-end` | A breadcrumb ends on the current page, unlinked. | Docs |
@@ -460,6 +460,8 @@ flat ones.
   and `surface-card` fill on hover, and an ink border when pressed.
 - **Flat card**: no border, fill or hover change. Use it for supporting lists so
   the outlined ones stay loudest.
+- **Filled card**: `surface-card` fill, no border, no link and no hover change.
+  Use it for static facts, such as what an agent can spawn.
 - **Content**: an optional 24px picture in `text-secondary` (a logo where one
   exists, otherwise a Phosphor duotone icon), a title, at most one line, a tag
   and mono meta. The mapping from item to icon belongs to the project.
