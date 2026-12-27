@@ -56,7 +56,7 @@ test("the language list opens, and Esc closes it and returns focus", () => {
   option.focus();
   fire(option, escape());
   assert.equal($("ul").hidden, true);
-  assert.equal(document.activeElement, button());
+  assert.ok(document.activeElement === button(), "focus is elsewhere");
 });
 
 test("a press outside closes the language list; one inside does not", () => {
@@ -74,7 +74,7 @@ test("picking a language without an address reports it and returns focus", () =>
   click(button());
   click($("ul li:last-child button"));
   assert.deepEqual(picked, ["it"]);
-  assert.equal(document.activeElement, button());
+  assert.ok(document.activeElement === button(), "focus is elsewhere");
 });
 
 const menu = { label: "Menu", closeLabel: "Close menu", navLabel: "Sections", groups: [{ id: "g", items: [{ label: "Stack", href: "#stack" }] }] };
@@ -88,7 +88,7 @@ test("the phone menu opens as a dialog and closing it returns focus", () => {
   click($('dialog button[aria-label="Close menu"]'));
   assert.equal($("dialog").open, false);
   assert.equal(document.documentElement.style.overflow, "");
-  assert.equal(document.activeElement, opener());
+  assert.ok(document.activeElement === opener(), "focus is elsewhere");
 });
 
 test("a link closes the phone menu and keeps focus off the menu button", () => {
@@ -96,13 +96,13 @@ test("a link closes the phone menu and keeps focus off the menu button", () => {
   click(opener());
   click($('dialog a[href="#stack"]'));
   assert.equal($("dialog").open, false);
-  assert.notEqual(document.activeElement, opener());
+  assert.ok(document.activeElement !== opener(), "focus returned");
 });
 
 test("Show more in the rail focuses the last link of the body", () => {
   render(h(ds.Rail, { head: "LB", foot: "foot" }, h("ul", null, h("li", null, h("a", { href: "#a" }, "a")), h("li", null, h("a", { href: "#b" }, "b")))));
   click($('button[aria-label="Show more in sidebar"]'));
-  assert.equal(document.activeElement, $('a[href="#b"]'));
+  assert.ok(document.activeElement === $('a[href="#b"]'), "focus is elsewhere");
 });
 
 function ThemeProbe({ name }) {
