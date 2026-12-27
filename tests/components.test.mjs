@@ -78,6 +78,26 @@ test("the filter field offers a clear button only when it holds text", () => {
   assert.match(html(h(ds.FilterField, { ...props, value: "x" })), /aria-label="Clear"/);
 });
 
+test("a flat link card underlines its title, so it is not mistaken for a static one", () => {
+  assert.match(html(h(ds.Card, { title: "Sentry", href: "#s", variant: "flat" })), /class="card-link[^"]* underline /);
+});
+
+test("a nested heading is indented under the one before it", () => {
+  const out = html(h(ds.OnThisPage, { label: "On this page", variant: "rail", headings: [{ id: "a", title: "Skills" }, { id: "b", title: "QA", level: 3 }] }));
+  assert.match(out, /<li class="pl-16"><a href="#b"/);
+});
+
+test("a docs trail whose last crumb names the page under another label is not doubled", () => {
+  const page = h(ds.DocsPageLayout, { lang: "en", t, basePath: () => "", prevNext: () => ({ prev: null, next: null }), sidebar, href: "plugins/", crumbs: [{ title: "Plugins", href: "plugins/" }, { title: "All plugins" }], type: "Plugins", where: [], title: "Plugins", headings: [], children: "body" });
+  const trail = wiki("/en/plugins/", page).match(/<nav aria-label="Breadcrumb">[\s\S]*?<\/nav>/)[0];
+  assert.equal(count(trail, /<li/g), 2);
+});
+
+test("a not-found page can ask for the landing frame, so it keeps navigation", () => {
+  const out = html(h(ds.WikiLayout, { pathname: "/en/nope/", frame: "landing", basePath: () => "", isLang: (v) => v === "en", t, Ast: () => null, searchEntries: () => [], shim: "", themeScript: "", navItems: [["start", "start"]], siteName: "96", openEvent: "o", sourceUrl: "#", children: "404" }));
+  assert.match(out, /rail:grid-cols-page/);
+});
+
 test("the type jump nav links each type with its count", () => {
   const out = html(h(ds.TypeNav, { label: "Jump to type", items: [{ label: "Rules", href: "#rules", count: 27 }] }));
   assert.match(out, /<nav aria-label="Jump to type"/);
@@ -90,7 +110,7 @@ const wiki = (pathname, children) =>
   html(h(ds.WikiLayout, {
     pathname, basePath: () => "", isLang: (v) => v === "en" || v === "it", t, Ast: () => h("span", null, "*"),
     searchEntries: () => [], shim: "", themeScript: "", navItems: [["start", "start"]], siteName: "96 Toolkit",
-    openEvent: "open", suggestions: [], sourceUrl: "https://example.com", sidebar, children,
+    openEvent: "open", sourceUrl: "https://example.com", sidebar, children,
   }));
 
 test("the wiki home has the right rail; its menu keeps every docs link", () => {

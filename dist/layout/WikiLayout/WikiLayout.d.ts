@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { type NavEntry } from "./Header";
 import { type NavGroup } from "../DocsPageLayout/docsSidebar";
+import { type PaletteContainerProps } from "./PaletteContainer";
 export type Lang = 'en' | 'it';
 export type WikiLayoutProps = {
     /** Current pathname, injected by the host router so SSR/prerender never reads window. */
@@ -15,7 +16,10 @@ export type WikiLayoutProps = {
     navItems: NavEntry[];
     siteName: string;
     openEvent: string;
-    suggestions: string[];
+    /** A picture for a search result. */
+    resultIcon?: PaletteContainerProps["resultIcon"];
+    /** `landing` (rail on the right) or `docs`. Default: the home is landing. Pass `landing` on a not-found page, which draws no docs rail. */
+    frame?: "landing" | "docs";
     sourceUrl: string;
     /** Extra elements rendered inside <head>, after the theme metas (e.g. router HeadContent). */
     headExtra?: ReactNode;
@@ -28,5 +32,5 @@ export type WikiLayoutProps = {
     /** Child routes rendered inside <main>. */
     children: ReactNode;
 };
-export declare function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, suggestions, sourceUrl, headExtra, bodyScripts, sidebar, children, }: WikiLayoutProps): import("react").JSX.Element;
+export declare function WikiLayout({ pathname, basePath, isLang, t, Ast, searchEntries, shim, themeScript, navItems, siteName, openEvent, resultIcon, frame, sourceUrl, headExtra, bodyScripts, sidebar, children, }: WikiLayoutProps): import("react").JSX.Element;
 //# sourceMappingURL=WikiLayout.d.ts.map

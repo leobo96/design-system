@@ -1,6 +1,8 @@
+/** `level` 3 and up is indented under the heading before it. */
 export type Heading = {
     id: string;
     title: string;
+    level?: number;
 };
 /**
  * In-page table of contents with native hash links. The active item follows

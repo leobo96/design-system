@@ -87,7 +87,7 @@ export function SiteLayout({
     >
       {/* layout-look-exception: skip-link */}
       <a
-        className="sr-only print:hidden! focus:not-sr-only focus:mx-auto active:bg-surface-card focus:block focus:min-h-44 focus:px-8 focus:py-12 focus:font-mono focus:text-small"
+        className="sr-only print:hidden! focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:flex focus:min-h-44 focus:items-center focus:bg-surface-page focus:px-8 focus:font-mono focus:text-small active:bg-surface-card"
         href="#main"
       >
         {text.skip}

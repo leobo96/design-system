@@ -12,7 +12,7 @@ export type PaletteContainerProps = {
   basePath: () => string
   t: (lang: Lang) => Record<string, string>
   searchEntries: (entries: any[], query: string, limit?: number) => any[]
-  suggestions: string[]
+  resultIcon?: PaletteProps['resultIcon']
   openEvent: string
 }
 
@@ -23,7 +23,7 @@ export function PaletteContainer({
   basePath,
   t,
   searchEntries,
-  suggestions,
+  resultIcon,
   openEvent,
 }: PaletteContainerProps) {
   const { entries, failed, load } = useSearchIndex(basePath)
@@ -42,7 +42,7 @@ export function PaletteContainer({
     failed,
     onRetry: load,
     searchEntries,
-    suggestions,
+    resultIcon,
     openEvent,
     onOpen,
   }

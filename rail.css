@@ -85,6 +85,15 @@ html[data-rail="collapsed"] {
   --size-rail-width: var(--size-rail-width-collapsed);
 }
 
+/* A jump lands below the phone header. */
+@layer base {
+  @media (max-width: 1023px) {
+    html {
+      scroll-padding-top: var(--size-header-height);
+    }
+  }
+}
+
 @utility z-footer {
   z-index: 60;
 }

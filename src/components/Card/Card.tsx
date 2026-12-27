@@ -25,11 +25,14 @@ export type CardProps = {
   links?: CardLink[];
   /** `mono` for identifiers, `italic` for note titles, `large` for projects. */
   titleStyle?: "default" | "mono" | "italic" | "large";
+  /** `beside` puts the icon left of the text from 641px (above it on a phone). */
+  iconPlacement?: "top" | "beside";
   /** Heading level, when the grid's cards are headings. Default "p". */
   titleAs?: "p" | "h2" | "h3";
 };
 
 const BOX = "relative flex h-full min-w-0 flex-col items-start gap-8 rounded-8";
+const BESIDE = "phone:flex-row phone:gap-12";
 const OUTLINED = "box-border min-h-64 border border-border-subtle p-12 phone:p-16";
 const PRESSABLE =
   "transition-colors duration-hover ease-out hover:border-accent-text-small hover:bg-surface-card active:border-text-primary active:bg-surface-card";
@@ -53,20 +56,22 @@ export function Card({
   links,
   titleStyle = "default",
   titleAs = "p",
+  iconPlacement = "top",
 }: CardProps) {
   const outlined = variant === "outlined";
   const flatTitle = !outlined && titleStyle === "default" ? ({ preset: "body" } as const) : TITLE[titleStyle];
   const mark = external ? <span aria-hidden="true"> ↗</span> : null;
   const newTab = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div className={[BOX, outlined ? OUTLINED : "py-12", outlined && href ? PRESSABLE : ""].filter(Boolean).join(" ")}>
+    <div className={[BOX, outlined ? OUTLINED : "py-12", outlined && href ? PRESSABLE : "", iconPlacement === "beside" ? BESIDE : ""].filter(Boolean).join(" ")}>
       {icon ? (
         <span aria-hidden="true" className="flex h-24 items-center text-text-secondary">{icon}</span>
       ) : null}
+      <div className="flex min-w-0 max-w-full flex-col items-start gap-8">
       <span className="min-w-0 max-w-full wrap-anywhere">
         <Typography {...flatTitle} as={titleAs}>
           {href ? (
-            <a href={href} {...newTab} className={`card-link text-text-primary no-underline ${outlined ? "" : "hover:underline active:underline"}`}>
+            <a href={href} {...newTab} className={`card-link text-text-primary ${outlined ? "no-underline" : "underline active:bg-surface-card"}`}>
               {title}
               {mark}
             </a>
@@ -93,6 +98,7 @@ export function Card({
           )}
         </span>
       ) : null}
+      </div>
     </div>
   );
 }

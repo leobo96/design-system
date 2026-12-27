@@ -39,7 +39,7 @@ export type PhoneHeaderProps = {
   menu: PhoneMenu;
 };
 
-const ROW = "box-border flex h-64 items-center gap-4 border-b border-border-subtle bg-surface-page px-20 tiny:px-8";
+const ROW = "box-border flex h-header items-center gap-4 border-b border-border-subtle bg-surface-page px-20 tiny:px-8";
 const MENU_ROW = "min-h-44 items-center justify-between gap-12 border-b border-border-subtle";
 
 function Items({ items }: { items: MenuItem[] }) {

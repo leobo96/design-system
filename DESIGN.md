@@ -95,7 +95,7 @@ size:
   size-56: 56px
   size-sidebar-width: 256px
   size-toc-width: 192px
-  size-header-height: 56px
+  size-header-height: 64px
   size-page-width: 1152px
   size-column-width: 760px
   size-menu-width: 180px
@@ -381,7 +381,7 @@ secondary, accent, inherit), `weight` (normal, semibold), `uppercase`,
 | `size-56` | 56px |
 | `size-sidebar-width` | 256px |
 | `size-toc-width` | 192px |
-| `size-header-height` | 56px |
+| `size-header-height` | 64px |
 | `size-page-width` | 1152px |
 | `size-column-width` | 760px |
 | `size-menu-width` | 180px |

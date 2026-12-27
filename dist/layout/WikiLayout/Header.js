@@ -43,7 +43,7 @@ export function useWikiControls({ lang, seg, basePath, t, Ast, siteName, openEve
         options: LANGUAGES.map(([code, label]) => ({ code, label, href: `${basePath()}/${code}/${rest}${rest ? '/' : ''}` })),
     };
     const search = { label: s.searchButton ?? 'Search', onClick: () => document.dispatchEvent(new Event(openEvent)) };
-    const brand = (_jsx(BrandMark, { href: `${basePath()}/${lang}`, label: `${siteName} — wiki home`, underline: false, mark: _jsxs(_Fragment, { children: [siteName, _jsx(Ast, {})] }) }));
+    const brand = (_jsx(BrandMark, { href: `${basePath()}/${lang}`, label: `${siteName} — ${s.homeLabel ?? 'wiki home'}`, underline: false, mark: _jsxs(_Fragment, { children: [siteName, _jsx(Ast, {})] }) }));
     const controls = (_jsxs(_Fragment, { children: [_jsx(ThemeToggle, { ...themeProps }), _jsx(IconButton, { label: search.label, onClick: search.onClick, children: _jsx(Icon, { id: "search" }) }), _jsx(LanguageSwitch, { ...language })] }));
     return { brand, controls, theme: themeProps, language, search };
 }

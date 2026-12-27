@@ -67,7 +67,7 @@ export function useWikiControls({ lang, seg, basePath, t, Ast, siteName, openEve
   }
   const search = { label: s.searchButton ?? 'Search', onClick: () => document.dispatchEvent(new Event(openEvent)) }
   const brand = (
-    <BrandMark href={`${basePath()}/${lang}`} label={`${siteName} — wiki home`} underline={false} mark={<>{siteName}<Ast /></>} />
+    <BrandMark href={`${basePath()}/${lang}`} label={`${siteName} — ${s.homeLabel ?? 'wiki home'}`} underline={false} mark={<>{siteName}<Ast /></>} />
   )
   const controls = (
     <>

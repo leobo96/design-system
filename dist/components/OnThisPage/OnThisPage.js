@@ -45,7 +45,7 @@ export function OnThisPage({ label, headings, variant, }) {
     }, [headings]);
     if (headings.length < 2)
         return null;
-    const list = (_jsx("ul", { className: "flex flex-col", children: headings.map((h) => (_jsx("li", { children: _jsx("a", { href: `#${h.id}`, "aria-current": active === h.id ? "location" : undefined, onClick: () => {
+    const list = (_jsx("ul", { className: "flex flex-col", children: headings.map((h) => (_jsx("li", { className: (h.level ?? 2) > 2 ? "pl-16" : undefined, children: _jsx("a", { href: `#${h.id}`, "aria-current": active === h.id ? "location" : undefined, onClick: () => {
                     lockUntil.current = Date.now() + 1000;
                     setActive(h.id);
                 }, className: `font-mono ${link({ current: active === h.id, ruled: variant === "dropdown" })}`, children: h.title }) }, h.id))) }));

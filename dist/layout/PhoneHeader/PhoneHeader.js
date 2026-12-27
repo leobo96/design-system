@@ -9,7 +9,7 @@ import { IconButton } from "../../components/IconButton/IconButton.js";
 import { LanguageSwitch } from "../../components/LanguageSwitch/LanguageSwitch.js";
 import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle.js";
 import { Typography } from "../../components/Typography/Typography.js";
-const ROW = "box-border flex h-64 items-center gap-4 border-b border-border-subtle bg-surface-page px-20 tiny:px-8";
+const ROW = "box-border flex h-header items-center gap-4 border-b border-border-subtle bg-surface-page px-20 tiny:px-8";
 const MENU_ROW = "min-h-44 items-center justify-between gap-12 border-b border-border-subtle";
 function Items({ items }) {
     return (_jsx("ul", { className: "flex flex-col", children: items.map((i) => (_jsxs("li", { children: [_jsx("a", { href: i.href, "aria-current": i.current ? "page" : undefined, onClick: i.onClick, className: `flex ${MENU_ROW} no-underline active:bg-surface-card ${i.current ? "font-semibold text-accent-text-small" : "text-text-primary"}`, children: _jsx(Typography, { preset: "quiet", tone: "inherit", weight: i.current ? "semibold" : undefined, as: "span", children: i.label }) }), i.sections ? (_jsx("div", { className: "pl-16", children: _jsx(Groups, { groups: i.sections }) })) : null] }, i.href))) }));

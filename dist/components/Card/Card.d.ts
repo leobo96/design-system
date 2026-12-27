@@ -21,8 +21,10 @@ export type CardProps = {
     links?: CardLink[];
     /** `mono` for identifiers, `italic` for note titles, `large` for projects. */
     titleStyle?: "default" | "mono" | "italic" | "large";
+    /** `beside` puts the icon left of the text from 641px (above it on a phone). */
+    iconPlacement?: "top" | "beside";
     /** Heading level, when the grid's cards are headings. Default "p". */
     titleAs?: "p" | "h2" | "h3";
 };
-export declare function Card({ title, href, external, variant, icon, line, meta, tag, links, titleStyle, titleAs, }: CardProps): import("react").JSX.Element;
+export declare function Card({ title, href, external, variant, icon, line, meta, tag, links, titleStyle, titleAs, iconPlacement, }: CardProps): import("react").JSX.Element;
 //# sourceMappingURL=Card.d.ts.map

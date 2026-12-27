@@ -8,6 +8,9 @@
 - Changed (breaking): `SiteLayout` has a right rail and a phone header; `WikiLayout` takes `sidebar` for its menu and has no top bar from 1024px; `DocsPageLayout` draws a left `Rail` and lost its "Sections" drawer.
 - `Rail` takes `side`, `labels`, an optional `onToggle` and `foot`.
 - The docs `Sidebar` rows are mono with a filled current row, no side rules. The wiki home rail has no collapse toggle.
+- Search: results show a picture (`resultIcon`), the name and "plugin · type"; a clear button; nothing found offers one "Clear search" (`paletteClear`). The `suggestions` prop is gone.
+- `OnThisPage` headings take a `level`; flat link titles are underlined; `Card` takes `iconPlacement="beside"`; `WikiLayout` takes `frame`. Below 1024px `rail.css` sets the anchor offset to the 64px header.
+- Docs show the breadcrumb from 1024px and the type label below it.
 - A breadcrumb always ends on the current page. `InstallCommand` says when copying failed (`failedLabel`). Pressed states on controls. `useTheme` instances stay in step.
 - New variants: `slim` (to 389px), `xwide`; utilities `card-link`, `search-clearless`, `max-w-column`, `w-sidebar-menu`.
 ## 0.4.0 — Dark chapter

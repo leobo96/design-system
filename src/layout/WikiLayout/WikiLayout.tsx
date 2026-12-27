@@ -14,7 +14,7 @@ import { LandingFrame } from "../LandingFrame/LandingFrame";
 import { Rail } from "../Rail/Rail";
 import { NavList } from "../../components/NavList/NavList";
 import { resolveGroups, type NavGroup } from "../DocsPageLayout/docsSidebar";
-import { PaletteContainer } from "./PaletteContainer";
+import { PaletteContainer, type PaletteContainerProps } from "./PaletteContainer";
 import { Footer } from "./Footer";
 
 export type Lang = 'en' | 'it';
@@ -32,7 +32,10 @@ export type WikiLayoutProps = {
   navItems: NavEntry[];
   siteName: string;
   openEvent: string;
-  suggestions: string[];
+  /** A picture for a search result. */
+  resultIcon?: PaletteContainerProps["resultIcon"];
+  /** `landing` (rail on the right) or `docs`. Default: the home is landing. Pass `landing` on a not-found page, which draws no docs rail. */
+  frame?: "landing" | "docs";
   sourceUrl: string;
   /** Extra elements rendered inside <head>, after the theme metas (e.g. router HeadContent). */
   headExtra?: ReactNode;
@@ -61,7 +64,8 @@ export function WikiLayout({
   navItems,
   siteName,
   openEvent,
-  suggestions,
+  resultIcon,
+  frame,
   sourceUrl,
   headExtra,
   bodyScripts,
@@ -78,13 +82,13 @@ export function WikiLayout({
   const { brand, controls } = useWikiControls(chrome)
   // The home is a landing page (rail on the right); every other page is docs,
   // whose layout draws its own left rail from the context.
-  const home = seg.length <= 1
+  const home = (frame ?? (seg.length <= 1 ? "landing" : "docs")) === "landing"
   const body = (
     <>
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
         {children}
       </main>
-      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} />
+      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} flush={home} />
     </>
   )
   return (
@@ -116,7 +120,7 @@ export function WikiLayout({
             basePath={basePath}
             t={t}
             searchEntries={searchEntries}
-            suggestions={suggestions}
+            resultIcon={resultIcon}
             openEvent={openEvent}
           />
         </>

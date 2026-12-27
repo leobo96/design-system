@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../../components/Typography/Typography";
 
-export type Heading = { id: string; title: string };
+/** `level` 3 and up is indented under the heading before it. */
+export type Heading = { id: string; title: string; level?: number };
 
 const link = tv({
   base: "flex min-h-44 items-center text-small underline active:bg-surface-card",
@@ -57,7 +58,7 @@ export function OnThisPage({
   const list = (
     <ul className="flex flex-col">
       {headings.map((h) => (
-        <li key={h.id}>
+        <li key={h.id} className={(h.level ?? 2) > 2 ? "pl-16" : undefined}>
           <a
             href={`#${h.id}`}
             aria-current={active === h.id ? "location" : undefined}

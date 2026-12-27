@@ -29,7 +29,6 @@ export const Default: Story = {
     navItems: [] as Array<[string, string]>,
     siteName: 'My Wiki' as const,
     openEvent: 'wiki:open-palette' as const,
-    suggestions: [] as string[],
     sourceUrl: 'https://github.com' as const,
   },
 }

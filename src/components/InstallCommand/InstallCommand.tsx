@@ -31,7 +31,7 @@ export function InstallCommand({
   const [failed, setFailed] = useState(false)
   const code = useRef<HTMLSpanElement>(null)
   return (
-    <div className="flex flex-col gap-8">
+    <div>
     <div className="overflow-x-auto rounded-8 bg-surface-dark print:bg-transparent">
     <div data-theme="dark" className="flex items-center gap-12 rounded-8 border border-border-subtle px-16 py-12 text-text-primary">
       {/* The prompt sits on the first line of a command that wraps. */}
@@ -79,7 +79,7 @@ export function InstallCommand({
     </div>
     </div>
     <div aria-live="polite">
-      {failed ? <Typography preset="small" fontVariant="mono" as="p">{failedLabel}</Typography> : null}
+      {failed ? <div className="pt-8"><Typography preset="small" fontVariant="mono" as="p">{failedLabel}</Typography></div> : null}
     </div>
     </div>
   )

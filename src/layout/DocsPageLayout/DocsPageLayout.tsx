@@ -66,27 +66,30 @@ export function DocsPageLayout({
   const chrome = useWikiChrome()
   const current = hrefFor(basePath, lang, href)
   const link = (i: NavItem | null) => (i ? { label: labelOf(t, lang, i), href: hrefFor(basePath, lang, i.href), mono: i.mono } : null)
-  // Every trail ends on the current page.
-  const ancestors = crumbs.filter((c) => c.title !== title).map((c) => ({ ...c, href: c.href ? hrefFor(basePath, lang, c.href) : undefined }))
-  const trail = [...ancestors, { title }]
-  // Page loads reset the sidebar's own scroll: bring the current row into view.
+  // Every trail ends on the current page: a last crumb without a link already
+  // names it, under whatever label.
+  const linked = crumbs.map((c) => ({ ...c, href: c.href ? hrefFor(basePath, lang, c.href) : undefined }))
+  const last = linked.at(-1)
+  const trail = last && !last.href ? linked : [...linked, { title }]
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => showCurrent(scroller.current?.closest('aside') ?? null), [current])
   const { prev, next } = prevNext(sidebar.groups, href)
   const editHref = editBase && edit ? `${editBase}${edit}` : undefined
   return (
     <div className="mx-auto flex w-full max-w-page gap-32 px-32 max-phone:px-20 tiny:px-8">
-      <Rail side="left" head={chrome ? <div className="flex flex-col gap-12">{chrome.brand}<div className="flex items-center gap-4">{chrome.controls}</div></div> : null}>
+      <Rail side="left" labels={{ aside: s.sidebar ?? 'Sidebar' }} head={chrome ? <div className="flex flex-col gap-12">{chrome.brand}<div className="flex items-center gap-4">{chrome.controls}</div></div> : null}>
         <div ref={scroller}>
           <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
       </Rail>
       <div className="mx-auto flex w-full min-w-0 max-w-measure flex-1 flex-col gap-40 max-phone:gap-24 py-40 xwide:mx-0 xwide:max-w-none xwide:pt-44">
-        <Breadcrumb label={s.breadcrumb} crumbs={trail} />
+        <div className="hidden wide:block">
+          <Breadcrumb label={s.breadcrumb} crumbs={trail} />
+        </div>
         <header className="flex flex-col gap-12">
           {/* No eyebrow that only repeats the title. */}
           {title.toLowerCase().startsWith(type.toLowerCase()) ? null : (
-            <span className="text-accent-text-small">
+            <span className="text-accent-text-small wide:hidden">
               <Typography preset="small" fontVariant="mono" tone="inherit" uppercase spaced as="span">
                 {type}
               </Typography>
