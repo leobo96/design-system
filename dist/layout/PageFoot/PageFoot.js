@@ -9,8 +9,8 @@ export function PageFoot({ lang, t, updated, editHref, tracked = true }) {
     const date = tracked && updated ? `${s.lastUpdated}: ${updated}` : null;
     if (!date && !editHref)
         return null;
-    // On wide screens the edit link sits in the right column, so a footer
+    // From 1280px the edit link sits in the right column, so a footer
     // without a date has nothing left to show there.
-    return (_jsx("div", { className: date ? undefined : 'wide:hidden', children: _jsxs(PageFooter, { children: [_jsx("span", { children: date }), editHref ? (_jsx("span", { className: "wide:hidden", children: _jsxs(ExternalLink, { className: "inline-flex min-h-44 items-center", href: editHref, children: [s.editPage, " \u2197"] }) })) : null] }) }));
+    return (_jsx("div", { className: date ? undefined : 'xwide:hidden', children: _jsxs(PageFooter, { children: [_jsx("span", { children: date }), editHref ? (_jsx("span", { className: "xwide:hidden", children: _jsxs(ExternalLink, { className: "inline-flex min-h-44 items-center", href: editHref, children: [s.editPage, " \u2197"] }) })) : null] }) }));
 }
 //# sourceMappingURL=PageFoot.js.map

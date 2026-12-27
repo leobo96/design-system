@@ -57,3 +57,9 @@ test("the classes the layouts rely on produce CSS", () => {
   for (const cls of ["phone\\\\:flex", "phone\\\\:hidden", "clip-hidden", "clip-none", "max-w-measure", "font-semibold", "z-50"])
     assert.match(out, new RegExp(`\\.${cls}[\\s,{:]`), `no CSS for ${cls}`);
 });
+
+test("the variants and utilities the new components rely on produce CSS", () => {
+  const out = compile('@source inline("slim:hidden wide:hidden xwide:block card-link search-clearless max-w-column w-sidebar-menu h-64 translate-x-16 data-copied:border-accent-primary group-open:rotate-180 wrap-anywhere");');
+  for (const cls of ["slim\\\\:hidden", "wide\\\\:hidden", "xwide\\\\:block", "card-link", "search-clearless", "max-w-column", "w-sidebar-menu", "h-64", "translate-x-16", "data-copied\\\\:border-accent-primary", "group-open\\\\:rotate-180", "wrap-anywhere"])
+    assert.match(out, new RegExp(`\\.${cls}[\\s,{:)\\[]`), `no CSS for ${cls}`);
+});

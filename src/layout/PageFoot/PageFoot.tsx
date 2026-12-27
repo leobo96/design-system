@@ -16,14 +16,14 @@ export function PageFoot<T extends string = string>({ lang, t, updated, editHref
   const s = t(lang)
   const date = tracked && updated ? `${s.lastUpdated}: ${updated}` : null
   if (!date && !editHref) return null
-  // On wide screens the edit link sits in the right column, so a footer
+  // From 1280px the edit link sits in the right column, so a footer
   // without a date has nothing left to show there.
   return (
-    <div className={date ? undefined : 'wide:hidden'}>
+    <div className={date ? undefined : 'xwide:hidden'}>
       <PageFooter>
         <span>{date}</span>
         {editHref ? (
-          <span className="wide:hidden">
+          <span className="xwide:hidden">
             <ExternalLink className="inline-flex min-h-44 items-center" href={editHref}>
               {s.editPage} ↗
             </ExternalLink>

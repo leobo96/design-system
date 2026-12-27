@@ -1,15 +1,11 @@
-// Site header: one sticky bar with the in-page sections and the theme toggle,
-// on every width. All data is injected via props.
-import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
-import type { SiteHeaderProps } from "./types";
+// The site's header up to 1023px: brand, theme, language and the menu with the
+// in-page sections and the profile links. All data is injected via props.
+import { BrandMark } from "../../components/BrandMark/BrandMark";
+import { ProfileLinks } from "../../components/ProfileLinks/ProfileLinks";
+import { PhoneHeader } from "../PhoneHeader/PhoneHeader";
+import { SITE_LABELS, type SiteHeaderProps } from "./types";
 
 export type { SiteHeaderProps };
-
-const BAR_LINK =
-  "inline-flex min-h-44 min-w-44 shrink-0 items-center justify-center px-4 no-underline max-phone:px-0";
-const CURRENT =
-  "text-text-primary child-span:underline child-span:decoration-accent-primary child-span:decoration-2 child-span:underline-offset-4";
-const REST = "text-text-secondary hover:text-accent-text-small";
 
 export function Navigation({
   activeId,
@@ -18,36 +14,32 @@ export function Navigation({
   onNavigate,
   navItems,
   signature,
+  language,
+  profileLinks = [],
+  labels,
 }: SiteHeaderProps) {
+  const text = { ...SITE_LABELS, ...labels };
   return (
-    <header className="sticky top-0 z-50 border-0 border-b border-solid border-border-subtle bg-surface-page print:hidden!">
-      <div className="mx-auto flex min-h-56 w-full max-w-page flex-wrap items-center gap-x-24 gap-y-0 px-48 py-4 max-phone:gap-x-8 max-phone:px-20">
-        <a
-          className="inline-flex min-h-44 min-w-44 items-center font-serif text-jobTitle font-semibold text-text-primary no-underline"
-          href="#home"
-          onClick={() => onNavigate("home")}
-        >
-          {signature.mark}
-        </a>
-        <nav className="flex flex-wrap gap-x-16 font-mono text-small max-phone:order-last max-phone:w-full max-phone:justify-between max-phone:gap-x-0" aria-label="Sections">
-          {navItems
-            .filter((item) => item.id !== "home")
-            .map((item) => (
-              <a
-                key={item.id}
-                className={`${BAR_LINK} ${activeId === item.id ? CURRENT : REST}`}
-                href={`#${item.id}`}
-                aria-current={activeId === item.id ? "true" : undefined}
-                onClick={() => onNavigate(item.id)}
-              >
-                <span>{item.label}</span>
-              </a>
-            ))}
-        </nav>
-        <div className="ml-auto">
-          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} placement="bar" />
-        </div>
-      </div>
-    </header>
+    <PhoneHeader
+      brand={<BrandMark mark={signature.mark} href="#home" onClick={() => onNavigate("home")} />}
+      theme={{ theme, onToggleTheme, labels: { light: text.light, dark: text.dark, toggle: text.darkMode } }}
+      language={language}
+      menu={{
+        label: text.menu,
+        closeLabel: text.closeMenu,
+        navLabel: text.sections,
+        themeRowLabel: text.themeRow,
+        languageRowLabel: text.languageRow,
+        groups: [
+          {
+            id: "sections",
+            items: navItems
+              .filter((item) => item.id !== "home")
+              .map((item) => ({ label: item.label, href: `#${item.id}`, current: activeId === item.id, onClick: () => onNavigate(item.id) })),
+          },
+        ],
+        footer: profileLinks.length ? <ProfileLinks label={text.elsewhere} links={profileLinks} /> : null,
+      }}
+    />
   );
 }

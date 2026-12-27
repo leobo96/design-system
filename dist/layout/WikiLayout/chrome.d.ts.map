@@ -1,0 +1,1 @@
+{"version":3,"file":"chrome.d.ts","sources":["../../../src/layout/WikiLayout/chrome.ts"],"names":[],"mappings":"AAEA,OAAO,EAA6B,KAAK,SAAS,EAAE,MAAM,OAAO,CAAC;AAElE,MAAM,MAAM,UAAU,GAAG;IAAE,KAAK,EAAE,SAAS,CAAC;IAAC,QAAQ,EAAE,SAAS,CAAA;CAAE,CAAC;AAEnE,eAAO,MAAM,iBAAiB,4CAAyC,CAAC;AAExE,eAAO,MAAM,aAAa,yBAAsC,CAAC"}

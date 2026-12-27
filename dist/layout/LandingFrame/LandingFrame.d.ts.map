@@ -1,0 +1,1 @@
+{"version":3,"file":"LandingFrame.d.ts","sources":["../../../src/layout/LandingFrame/LandingFrame.tsx"],"names":[],"mappings":"AAGA,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,OAAO,CAAC;AAEvC,MAAM,MAAM,iBAAiB,GAAG;IAC9B,mCAAmC;IACnC,QAAQ,EAAE,SAAS,CAAC;IACpB,kBAAkB;IAClB,IAAI,EAAE,SAAS,CAAC;CACjB,CAAC;AAEF,wBAAgB,YAAY,CAAC,EAAE,QAAQ,EAAE,IAAI,EAAE,EAAE,iBAAiB,+BAQjE"}

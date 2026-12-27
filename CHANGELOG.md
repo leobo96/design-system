@@ -1,4 +1,25 @@
 # Changelog
+## 0.5.0 — Cards and phone navigation
+
+- Added: `Card`, `CardGrid`, `IconButton`, `LanguageSwitch`, `Flag`, `FilterField`, `EmptyState`, `TypeNav`, `NavList`, `ProfileLinks`, `BrandMark`, `LandingFrame`, `PhoneHeader`; `Icon` gains `menu`, `close`, `search`.
+- Changed (breaking): consumers of `SiteLayout`, `WikiLayout` or `DocsPageLayout` must import `rail.css`. The rail starts at 1024px (was 1025) and `wide` with it; the docs on-this-page column moved to the new `xwide` (1280px).
+- Changed (breaking): `ThemeToggle` is a bordered button without a state word; `placement` and `compactOnPhone` are gone, `showWord` is new.
+- Changed (breaking): `Slab` takes the opposite theme of the page (`data-theme="inverse"`) and sits inside the column with an 8px radius; it no longer has its own hairlines.
+- Changed (breaking): `SiteLayout` has a right rail and a phone header; `WikiLayout` takes `sidebar` for its menu and has no top bar from 1024px; `DocsPageLayout` draws a left `Rail` and lost its "Sections" drawer.
+- `Rail` takes `side`, `labels`, an optional `onToggle` and `foot`.
+- The docs `Sidebar` rows are mono with a filled current row, no side rules. The wiki home rail has no collapse toggle.
+- Search: results show a picture (`resultIcon`), the name and "plugin · type"; a clear button; nothing found offers one "Clear search" (`paletteClear`). The `suggestions` prop is gone.
+- `OnThisPage` headings take a `level`; flat link titles are underlined; `Card` takes `iconPlacement="beside"`; `WikiLayout` takes `frame`. Below 1024px `rail.css` sets the anchor offset to the 64px header.
+- Docs show the breadcrumb from 1024px and the type label below it.
+- `SiteLayout` keeps a collapsed rail (`useRail`): the consumer's `<head>` boot script must set `js` on `<html>` and `data-rail` from `localStorage["leo-rail"]` before paint.
+- New optional translations, each with an English default: `menu`, `closeMenu`, `theme`, `sidebar`, `homeLabel`, `paletteClear`.
+- `Colophon` no longer sets its own width or padding: place it in a column. `tablet` ends at 1023px. `dark:` utilities do not apply inside a `Slab` on a light page.
+- Without script, the phone header lists its menu and language links.
+- `Card` takes `variant="filled"` for static facts; `Section` takes `rhythm="plain"` with `intro`; `ProfileLink` takes `short`; `SiteLabels` and `MilanTime` take `city`.
+- The theme switch and the rail toggle read right before hydration; `WikiLayout` moves focus to the title only after a navigation; the edit link stays in the page foot up to 1279px.
+- The language button takes focus on open, so Esc closes its list in Safari.
+- A breadcrumb always ends on the current page. `InstallCommand` says when copying failed (`failedLabel`). Pressed states on controls. `useTheme` instances stay in step.
+- New variants: `slim` (to 389px), `xwide`; utilities `card-link`, `search-clearless`, `max-w-column`, `w-sidebar-menu`.
 ## 0.4.0 — Dark chapter
 
 - Fix: the site header marks the section a jump lands on; side-by-side sections follow the address.

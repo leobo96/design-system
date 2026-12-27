@@ -2,14 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { tv } from "tailwind-variants/lite";
 import { Typography } from "../../components/Typography/Typography";
 
-export type Heading = { id: string; title: string };
+/** `level` 3 and up is indented under the heading before it. */
+export type Heading = { id: string; title: string; level?: number };
 
 const link = tv({
-  base: "flex min-h-44 items-center border-l-2 px-12 text-regular no-underline",
+  base: "flex min-h-44 items-center text-small underline active:bg-surface-card",
   variants: {
     current: {
-      true: "border-accent-text-small text-accent-text-small",
-      false: "border-border-subtle text-text-secondary hover:text-text-primary",
+      true: "font-semibold text-accent-text-small",
+      false: "text-accent-text-small",
+    },
+    ruled: {
+      true: "text-text-primary no-underline",
     },
   },
 });
@@ -54,7 +58,7 @@ export function OnThisPage({
   const list = (
     <ul className="flex flex-col">
       {headings.map((h) => (
-        <li key={h.id}>
+        <li key={h.id} className={(h.level ?? 2) > 2 ? "pl-16" : undefined}>
           <a
             href={`#${h.id}`}
             aria-current={active === h.id ? "location" : undefined}
@@ -62,7 +66,7 @@ export function OnThisPage({
               lockUntil.current = Date.now() + 1000;
               setActive(h.id);
             }}
-            className={link({ current: active === h.id })}
+            className={`font-mono ${link({ current: active === h.id, ruled: variant === "dropdown" })}`}
           >
             {h.title}
           </a>
@@ -72,9 +76,10 @@ export function OnThisPage({
   );
   if (variant === "dropdown")
     return (
-      <details className="rounded-8 border border-border-subtle px-12">
-        <summary className="min-h-44 cursor-pointer py-12 marker:text-tiny marker:text-text-secondary">
-          <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" as="span">{label}</Typography>
+      <details className="group border-0 border-y border-solid border-border-subtle">
+        <summary className="flex min-h-44 cursor-pointer list-none items-center justify-between gap-12 active:bg-surface-card">
+          <Typography preset="small" fontVariant="mono" as="span">{label}</Typography>
+          <span aria-hidden="true" className="font-mono text-small group-open:rotate-180">▾</span>
         </summary>
         {list}
       </details>

@@ -14,7 +14,7 @@ const milanTime = tv({
  * Live Europe/Rome clock (rail foot, footer colophon). Starts only after
  * hydration — no-JS fallback is "--:--", never a stale time.
  */
-export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
+export function MilanTime({ place, city = "Milan" }: Required<VariantProps<typeof milanTime>> & { city?: string }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,8 +31,8 @@ export function MilanTime({ place }: Required<VariantProps<typeof milanTime>>) {
   }, []);
 
   return (
-    <span className={cx(milanTime({ place }))} aria-label={time ? `Milan, ${time}` : undefined}>
-      <span>Milan&nbsp;</span>
+    <span className={cx(milanTime({ place }))} aria-label={time ? `${city}, ${time}` : undefined}>
+      <span>{city}&nbsp;</span>
       <span className="font-semibold">{time ?? "--:--"}</span>
     </span>
   );

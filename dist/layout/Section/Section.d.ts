@@ -18,6 +18,11 @@ declare const section: import("tailwind-variants/config").TVReturnType<{
             anchor: string;
             body: string;
         };
+        plain: {
+            anchor: string;
+            rule: string;
+            body: string;
+        };
         letture: {
             anchor: string;
             body: string;
@@ -32,12 +37,14 @@ export type SectionRhythm = VariantProps<typeof section>["rhythm"];
 type SectionProps = VariantProps<typeof section> & {
     id: string;
     heading: string;
+    /** One line under the heading (`plain` rhythm). */
+    intro?: string;
     children: ReactNode | ((heading: ReactNode) => ReactNode);
 };
 /**
  * Section shell. The heading renders as a block role so the wrapper keeps its
  * own line box (strut) and never takes the role's size by accident.
  */
-export declare function Section({ id, heading, rhythm, children, }: SectionProps): import("react").JSX.Element;
+export declare function Section({ id, heading, rhythm, intro, children, }: SectionProps): import("react").JSX.Element;
 export {};
 //# sourceMappingURL=Section.d.ts.map

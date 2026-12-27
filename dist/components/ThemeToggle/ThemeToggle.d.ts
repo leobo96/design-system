@@ -2,14 +2,14 @@ export type Theme = "light" | "dark";
 export type ThemeToggleProps = {
     theme: Theme;
     onToggleTheme: () => void;
-    placement?: "rail" | "bar";
-    /** Translated words; the state word can be hidden on phones to save room. */
+    /** Translated words. */
     labels?: {
         light: string;
         dark: string;
         toggle: string;
     };
-    compactOnPhone?: boolean;
+    /** For a row that already names the setting: the state word, no border. */
+    showWord?: boolean;
 };
-export declare function ThemeToggle({ theme, onToggleTheme, placement, labels, compactOnPhone, }: ThemeToggleProps): import("react").JSX.Element;
+export declare function ThemeToggle({ theme, onToggleTheme, labels, showWord, }: ThemeToggleProps): import("react").JSX.Element;
 //# sourceMappingURL=ThemeToggle.d.ts.map

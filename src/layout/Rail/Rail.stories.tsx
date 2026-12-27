@@ -35,3 +35,14 @@ export const Default: StoryObj<typeof Demo> = {
     },
   ],
 }
+
+/** The docs column, from 1024px wide: no collapse toggle. */
+export const Left: StoryObj<typeof Demo> = {
+  render: () => (
+    <Rail side="left" head={<a href="#home">96 Toolkit</a>}>
+      <nav aria-label="Docs">
+        <a href="#start">Start</a>
+      </nav>
+    </Rail>
+  ),
+}

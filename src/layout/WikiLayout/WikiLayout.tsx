@@ -5,11 +5,17 @@
 //
 // Every wiki-specific dependency is injected via props, so this file imports
 // nothing from outside the design system.
-import { useEffect, type ReactNode } from "react";
+import { useTitleFocus } from './useTitleFocus'
+import { type ReactNode } from "react";
 import { Layout } from "../Layout/Layout";
 import { SkipLink } from "../SkipLink/SkipLink";
-import { Header, type NavEntry } from "./Header";
-import { PaletteContainer } from "./PaletteContainer";
+import { Header, navLinks, useWikiControls, type NavEntry } from "./Header";
+import { WikiChromeContext } from "./chrome";
+import { LandingFrame } from "../LandingFrame/LandingFrame";
+import { Rail } from "../Rail/Rail";
+import { NavList } from "../../components/NavList/NavList";
+import { resolveGroups, type NavGroup } from "../DocsPageLayout/docsSidebar";
+import { PaletteContainer, type PaletteContainerProps } from "./PaletteContainer";
 import { Footer } from "./Footer";
 
 export type Lang = 'en' | 'it';
@@ -27,12 +33,17 @@ export type WikiLayoutProps = {
   navItems: NavEntry[];
   siteName: string;
   openEvent: string;
-  suggestions: string[];
+  /** A picture for a search result. */
+  resultIcon?: PaletteContainerProps["resultIcon"];
+  /** `landing` (rail on the right) or `docs`. Default: the home is landing. Pass `landing` on a not-found page, which draws no docs rail. */
+  frame?: "landing" | "docs";
   sourceUrl: string;
   /** Extra elements rendered inside <head>, after the theme metas (e.g. router HeadContent). */
   headExtra?: ReactNode;
   /** Elements rendered inside <body> after children (e.g. router Scripts). */
   bodyScripts?: ReactNode;
+  /** The same groups `DocsPageLayout` gets: the phone menu lists every one. */
+  sidebar?: { groups: NavGroup[] };
   /** Child routes rendered inside <main>. */
   children: ReactNode;
 };
@@ -54,18 +65,31 @@ export function WikiLayout({
   navItems,
   siteName,
   openEvent,
-  suggestions,
+  resultIcon,
+  frame,
   sourceUrl,
   headExtra,
   bodyScripts,
+  sidebar,
   children,
 }: WikiLayoutProps) {
   const seg = pathname.replace(basePath(), '').split('/').filter(Boolean)
   const lang: Lang = isLang(seg[0] || '') ? (seg[0] as Lang) : 'en'
   const s = t(lang)
-  useEffect(() => {
-    document.getElementById('page-title')?.focus({ preventScroll: false })
-  }, [])
+  useTitleFocus(pathname)
+  const chrome = { lang, seg, basePath, t, Ast, siteName, openEvent }
+  const { brand, controls } = useWikiControls(chrome)
+  // The home is a landing page (rail on the right); every other page is docs,
+  // whose layout draws its own left rail from the context.
+  const home = (frame ?? (seg.length <= 1 ? "landing" : "docs")) === "landing"
+  const body = (
+    <>
+      <main id="main" tabIndex={-1} className="min-h-screen outline-none">
+        {children}
+      </main>
+      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} flush={home} />
+    </>
+  )
   return (
     <Layout
       lang={lang}
@@ -85,30 +109,45 @@ export function WikiLayout({
             {t(lang).skipToContent}
           </SkipLink>
           <Header
-            lang={lang}
-            seg={seg}
-            basePath={basePath}
-            t={t}
-            Ast={Ast}
+            {...chrome}
             navItems={navItems}
-            siteName={siteName}
+            menuGroups={sidebar ? resolveGroups(t, lang, basePath, sidebar.groups) : undefined}
+            sourceUrl={sourceUrl}
           />
           <PaletteContainer
             lang={lang}
             basePath={basePath}
             t={t}
             searchEntries={searchEntries}
-            suggestions={suggestions}
+            resultIcon={resultIcon}
             openEvent={openEvent}
           />
         </>
       }
       bodyScripts={bodyScripts}
     >
-      <main id="main" tabIndex={-1} className="min-h-screen outline-none">
-        {children}
-      </main>
-      <Footer lang={lang} t={t} siteName={siteName} sourceUrl={sourceUrl} />
+      <WikiChromeContext.Provider value={{ brand, controls }}>
+        {home ? (
+          <LandingFrame
+            rail={
+              <Rail
+                head={
+                  <div className="flex flex-col gap-12">
+                    {brand}
+                    <div className="flex items-center gap-4">{controls}</div>
+                  </div>
+                }
+              >
+                <NavList label={s.primaryNav ?? "Primary"} items={navLinks({ ...chrome, navItems })} />
+              </Rail>
+            }
+          >
+            {body}
+          </LandingFrame>
+        ) : (
+          body
+        )}
+      </WikiChromeContext.Provider>
     </Layout>
   );
 }

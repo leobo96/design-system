@@ -2,22 +2,22 @@
    Import after theme.css. Separate from the core theme, which holds no layout. */
 @source "./src";
 
-/* Desktop (rail present) is >=1025px: gives rail: and max-rail:. */
+/* Desktop (rail present) is >=1024px: gives rail: and max-rail:. */
 @custom-variant rail-collapsed (&:where([data-rail="collapsed"] *));
 /* Height steps, registered tall to short so a shorter step wins. */
-@custom-variant rail-850 (@media (min-width: 1025px) and (max-height: 850px));
-@custom-variant rail-short (@media (min-width: 1025px) and (max-height: 760px));
-@custom-variant rail-640 (@media (min-width: 1025px) and (max-height: 640px));
-@custom-variant rail-479 (@media (min-width: 1025px) and (max-height: 479px));
-@custom-variant rail-438 (@media (min-width: 1025px) and (max-height: 438px));
+@custom-variant rail-850 (@media (min-width: 1024px) and (max-height: 850px));
+@custom-variant rail-short (@media (min-width: 1024px) and (max-height: 760px));
+@custom-variant rail-640 (@media (min-width: 1024px) and (max-height: 640px));
+@custom-variant rail-479 (@media (min-width: 1024px) and (max-height: 479px));
+@custom-variant rail-438 (@media (min-width: 1024px) and (max-height: 438px));
 /* The rail keeps its width and the page gap shrinks. */
 @custom-variant rail-compact (
-  @media (min-width: 1025px) and (max-width: 1100px)
+  @media (min-width: 1024px) and (max-width: 1100px)
 );
 
 @theme static {
   --breakpoint-phone: 641px;
-  --breakpoint-rail: 1025px;
+  --breakpoint-rail: 1024px;
 
   /* theme.css resets the font namespace, weights included. */
   /* What SiteLayout and its children use beyond the core theme. */
@@ -57,8 +57,7 @@
   --size-rail-width: 180px;
   --size-rail-width-collapsed: 64px;
   --size-page-max: 1100px;
-  /* 63px is the desktop footer hairline. */
-  --size-rail-height: calc(100dvh - 63px);
+  --size-rail-height: 100dvh;
   --size-page-bar-max: calc(var(--size-content-max) + var(--spacing-56));
   --size-page-phone-max: calc(var(--size-content-max) + var(--spacing-40));
   --size-content-inset: min(
@@ -77,13 +76,22 @@
 
 }
 
-@media (min-width: 1025px) and (max-width: 1100px) {
+@media (min-width: 1024px) and (max-width: 1100px) {
   :root {
     --spacing-page-gap: 28px;
   }
 }
 html[data-rail="collapsed"] {
   --size-rail-width: var(--size-rail-width-collapsed);
+}
+
+/* A jump lands below the phone header. */
+@layer base {
+  @media (max-width: 1023px) {
+    html {
+      scroll-padding-top: var(--size-header-height);
+    }
+  }
 }
 
 @utility z-footer {

@@ -9,16 +9,17 @@ export type SlabProps = {
 };
 
 /**
- * The dark chapter: a Carbone surface for the story and the code. It sets
- * `data-theme="dark"` inside itself, so every token inside takes its dark value
- * and no component needs an on-dark variant. It paints no padding and no
- * width: the caller lays out inside it.
+ * The inverse block: dark on a light page, light on a dark one, for the toolkit
+ * story and its code. It sets `data-theme="inverse"` inside itself, so every
+ * token inside takes the opposite theme's value and no component needs a
+ * variant. It sits inside the column, and on a phone runs to both edges of a
+ * `LandingFrame`. It paints no padding: the caller lays out inside it.
  */
 export function Slab({ children, as = "div", ...props }: SlabProps) {
   const Tag: ElementType = as;
   return (
-    <Tag {...props} className="h-full border-0 border-y border-solid border-border-on-dark-strong bg-surface-dark">
-      <div data-theme="dark" className="h-full text-text-primary">
+    <Tag {...props} className="h-full max-phone:-mx-20">
+      <div data-theme="inverse" className="h-full rounded-8 bg-surface-page text-text-primary max-phone:rounded-none">
         {children}
       </div>
     </Tag>

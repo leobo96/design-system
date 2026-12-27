@@ -1,13 +1,27 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// Site header: one sticky bar with the in-page sections and the theme toggle,
-// on every width. All data is injected via props.
-import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle.js";
-const BAR_LINK = "inline-flex min-h-44 min-w-44 shrink-0 items-center justify-center px-4 no-underline max-phone:px-0";
-const CURRENT = "text-text-primary child-span:underline child-span:decoration-accent-primary child-span:decoration-2 child-span:underline-offset-4";
-const REST = "text-text-secondary hover:text-accent-text-small";
-export function Navigation({ activeId, theme, onToggleTheme, onNavigate, navItems, signature, }) {
-    return (_jsx("header", { className: "sticky top-0 z-50 border-0 border-b border-solid border-border-subtle bg-surface-page print:hidden!", children: _jsxs("div", { className: "mx-auto flex min-h-56 w-full max-w-page flex-wrap items-center gap-x-24 gap-y-0 px-48 py-4 max-phone:gap-x-8 max-phone:px-20", children: [_jsx("a", { className: "inline-flex min-h-44 min-w-44 items-center font-serif text-jobTitle font-semibold text-text-primary no-underline", href: "#home", onClick: () => onNavigate("home"), children: signature.mark }), _jsx("nav", { className: "flex flex-wrap gap-x-16 font-mono text-small max-phone:order-last max-phone:w-full max-phone:justify-between max-phone:gap-x-0", "aria-label": "Sections", children: navItems
+import { jsx as _jsx } from "react/jsx-runtime";
+// The site's header up to 1023px: brand, theme, language and the menu with the
+// in-page sections and the profile links. All data is injected via props.
+import { BrandMark } from "../../components/BrandMark/BrandMark.js";
+import { ProfileLinks } from "../../components/ProfileLinks/ProfileLinks.js";
+import { PhoneHeader } from "../PhoneHeader/PhoneHeader.js";
+import { SITE_LABELS } from "./types.js";
+export function Navigation({ activeId, theme, onToggleTheme, onNavigate, navItems, signature, language, profileLinks = [], labels, }) {
+    const text = { ...SITE_LABELS, ...labels };
+    return (_jsx(PhoneHeader, { brand: _jsx(BrandMark, { mark: signature.mark, href: "#home", onClick: () => onNavigate("home") }), theme: { theme, onToggleTheme, labels: { light: text.light, dark: text.dark, toggle: text.darkMode } }, language: language, menu: {
+            label: text.menu,
+            closeLabel: text.closeMenu,
+            navLabel: text.sections,
+            themeRowLabel: text.themeRow,
+            languageRowLabel: text.languageRow,
+            groups: [
+                {
+                    id: "sections",
+                    items: navItems
                         .filter((item) => item.id !== "home")
-                        .map((item) => (_jsx("a", { className: `${BAR_LINK} ${activeId === item.id ? CURRENT : REST}`, href: `#${item.id}`, "aria-current": activeId === item.id ? "true" : undefined, onClick: () => onNavigate(item.id), children: _jsx("span", { children: item.label }) }, item.id))) }), _jsx("div", { className: "ml-auto", children: _jsx(ThemeToggle, { theme: theme, onToggleTheme: onToggleTheme, placement: "bar" }) })] }) }));
+                        .map((item) => ({ label: item.label, href: `#${item.id}`, current: activeId === item.id, onClick: () => onNavigate(item.id) })),
+                },
+            ],
+            footer: profileLinks.length ? _jsx(ProfileLinks, { label: text.elsewhere, links: profileLinks }) : null,
+        } }));
 }
 //# sourceMappingURL=Navigation.js.map

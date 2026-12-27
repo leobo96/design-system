@@ -1,6 +1,6 @@
 {
   "name": "@leobo96/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
@@ -21,7 +21,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\"",
+    "test": "pnpm build && node --test \"tests/*.test.mjs\"",
     "build": "tsc -p tsconfig.json && node scripts/fix-esm-extensions.mjs",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
@@ -35,6 +35,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.7",
@@ -63,9 +64,9 @@
     "./package.json": "./package.json",
     "./src/components/Typography": "./dist/components/Typography/Typography.js",
     "./src/components/Typography/Typography": "./dist/components/Typography/Typography.js",
-    "./src/components/Section": "./dist/components/Section/Section.js",
+    "./src/components/Section": "./dist/layout/Section/Section.js",
     "./src/components/CodeBlock": "./dist/components/CodeBlock/CodeBlock.js",
-    "./src/components/SkipLink": "./dist/components/SkipLink/SkipLink.js",
+    "./src/components/SkipLink": "./dist/layout/SkipLink/SkipLink.js",
     "./src/components/Chip": "./dist/components/Chip/Chip.js",
     "./src/components/ExternalLink": "./dist/components/ExternalLink/ExternalLink.js",
     "./src/components/Button": "./dist/components/Button/Button.js",
@@ -118,6 +119,19 @@
     "./src/layout/SiteLayout/types": "./dist/layout/SiteLayout/types.js",
     "./src/lib/motion": "./dist/lib/motion.js",
     "./src/layout/Slab/Slab": "./dist/layout/Slab/Slab.js",
+    "./src/components/Card": "./dist/components/Card/Card.js",
+    "./src/components/CardGrid": "./dist/components/CardGrid/CardGrid.js",
+    "./src/components/IconButton": "./dist/components/IconButton/IconButton.js",
+    "./src/components/LanguageSwitch": "./dist/components/LanguageSwitch/LanguageSwitch.js",
+    "./src/components/Flag": "./dist/components/Flag/Flag.js",
+    "./src/components/FilterField": "./dist/components/FilterField/FilterField.js",
+    "./src/components/EmptyState": "./dist/components/EmptyState/EmptyState.js",
+    "./src/components/TypeNav": "./dist/components/TypeNav/TypeNav.js",
+    "./src/components/NavList": "./dist/components/NavList/NavList.js",
+    "./src/components/ProfileLinks": "./dist/components/ProfileLinks/ProfileLinks.js",
+    "./src/components/BrandMark": "./dist/components/BrandMark/BrandMark.js",
+    "./src/layout/LandingFrame/LandingFrame": "./dist/layout/LandingFrame/LandingFrame.js",
+    "./src/layout/PhoneHeader/PhoneHeader": "./dist/layout/PhoneHeader/PhoneHeader.js",
     "./src/index": "./dist/index.js"
   },
   "pnpm": {

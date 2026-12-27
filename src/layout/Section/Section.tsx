@@ -32,6 +32,12 @@ const section = tv({
         anchor: "scroll-mt-24 max-phone:scroll-mt-40",
         body: "py-section-y",
       },
+      // No rule: the space separates. Takes an `intro`.
+      plain: {
+        anchor: "scroll-mt-16 max-phone:scroll-mt-40",
+        rule: "border-t-0",
+        body: "pt-section-y",
+      },
       letture: {
         anchor: "scroll-mt-24 max-phone:scroll-mt-40",
         body: "pt-section-y pb-64",
@@ -46,6 +52,8 @@ export type SectionRhythm = VariantProps<typeof section>["rhythm"];
 type SectionProps = VariantProps<typeof section> & {
   id: string;
   heading: string;
+  /** One line under the heading (`plain` rhythm). */
+  intro?: string;
   children: ReactNode | ((heading: ReactNode) => ReactNode);
 };
 
@@ -57,16 +65,22 @@ export function Section({
   id,
   heading,
   rhythm,
+  intro,
   children,
 }: SectionProps) {
   const { anchor, rule, body } = section({ rhythm });
   const headingNode = (
-    <div className="mb-56 section-heading max-phone:mb-32">
+    <div className={rhythm === "plain" ? "mb-32 section-heading" : "mb-56 section-heading max-phone:mb-32"}>
       <Typography as="h2" preset="sectionHeading" id={`${id}-heading`}>
         <Typography preset="sectionHeading" as="span">
           {heading}
         </Typography>
       </Typography>
+      {intro ? (
+        <div className="mt-16">
+          <Typography preset="body" tone="secondary">{intro}</Typography>
+        </div>
+      ) : null}
     </div>
   );
 

@@ -5,17 +5,41 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "tailwind-variants/lite";
 
+export type RailLabels = {
+  aside: string;
+  collapse: string;
+  expand: string;
+  collapseLong: string;
+  expandLong: string;
+  more: string;
+  moreLong: string;
+};
+
+const LABELS: RailLabels = {
+  aside: "Sidebar",
+  collapse: "Collapse",
+  expand: "Expand",
+  collapseLong: "Collapse sidebar",
+  expandLong: "Expand sidebar",
+  more: "More",
+  moreLong: "Show more in sidebar",
+};
+
 export type RailProps = {
-  expanded: boolean;
-  onToggle: () => void;
+  /** `right` (default) is the fixed rail of a landing page; `left` the docs column. */
+  side?: "left" | "right";
+  expanded?: boolean;
+  /** Without it there is no collapse toggle. A left rail never has one. */
+  onToggle?: () => void;
+  labels?: Partial<RailLabels>;
   /** Sits beside the collapse toggle. */
   head: ReactNode;
   /** Collapsible body: hidden and inert when the rail is collapsed. */
   children: ReactNode;
-  /** Bottom block, below the overflow cue. */
-  foot: ReactNode;
+  /** Bottom block, kept when collapsed: theme, language, profile links. */
+  foot?: ReactNode;
   /** Element inside the rail that takes focus after "Show more". */
-  endFocusSelector: string;
+  endFocusSelector?: string;
 };
 
 const RAIL_TOGGLE_WRAP =
@@ -30,13 +54,13 @@ const RAIL_BOX_TRANSITION = "transition-rail-box duration-280 ease-out";
 const RAIL_SCROLLER =
   "font-mono text-regular rail-compact:text-small overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-thin rail-short:scrollbar-thumb-scrollbar-thumb rail-short:scrollbar-track-transparent";
 const RAIL_ROW =
-  "box-border flex min-h-full flex-col justify-between gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
+  "box-border flex min-h-full flex-col justify-start gap-40 px-4 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
 const RAIL_HEAD =
   "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
 const RAIL_BODY =
   "flex flex-col gap-(--spacing-rail-stack) *:shrink-0 rail-collapsed:hidden rail-479:gap-8 rail-640:gap-8 rail-850:gap-24 rail-short:gap-16";
 const RAIL_FOOT_PLACE =
-  "rail-collapsed:mt-auto rail-short:sticky rail-short:bottom-12 rail-short:z-2 rail-640:bottom-8 rail-479:bottom-4";
+  "mt-auto rail-short:sticky rail-short:bottom-12 rail-short:z-2 rail-640:bottom-8 rail-479:bottom-4";
 const RAIL_FOOT_LOOK =
   "border-0 border-t border-dotted border-border-subtle rail-short:bg-surface-page";
 const RAIL_FOOT_ROW =
@@ -51,13 +75,16 @@ const RAIL_CUE_LABEL_LOOK =
 const RAIL_CUE_LABEL_PAD = "block rail-438:pt-4";
 
 export function Rail({
-  expanded,
+  side = "right",
+  expanded = true,
+  labels,
   onToggle,
   head,
   children,
   foot,
-  endFocusSelector,
+  endFocusSelector = "#rail-body a",
 }: RailProps) {
+  const text = { ...LABELS, ...labels };
   const railRef = useRef<HTMLElement>(null);
   const [railAtEnd, setRailAtEnd] = useState(false);
   const syncRailEnd = () => {
@@ -81,45 +108,59 @@ export function Rail({
       top: rail.scrollHeight,
       behavior: reduced ? "auto" : "smooth",
     });
-    rail
-      .querySelector<HTMLElement>(endFocusSelector)
-      ?.focus({ preventScroll: true });
+    // The last match: links can each sit in their own list item.
+    const ends = rail.querySelectorAll<HTMLElement>(endFocusSelector);
+    ends[ends.length - 1]?.focus({ preventScroll: true });
   };
+  if (side === "left") {
+    return (
+      <div className="hidden w-sidebar shrink-0 border-0 border-r border-solid border-border-subtle rail:block print:hidden!">
+        <aside aria-label={text.aside} className="sticky top-0 box-border flex h-screen flex-col gap-24 pt-32 pr-24">
+          {head}
+          {/* Only the body scrolls, so brand and controls stay in view. */}
+          <div data-rail-scroll className="flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto overscroll-contain pb-32">
+            {children}
+            {foot}
+          </div>
+        </aside>
+      </div>
+    );
+  }
   return (
     <div className={cx(RAIL_BOX_LAYOUT, RAIL_BOX_TRANSITION)}>
       <aside
         className={cx(RAIL_SCROLLER)}
-        aria-label="Sidebar"
+        aria-label={text.aside}
         ref={railRef}
         onScroll={syncRailEnd}
       >
         <div className={RAIL_ROW}>
           <div className={RAIL_HEAD}>
             {head}
-            <span className={RAIL_TOGGLE_WRAP}>
+            {onToggle ? <span className={RAIL_TOGGLE_WRAP}>
               <button
                 type="button"
                 className={cx(RAIL_TOGGLE_LOOK)}
                 aria-expanded={expanded}
                 aria-controls="rail-body"
-                aria-label={
-                  expanded ? "Collapse sidebar" : "Expand sidebar"
-                }
-                title={
-                  expanded ? "Collapse sidebar" : "Expand sidebar"
-                }
+                aria-label={expanded ? text.collapseLong : text.expandLong}
+                title={expanded ? text.collapseLong : text.expandLong}
                 onClick={onToggle}
               >
                 <span className={RAIL_TOGGLE_INNER}>
+                  {/* Both words are drawn and CSS picks one, so a stored
+                      collapse reads right before hydration. */}
                   <span aria-hidden="true">
-                    {expanded ? "Collapse" : "Expand"}
+                    <span className="rail-collapsed:hidden">{text.collapse}</span>
+                    <span className="hidden rail-collapsed:inline">{text.expand}</span>
                   </span>
                   <span className={cx("-translate-y-2 font-serif text-body italic leading-(--text-small--line-height)")} aria-hidden="true">
-                    {expanded ? "›" : "‹"}
+                    <span className="rail-collapsed:hidden">›</span>
+                    <span className="hidden rail-collapsed:inline">‹</span>
                   </span>
                 </span>
               </button>
-            </span>
+            </span> : null}
           </div>
 
           <div
@@ -131,6 +172,7 @@ export function Rail({
             {children}
           </div>
 
+          {foot ? (
           <div className={RAIL_FOOT_PLACE}>
             <div className={RAIL_FOOT_LOOK}>
               <div className={RAIL_FOOT_ROW}>
@@ -145,7 +187,7 @@ export function Rail({
                   <button
                     type="button"
                     className={cx(RAIL_CUE_LOOK)}
-                    aria-label="Show more in sidebar"
+                    aria-label={text.moreLong}
                     onClick={showRailEnd}
                   >
                     <span className={RAIL_CUE_INNER}>
@@ -154,7 +196,7 @@ export function Rail({
                         aria-hidden="true"
                       >
                         <span className={RAIL_CUE_LABEL_PAD}>
-                          More ↓
+                          {text.more} ↓
                         </span>
                       </span>
                     </span>
@@ -164,6 +206,7 @@ export function Rail({
               </div>
             </div>
           </div>
+          ) : null}
         </div>
       </aside>
     </div>

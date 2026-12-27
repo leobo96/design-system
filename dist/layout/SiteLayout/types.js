@@ -1,7 +1,14 @@
-// Types shared by site layout components.
-// Layout components never import from site modules: every piece of
-// site-specific data (nav items, signature, theme, scroll state) is
-// injected through props, following the design-system's abstract
-// component convention.
-export {};
+export const SITE_LABELS = {
+    skip: "Skip to main content",
+    sections: "Sections",
+    elsewhere: "Elsewhere",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    themeRow: "Theme",
+    languageRow: "Language",
+    light: "Light",
+    dark: "Dark",
+    darkMode: "Dark mode",
+    city: "Milan",
+};
 //# sourceMappingURL=types.js.map
